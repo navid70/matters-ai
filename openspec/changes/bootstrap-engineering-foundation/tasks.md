@@ -30,9 +30,9 @@
 
 - [x] 6.1 Add deterministic local Markdown-link validation and its tests; verify the test suite passes and the repository contains no broken local Markdown links.
 - [x] 6.2 Add GitHub Actions for OpenSpec validation, documentation checks, adapter parity, and secret scanning with pinned action revisions; verify the resulting workflow runs pass on `main`.
-- [ ] 6.3 Run final OpenSpec strict validation, documentation tests, adapter parity, secret scanning, and a complete diff review; verify all applicable gates pass before marking this task complete.
+- [x] 6.3 Run final OpenSpec strict validation, documentation tests, adapter parity, secret scanning, and a complete diff review; verify all applicable gates pass before marking this task complete.
 
 ## Workflow follow-up
 
-- Archive this bootstrap change after all tracked tasks are complete, sync the three accepted capability specifications into `openspec/specs/`, and verify the archived change and main specifications with `openspec validate --all --strict`.
+- The three accepted capability specifications have been synced into `openspec/specs/` and validated with `openspec validate --specs`. Archive this change only after the archive workflow's final confirmation step, preserving the task history.
 - Preserve the initial direct-to-`main` bootstrap exception; all subsequent product changes use the documented branch and pull-request workflow.
