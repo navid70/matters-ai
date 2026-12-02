@@ -8,21 +8,21 @@ Defines a shared engineering contract that allows multiple coding-agent harnesse
 
 ### Requirement: Shared Agent Instructions
 
-All supported coding agents SHALL consume the same repository-owned engineering instructions and policies, using only minimal harness-specific adapters where required.
+The repository SHALL maintain one canonical shared instruction entry point and document the minimum adapter needed by each supported harness without duplicating engineering policy.
 
-#### Scenario: Codex and Claude work on the same repository
+#### Scenario: A harness cannot discover the shared instruction file
 
-- **WHEN** Codex and Claude Code inspect the project instructions
-- **THEN** both SHALL resolve to the same canonical `AGENTS.md` and linked engineering policies
+- **WHEN** a supported harness cannot discover the canonical `AGENTS.md`
+- **THEN** the project SHALL provide a minimal harness-specific adapter that references the shared file without copying its policy
 
 ### Requirement: Shared OpenSpec Workflows
 
-Supported coding agents SHALL use the same project-level OpenSpec specifications, change folders, and task breakdowns.
+The project SHALL maintain one canonical project-level set of OpenSpec workflows and keep any harness-specific skill copies generated from that source.
 
-#### Scenario: Change is continued in another harness
+#### Scenario: OpenSpec adapters are refreshed
 
-- **WHEN** a change created by one supported harness is continued by another
-- **THEN** the second harness SHALL use the existing OpenSpec artifacts without rewriting or duplicating the specification or task plan
+- **WHEN** project-level OpenSpec skills are updated
+- **THEN** generated harness copies SHALL match the canonical shared skill files and the repository quality gate SHALL detect drift
 
 ### Requirement: Harness Compatibility Is Evidence-Based
 

@@ -2,42 +2,33 @@
 
 ## Purpose
 
-Defines the minimum security and AI reliability constraints for an enterprise assistant that retrieves organizational knowledge and invokes approved service actions on behalf of authenticated employees.
+Defines the repository-level security and AI engineering policies that future Matters AI product changes must preserve and verify at their trusted runtime boundaries.
 
 ## ADDED Requirements
 
-### Requirement: Permission-Aware Knowledge Access
+### Requirement: Security and Data Boundaries Are Documented
 
-Knowledge retrieval SHALL enforce the requesting user's current authorization and the source resource's access policy before retrieved content is exposed to the model or user.
+The Engineering Foundation SHALL document permission-aware retrieval, data isolation, system-of-record ownership, and the prohibition on direct model access to operational databases or credentials as mandatory product constraints.
 
-#### Scenario: User requests restricted knowledge
+#### Scenario: A new knowledge source is proposed
 
-- **WHEN** a user asks about a resource they are not authorized to access
-- **THEN** the retrieval path SHALL exclude that resource and SHALL NOT reveal its protected content
+- **WHEN** a new knowledge source or domain is added to the product scope
+- **THEN** its owner, classification, permissions, isolation boundary, and retrieval authorization requirements SHALL be documented before implementation
 
-### Requirement: Operational Data and Model Isolation
+### Requirement: State-Changing Agent Actions Require Trusted Authorization
 
-The language model SHALL NOT receive direct credentials or direct access to operational databases and privileged enterprise systems.
+The Engineering Foundation SHALL define server-side tool authorization and explicit human approval as mandatory constraints for state-changing agent actions, including ServiceDesk Plus ticket submission.
 
-#### Scenario: Model requests operational database access
+#### Scenario: A ticket action is specified
 
-- **WHEN** a model output or tool request attempts to access an operational database directly
-- **THEN** the trusted backend SHALL deny the request and require an explicitly authorized integration path
+- **WHEN** a change introduces or modifies ticket submission
+- **THEN** its specification SHALL require explicit user approval, backend reauthorization, and authoritative confirmation from ServiceDesk Plus before success is reported
 
-### Requirement: Authorized and Human-Approved Actions
+### Requirement: AI Evaluation and Version Governance Are Defined
 
-State-changing agent actions SHALL be authorized by trusted backend policy, and ticket submission SHALL require explicit user approval before the ServiceDesk Plus action is executed.
+The Engineering Foundation SHALL define versioning and regression-evaluation requirements for material model, prompt, retrieval, and tool changes, using non-sensitive repository datasets.
 
-#### Scenario: Ticket draft has not been approved
+#### Scenario: A model or prompt change is proposed
 
-- **WHEN** a ticket draft exists without explicit user approval
-- **THEN** the system SHALL NOT submit the ticket to ServiceDesk Plus
-
-### Requirement: AI Behavior Is Evaluated and Versioned
-
-Material changes to models, prompts, retrieval behavior, or agent tools SHALL be versioned and evaluated against a controlled, non-sensitive regression dataset before release.
-
-#### Scenario: Model or prompt version changes
-
-- **WHEN** a model, prompt, retrieval, or tool behavior changes materially
-- **THEN** the change SHALL run the applicable AI regression evaluation and retain its version and result metadata
+- **WHEN** a material model, prompt, retrieval, or tool behavior change is proposed
+- **THEN** the change SHALL identify the applicable evaluation dataset, versions, acceptance evidence, and regression gate without committing sensitive production data
