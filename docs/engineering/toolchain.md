@@ -1,0 +1,89 @@
+# Engineering Toolchain and Version Policy
+
+This document records the versions used to bootstrap the repository. It is not an application runtime selection.
+
+## OpenSpec
+
+| Item | Baseline |
+|---|---|
+| CLI | `2.2.0` |
+| Upstream | [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) |
+| Release | [v2.2.0](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.2.0) |
+| Source commit | `f1cd852f4edce22b8df9548a4df889172ca8ff25` |
+| Schema | Built-in `spec-driven` |
+| Scope | Project |
+| Tools | Codex and Claude Code |
+| Profile | Core six workflows plus optional Verify |
+
+OpenSpec v2.2.0 introduced the `openspec` skill router and reference files for skills. The official workflow skills are sourced from the v2.2.0 release and committed under `.agents/skills/`; Claude-specific copies are generated under `.claude/skills/`.
+
+### Developer setup
+
+The OpenSpec profile is global to each developer machine. Before updating project skills:
+
+```bash
+openspec config profile
+# Select the six core workflows plus Verify and save as the custom profile.
+
+openspec update --dry-run
+openspec update
+openspec validate --all --strict
+```
+
+For a fresh project, the equivalent initial setup is:
+
+```bash
+openspec init --scope project --tools codex,claude --profile custom
+```
+
+Do not run `init` over an already initialized clone. Use `update` after selecting the custom profile. The project CI checks that the committed Verify skill remains present.
+
+The npm distribution requires Node.js 22.20.0 or newer. A pinned installation is:
+
+```bash
+npm install --global @fission-ai/openspec@2.2.0
+```
+
+The OpenSpec CLI also provides standalone binaries; if using them, pin the exact release and verify its published checksum. Do not use `latest` in reproducible automation.
+
+## Superpowers
+
+| Item | Baseline |
+|---|---|
+| Release | `v7.0.2` |
+| Upstream | [obra/superpowers](https://github.com/obra/superpowers) |
+| Source commit | `22f0b463e7a5e579904dd6211a520321035526f7` |
+| Installation | Separate installation in each harness |
+| Repository vendoring | Not allowed |
+
+Install through the official harness distribution paths:
+
+- **Codex App / CLI:** install Superpowers from the official Codex plugin marketplace.
+- **Claude Code:** install from the official Claude plugin marketplace with `/plugin install superpowers@claude-plugins-official`.
+
+The marketplace installation is separate per harness. The repository does not control a marketplace lockfile or guarantee that a marketplace install remains on v7.0.2. Treat v7.0.2 and its source commit as the compatibility baseline; before upgrading, inspect the upstream release, verify the installed version in each harness, run the compatibility checks, and update this document in a reviewed change.
+
+Superpowers is not copied into the repository. Do not create a second local fork or commit its skills. The ChatGPT Superpowers plugin and local Codex/Claude installations are separate installations.
+
+## GitHub Actions
+
+Third-party actions are pinned to full commit SHAs rather than mutable version tags.
+
+| Action | Release | Pinned commit |
+|---|---|---|
+| `actions/checkout` | `v4.2.2` | `11bd71901bbe5b1630ceea73d27597364c9af683` |
+| `actions/setup-node` | `v4.4.0` | `49933ea5288caeca8642d1e84afbd3f7d6820020` |
+| `gitleaks/gitleaks-action` | `v2.3.9` | `ff98106e4c7b2bc287b24eaf42907196329070c7` |
+
+Dependabot is configured to propose updates for GitHub Actions. Review the release, source, permissions, and changelog before accepting an update.
+
+Gitleaks Action v2.3.9 does not require a license for a personal-account repository. If this repository is moved to a GitHub organization, its licensing requirements must be reviewed before relying on the workflow.
+
+## Upgrade Policy
+
+- Pin exact CLI, action, and plugin versions where the distribution mechanism permits it.
+- Where a marketplace does not expose version locking, record the tested baseline and verify the installed version.
+- Review release notes, security advisories, compatibility, and generated-file diffs before upgrading.
+- Upgrade one tool at a time and run the full repository validation workflow.
+- Never update generated OpenSpec skill copies by hand; use the pinned CLI and review the result.
+- Do not couple application runtime versions to these repository-tooling versions.
