@@ -11,6 +11,8 @@ Read:
 3. [Engineering Constitution](docs/engineering/constitution.md)
 4. [Development Workflow](docs/engineering/development-workflow.md)
 5. [Risk-Based Workflow](docs/engineering/risk-based-workflow.md)
+6. [Architecture Governance](docs/architecture/governance.md)
+7. [Dependency Management](docs/engineering/dependency-management.md)
 
 ## Developer Setup
 

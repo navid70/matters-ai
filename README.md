@@ -18,6 +18,8 @@ This repository is the canonical source of truth for product requirements, speci
 
 - [Engineering Constitution](docs/engineering/constitution.md)
 - [Architecture Overview](docs/architecture/overview.md)
+- [Architecture Governance](docs/architecture/governance.md)
+- [Dependency Management](docs/engineering/dependency-management.md)
 - [Development Workflow](docs/engineering/development-workflow.md)
 - [Harness Compatibility Strategy](docs/engineering/agent-harness-compatibility.md)
 - [Security Baseline](docs/security/security-baseline.md)

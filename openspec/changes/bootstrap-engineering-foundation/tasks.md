@@ -8,12 +8,12 @@
 ## 2. Product and Architecture Context
 
 - [x] 2.1 Preserve the approved Product Brief and append the approved Phase 1 scope interpretation; verify the source content and decision addendum against the supplied Product Brief.
-- [x] 2.2 Add the architecture overview, ADR template, and initial accepted ADRs; verify every accepted decision is consistent with the approved Design and no proposed stack is marked accepted.
+- [x] 2.2 Add architecture governance, the architecture overview, ADR template, and initial accepted ADRs; verify every accepted decision is consistent with the approved Design and no proposed stack is marked accepted.
 
 ## 3. Engineering Governance
 
 - [x] 3.1 Add the Engineering Constitution, development workflow, DoR/DoD, risk-based workflow, and agent roles; verify that OpenSpec owns specifications and `tasks.md` remains the only task plan.
-- [x] 3.2 Add the harness compatibility strategy and toolchain guide; verify Codex and Claude share the same canonical instructions and all native configuration remains optional.
+- [x] 3.2 Add the dependency management policy, harness compatibility strategy, and toolchain guide; verify Codex and Claude share the same canonical instructions and all native configuration remains optional.
 - [x] 3.3 Add CONTRIBUTING and release-management guidance; verify the bootstrap-only direct-push exception is distinct from the future PR workflow.
 
 ## 4. Security and AI Baseline

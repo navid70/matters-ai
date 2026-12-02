@@ -29,7 +29,8 @@
 | Product behavior | `openspec/specs/` | Current accepted behavior |
 | Active change | `openspec/changes/<id>/` | Proposal, spec deltas, design, tasks |
 | Task breakdown | `openspec/changes/<id>/tasks.md` | Only task ledger and implementation plan |
-| Architecture decisions | `docs/architecture/decisions/` | Accepted durable decisions |
+| Architecture decisions | `docs/architecture/decisions/` | Accepted durable decisions; governed by RFC/ADR policy |
+| Dependency policy | `docs/engineering/dependency-management.md` | Selection, pinning, updates, security, and licensing |
 | Engineering rules | `docs/engineering/` | Shared policies |
 | Shared agent entry point | `AGENTS.md` | Short routing and mandatory rules |
 | Shared OpenSpec skills | `.agents/skills/` | Canonical skill files |

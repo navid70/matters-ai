@@ -33,6 +33,15 @@ The project SHALL scale discovery, architecture review, security review, testing
 - **WHEN** a change affects identity, authorization, sensitive data, database boundaries, AI tools, or irreversible operations
 - **THEN** the change SHALL complete the applicable threat modeling, security review, verification, and human-approval gates before release
 
+### Requirement: Architecture and Dependency Governance
+
+Material architecture and dependency decisions SHALL be evaluated for security, ownership, supportability, licence, compatibility, operational impact, and long-term maintenance before they are accepted.
+
+#### Scenario: A material technology or dependency is proposed
+
+- **WHEN** a new platform, framework, service, or material dependency is proposed
+- **THEN** its alternatives, risks, lifecycle, licence, and operational trade-offs SHALL be reviewed and recorded in the appropriate governance artifact
+
 ### Requirement: Explicit Readiness and Completion Criteria
 
 The project SHALL define and apply Definition of Ready and Definition of Done criteria so that implementation readiness and completion are evidence-based.

@@ -84,6 +84,8 @@ If the action is unavailable, unauthorized, ambiguous, or fails, the system must
 
 ## Architecture Governance
 
+The decision lifecycle, RFC/ADR criteria, ownership, and review triggers are defined in [Architecture Governance](governance.md).
+
 - Durable choices are recorded as [ADRs](decisions/).
 - Product behavior is specified in OpenSpec.
 - Technology options remain proposals until an ADR is accepted.
