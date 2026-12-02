@@ -1,0 +1,73 @@
+name: Engineering Quality Gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-contract:
+    name: OpenSpec, docs, tests, and adapter parity
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js for repository tooling
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22.20.0
+
+      - name: Run repository documentation tests
+        run: node --test tests/*.test.mjs
+
+      - name: Validate local Markdown links
+        run: node scripts/check-local-links.mjs
+
+      - name: Validate OpenSpec changes and specifications
+        run: npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec validate --all --strict
+
+      - name: Verify OpenSpec harness adapters
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f AGENTS.md
+          test -f .agents/skills/.openspec-target
+          grep -Fxq 'codex' .agents/skills/.openspec-target
+          grep -Fxq 'claude own-files' .agents/skills/.openspec-target
+
+          required_skills=(
+            openspec
+            openspec-explore
+            openspec-propose
+            openspec-apply-change
+            openspec-update-change
+            openspec-sync-specs
+            openspec-archive-change
+            openspec-verify-change
+          )
+
+          for name in "${required_skills[@]}"; do
+            canonical=".agents/skills/$name"
+            adapter=".claude/skills/$name"
+            test -f "$canonical/SKILL.md"
+            test -f "$adapter/SKILL.md"
+            diff -qr "$canonical" "$adapter"
+          done
+
+      - name: Check whitespace in the current change
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == "pull_request" ]]; then
+            git diff --check "origin/$GITHUB_BASE_REF...HEAD"
+          elif git rev-parse --verify HEAD^ >/dev/null 2>&1; then
+            git diff --check HEAD^ HEAD
+          fi
