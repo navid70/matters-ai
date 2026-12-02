@@ -4,10 +4,10 @@ This document tracks the resolution status of the questions in [Product Brief](p
 
 | ID | Topic | Status | Expected decision artifact |
 |---|---|---|---|
-| Q-01 | Boundary between the AI backend and existing Matters APIs/BFF | Open | ADR |
+| Q-01 | Boundary between the AI backend and existing Matters APIs/BFF | Resolved (ADR-0004) | ADR-0004 |
 | Q-02 | Modular monolith versus separately deployed services | Open | ADR |
 | Q-03 | ServiceDesk Plus API contracts, templates, catalogues, and write capabilities | Open | Integration contract and ADR |
-| Q-04 | Identity source and propagation of user authorization context | Open | Security ADR |
+| Q-04 | Secure propagation and delegation of user authorization context from DEEP to the AI backend | Open (DEEP is the identity authority; technical contract pending) | Security ADR / API contract |
 | Q-05 | Ticket approval, idempotency, duplicate prevention, and failure recovery | Open | OpenSpec change and ADR |
 | Q-06 | Knowledge sources, ownership, review, publication, and access policy | Open | Knowledge governance specification |
 | Q-07 | Data owned by the AI layer versus data retained by systems of record | Open | Data architecture ADR |

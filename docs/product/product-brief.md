@@ -69,34 +69,37 @@ Matters AI باید این مسیر را ساده‌تر کند: **بیان نی
 
 ## ۶. معماری هدف مطرح‌شده در ارائه
 
-معماری پیشنهادی در سطح مفهومی چنین است:
+معماری زیر مرز مسئولیت سامانه‌ها را نشان می‌دهد. Matters همچنان رابط اصلی کارکنان است و جریان‌های غیرهوش مصنوعی فعلی آن بدون الزام به مهاجرت حفظ می‌شوند. درخواست‌های مربوط به قابلیت‌های AI از مسیر Backend مستقل Matters AI عبور می‌کنند؛ این Backend برای دریافت هویت و استفاده از منطق سازمانی موجود، با DEEP از طریق APIهای مجاز و احراز هویت‌شده ارتباط Server-to-Server دارد.
 
 ```text
-Matters UI
-  ├── Employee Chat
-  ├── Expert Copilot
-  └── Knowledge Center
+Matters Portal / Frontend
+  ├── Existing non-AI Matters workflows → existing APIs (unchanged)
+  └── AI-specific experience
           │
           ▼
-Matters AI Backend (داخل شبکه شرکت)
-  ├── Authentication / Identity Context
-  ├── Authorization & Policy Enforcement
+Independent Matters AI Backend
+  ├── AI API / Application Boundary
+  ├── Validated Enterprise Identity Context
+  ├── AI-specific Authorization & Policy Enforcement
   ├── Agent / Orchestration Layer
   ├── Tool Registry & Integration Adapters
-  ├── Workflow / Durable State (در صورت نیاز)
   ├── Knowledge Retrieval / RAG
-  ├── Audit & Observability
-  └── Evaluation / Feedback
+  ├── Audit / Observability / Evaluation
+  └── AI-owned state (only where justified)
           │
-          ├── ServiceDesk Plus REST API
-          ├── DEEP / Strapi / Approved Internal APIs
-          ├── PostgreSQL (AI-owned state, knowledge, evaluation)
+          ├── DEEP APIs (enterprise identity, authorization, existing business logic)
+          ├── ServiceDesk Plus REST API (ticket system of record)
+          ├── Strapi / other approved organizational APIs
           └── Model Gateway + Data Egress Policy
                     ├── Metis API
                     └── Local LLM
 ```
 
-FastAPI گزینه پیشنهادی برای Backend اختصاصی است، نه تصمیمی که پیاده‌سازی آن از قبل انجام شده باشد. هسته باید Provider-agnostic باشد تا تغییر مدل، منطق ابزارها و قواعد سازمانی را به هم وابسته نکند.
+**مرزهای تأییدشده:** Matters مالک تجربه کاربری است؛ DEEP مالک هویت سازمانی، مجوزها و منطق کسب‌وکاری موجودی است که هم‌اکنون مدیریت می‌کند؛ Matters AI مالک قابلیت‌ها و منطق اختصاصی AI است. Backend هوش مصنوعی نباید منطق DEEP را دوباره پیاده‌سازی کند یا برای دور زدن APIهای آن مستقیماً به دیتابیس عملیاتی DEEP متصل شود.
+
+قرارداد دقیق انتقال و واگذاری امن Identity / Authorization Context، از جمله روش SSO یا Token Exchange، هنوز باز است و باید پیش از پیاده‌سازی با مالک DEEP و تیم امنیت مشخص شود. این تصمیم، استقلال مرز سرویس را تأیید می‌کند اما به‌تنهایی روش استقرار، زبان، Framework یا ساختار داخلی آن را تعیین نمی‌کند.
+
+FastAPI گزینه پیشنهادی برای Backend اختصاصی است، نه تصمیمی که پیاده‌سازی آن از قبل انجام شده باشد. مستقل بودن Backend از DEEP تأیید شده است؛ انتخاب FastAPI، Orchestration Framework، دیتابیس، Vector Store و Deployment Topology همچنان نیازمند Discovery و ADR جداگانه است.
 
 موارد زیر گزینه‌های مشروط‌اند و نباید بدون اثبات نیاز وارد معماری شوند:
 
@@ -152,16 +155,16 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 - مخزن Frontend موجود: [Dana-Energy/matters](https://github.com/Dana-Energy/matters) (خصوصی).
 - README و `package.json` شاخه پیش‌فرض `main`، Matters را یک پورتال سازمانی مبتنی بر React و TypeScript با Vite معرفی می‌کنند؛ در آن از ابزارهایی مانند React Router، Mantine، Redux Toolkit، TanStack Query و PWA/Workbox نیز استفاده شده است.
 - فایل‌های شاخه `main` لزوماً وضعیت آخرین شاخه توسعه را نشان نمی‌دهند. پیش از هر تصمیم فنی، شاخه فعال و وضعیت واقعی کد باید بررسی شود.
-- Backend اختصاصی Matters AI در این طرح به‌صورت یک سرویس جداگانه FastAPI پیشنهاد شده است؛ وجود یا آماده‌بودن چنین سرویسی را نباید فرض کرد.
+- Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است؛ FastAPI همچنان فقط گزینه پیشنهادی است و Runtime، محل استقرار، ساختار داخلی و وضعیت پیاده‌سازی آن هنوز انتخاب یا اثبات نشده‌اند.
 - سازمان حدود ۱۰۰۰ کارمند دارد، اما تعداد درخواست‌های هم‌زمان و الگوی بار هنوز مشخص نیست. ظرفیت مدل و زیرساخت باید با اندازه‌گیری و Load Test تعیین شود، نه صرفاً بر اساس تعداد کارکنان.
 - مدل/Provider نهایی مشخص نشده است. Metis و Local LLM هر دو گزینه‌اند؛ بررسی مدل محلی DeepSeek-V4.1-Flash نیز باید به‌عنوان گزینه در حال ارزیابی تلقی شود، نه تصمیم نهایی محصول.
 
 ## ۱۱. تصمیم‌های باز برای گفت‌وگوی معماری
 
-۱. مرز دقیق Backend جدید با Backend و APIهای فعلی Matters چیست؟ آیا BFF یا لایه API موجود قابل استفاده است؟  
+۱. مرز Backend مستقل Matters AI با Matters و DEEP چیست؟ **تصمیم: Backend مستقل از DEEP؛** جزئیات قرارداد API و انتقال هویت در پرسش‌های بعدی بررسی می‌شود (ADR-0004).  
 ۲. آیا یک Modular Monolith برای شروع مناسب‌تر است یا نیاز واقعی به سرویس‌های جدا وجود دارد؟  
 ۳. قرارداد امن و قابل اتکای ServiceDesk Plus برای فهرست خدمات، دریافت Template، ایجاد تیکت، خواندن وضعیت و افزودن یادداشت چیست؟  
-۴. هویت و مجوز از کدام منبع تأمین می‌شود و چگونه Context کاربر به APIها منتقل می‌شود؟  
+۴. قرارداد امن انتقال و واگذاری Identity / Authorization Context از DEEP به AI Backend چگونه است؟ منبع هویت سازمانی DEEP است؛ روش فنی انتقال و Delegation هنوز باز است.  
 ۵. چه عملیاتی نیازمند تأیید کاربر یا کارشناس‌اند و Idempotency و جلوگیری از Duplicate چگونه تضمین می‌شود؟  
 ۶. دانش هر حوزه از چه منابعی می‌آید، مالک آن کیست و مجوزها چگونه در Retrieval اعمال می‌شوند؟  
 ۷. کدام داده باید در PostgreSQL مستقل ذخیره شود و چه چیزی فقط در سامانه مرجع باقی بماند؟  
@@ -184,6 +187,18 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 
 این Addendum تمرکز اولیه فاز اول بر تیکتینگ را حذف نمی‌کند: ServiceDesk Plus همچنان اولین Integration عملیاتی و مرجع تیکت است؛ RAG و Knowledge Hub هسته تجربه کاربر و مسیر دسترسی به دانش و خدمت را تشکیل می‌دهند.
 
+
+## ۱۳. تصمیم تکمیلی معماری: مرز Backend مستقل (۲ دسامبر ۲۰۲۶)
+
+تصمیم پذیرفته‌شده در ADR-0004، مرز مسئولیت Backendها را به شکل زیر تثبیت می‌کند:
+
+- **Matters Frontend:** رابط و تجربه کارکنان باقی می‌ماند. جریان‌های غیر AI و APIهای فعلی آن بدون نیاز به مهاجرت اجباری حفظ می‌شوند؛ درخواست‌های مربوط به قابلیت‌های AI از طریق API به Matters AI Backend ارسال می‌شوند.
+- **DEEP:** مرجع هویت سازمانی، مجوزها و منطق کسب‌وکاری موجودی باقی می‌ماند که هم‌اکنون مالک آن است. AI Backend باید از APIهای مجاز DEEP استفاده کند و منطق کسب‌وکار آن را کپی یا بازنویسی نکند.
+- **Matters AI Backend:** یک Application / Service Boundary مستقل از DEEP است و مسئول Agentها، Retrieval، RAG، AI-specific policy، Tool Integration و قابلیت‌های اختصاصی AI خواهد بود. استقلال سرویس به معنی الزام به Microservices نیست.
+- **ارتباط بین سرویس‌ها:** ارتباط AI Backend با DEEP از مسیر APIهای احراز هویت‌شده و Server-to-Server انجام می‌شود. اتصال مستقیم AI Backend به دیتابیس عملیاتی DEEP برای دور زدن APIها مجاز نیست.
+- **موارد حل‌نشده:** روش SSO، Token Exchange یا Delegation، قرارداد Claims / Scopes، ساختار داخلی Modular Monolith در برابر سرویس‌های جدا، Runtime، Database، Vector Store و Deployment Topology هنوز تصمیم‌گیری نشده‌اند.
+
+این تصمیم هیچ Framework، زبان برنامه‌نویسی، مدل، Provider یا فناوری ذخیره‌سازی را انتخاب نمی‌کند. برای جزئیات به [ADR-0004](../architecture/decisions/ADR-0004-independent-ai-backend-boundary.md) مراجعه شود.
 
 ## منابع مبنا
 

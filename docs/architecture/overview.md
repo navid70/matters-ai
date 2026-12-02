@@ -21,30 +21,42 @@ Expert Copilot and advanced Knowledge Studio capabilities remain part of the pro
 ## Conceptual Context
 
 ```text
-Matters Portal
+Matters Portal / Frontend
   |
-  +-- Employee Assistant
-  +-- Expert Copilot (progressive capability)
-  +-- Knowledge Hub / Knowledge Studio
+  +-- Existing non-AI workflows --> existing Matters APIs (unchanged)
+  |
+  +-- AI-specific experience
           |
           v
-Matters AI Service Boundary
+Independent Matters AI Backend
   |
-  +-- Identity Context and Authorization Policy
+  +-- AI API / Application Boundary
+  +-- Validated Enterprise Identity Context
+  +-- AI-specific Authorization and Policy Enforcement
   +-- Agent / Workflow Coordination
   +-- Knowledge Ingestion and Retrieval
   +-- Tool Registry and Integration Adapters
   +-- Audit, Observability, Evaluation, Feedback
           |
+          +-- DEEP APIs (enterprise identity, authorization, existing business logic)
           +-- ServiceDesk Plus REST API (ticket system of record)
-          +-- DEEP / Strapi / approved organizational sources
+          +-- Strapi / approved organizational sources
           +-- AI-owned state and knowledge metadata (if approved)
           +-- Model Gateway and data-egress policy
-                    +-- Metis API (candidate)
-                    +-- Local LLM (candidate)
 ```
 
-The diagram describes responsibilities and trust boundaries only. It does not imply that each box is a separate service or that any listed technology has been selected.
+The diagram shows service and trust boundaries, not a decision to split internal capabilities into microservices. Matters continues to own the employee-facing experience and existing non-AI flows. AI-specific requests are handled by an independent Matters AI backend. DEEP remains authoritative for the enterprise identity, permissions, and business logic it currently owns; the AI backend consumes approved DEEP APIs through authenticated server-to-server calls.
+
+## Accepted Backend Boundary
+
+[ADR-0004](decisions/ADR-0004-independent-ai-backend-boundary.md) accepts an independent Matters AI application/service boundary rather than embedding AI modules into DEEP.
+
+- The Matters frontend routes AI-specific requests to the AI backend; existing non-AI Matters integrations are not required to migrate as part of this decision.
+- DEEP remains the owner of its existing enterprise identity, authorization, and business logic. The AI backend must reuse approved DEEP APIs rather than duplicate that logic.
+- The AI backend must not connect directly to DEEP's operational database to bypass its API and authorization boundary.
+- The backend boundary is independent, but its internal architecture is not yet selected. Modular monolith versus separately deployed internal services remains open under Q-02.
+- The exact SSO, token exchange, claims, scopes, and delegated user-context contract remains open under Q-04 and requires DEEP-owner and security review before implementation.
+- This ADR does not select a language, framework, database, vector store, model provider, orchestration framework, or deployment topology.
 
 ## Data Ownership
 
@@ -86,7 +98,7 @@ If the action is unavailable, unauthorized, ambiguous, or fails, the system must
 
 The decision lifecycle, RFC/ADR criteria, ownership, and review triggers are defined in [Architecture Governance](governance.md).
 
-- Durable choices are recorded as [ADRs](decisions/).
+- Durable choices are recorded as [ADRs](decisions/), including the accepted [independent AI backend boundary](decisions/ADR-0004-independent-ai-backend-boundary.md).
 - Product behavior is specified in OpenSpec.
 - Technology options remain proposals until an ADR is accepted.
 - Discovery evidence must precede decisions about APIs, orchestration, data stores, model providers, and deployment.
