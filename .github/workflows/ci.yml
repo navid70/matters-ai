@@ -39,16 +39,6 @@ jobs:
       - name: Validate main specifications
         run: npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec validate --specs
 
-      - name: Inspect bootstrap change for final verification
-        shell: bash
-        run: |
-          set -euo pipefail
-          npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec list --json
-          npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec status --change bootstrap-engineering-foundation --json
-          npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec instructions apply --change bootstrap-engineering-foundation --json
-          npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec instructions archive --change bootstrap-engineering-foundation --json || true
-          npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec instructions specs --change bootstrap-engineering-foundation --json
-
       - name: Verify OpenSpec harness adapters
         shell: bash
         run: |
