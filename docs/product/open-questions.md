@@ -1,6 +1,6 @@
 # Product and Architecture Open Questions
 
-This document tracks the resolution status of the questions in [Product Brief §11](product-brief.md#۱۱-تصمیم‌های-باز-برای-گفتوگوی-معماری). The Product Brief remains the canonical wording and context; this file is a status index, not a second requirements document.
+This document tracks the resolution status of the questions in [Product Brief](product-brief.md), Section 11. The Product Brief remains the canonical wording and context; this file is a status index, not a second requirements document.
 
 | ID | Topic | Status | Expected decision artifact |
 |---|---|---|---|
@@ -14,7 +14,7 @@ This document tracks the resolution status of the questions in [Product Brief §
 | Q-08 | Model Gateway, provider routing, egress policy, and fallback | Open | ADR and security review |
 | Q-09 | Need for durable workflow or agent orchestration infrastructure | Open | Discovery record and ADR |
 | Q-10 | Observability, audit, Persian AI evaluation, feedback, and prompt/tool versioning | Open | Evaluation and observability design |
-| Q-11 | Deployment, network, secrets, backup/recovery, availability, and capacity | Open | Infrastructure ADR |
+| Q-11 | Deployment, network, secrets, backup/recovery, high availability, monitoring, and capacity | Open | Infrastructure ADR |
 | Q-12 | Future tenant and product-level identity/data isolation | Open | Multi-tenancy ADR |
 
 ## Resolution Rules
