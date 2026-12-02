@@ -56,7 +56,9 @@ The diagram shows service and trust boundaries, not a decision to split internal
 - The AI backend must not connect directly to DEEP's operational database to bypass its API and authorization boundary.
 - The backend's internal structure is accepted as a Modular Monolith with independently runnable API and Worker hosts, as recorded in [ADR-0005](decisions/ADR-0005-modular-monolith-with-independent-workers.md).
 - The exact SSO, token exchange, claims, scopes, and delegated user-context contract remains open under Q-04 and requires DEEP-owner and security review before implementation.
-- This ADR does not select a language, framework, database, vector store, model provider, orchestration fr## Accepted Internal Architecture
+- ADR-0004 and ADR-0005 do not select a language, framework, database, vector store, model provider, orchestration framework, or production deployment topology.
+
+## Accepted Internal Architecture
 
 [ADR-0005](decisions/ADR-0005-modular-monolith-with-independent-workers.md) accepts a **Modular Monolith** for the independent Matters AI backend.
 
