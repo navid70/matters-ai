@@ -54,9 +54,45 @@ The diagram shows service and trust boundaries, not a decision to split internal
 - The Matters frontend routes AI-specific requests to the AI backend; existing non-AI Matters integrations are not required to migrate as part of this decision.
 - DEEP remains the owner of its existing enterprise identity, authorization, and business logic. The AI backend must reuse approved DEEP APIs rather than duplicate that logic.
 - The AI backend must not connect directly to DEEP's operational database to bypass its API and authorization boundary.
-- The backend boundary is independent, but its internal architecture is not yet selected. Modular monolith versus separately deployed internal services remains open under Q-02.
+- The backend's internal structure is accepted as a Modular Monolith with independently runnable API and Worker hosts, as recorded in [ADR-0005](decisions/ADR-0005-modular-monolith-with-independent-workers.md).
 - The exact SSO, token exchange, claims, scopes, and delegated user-context contract remains open under Q-04 and requires DEEP-owner and security review before implementation.
-- This ADR does not select a language, framework, database, vector store, model provider, orchestration framework, or deployment topology.
+- ADR-0004 and ADR-0005 do not select a language, framework, database, vector store, model provider, orchestration framework, or production deployment topology.
+
+## Accepted Internal Architecture
+
+[ADR-0005](decisions/ADR-0005-modular-monolith-with-independent-workers.md) accepts a **Modular Monolith** for the independent Matters AI backend.
+
+```text
+Shared Matters AI Codebase
+  |
+  +-- API Host (independently runnable process)
+  |      +-- HTTP API, request validation, interactive AI requests
+  |
+  +-- Worker Host (independently runnable process)
+  |      +-- document processing, indexing, scheduled and other background jobs
+  |
+  +-- Shared Application Modules and Public Contracts
+         +-- Identity & Access
+         +-- Agent & Conversation
+         +-- Knowledge & RAG
+         +-- Integrations & Tools
+         +-- Model Access
+         +-- Background Processing
+```
+
+The API Host and Worker Host may run and scale as separate processes, while initially sharing one codebase, application modules, internal contracts, and coordinated release lifecycle. Separate processes do not make these modules microservices.
+
+Architecture constraints:
+
+- Modules own their responsibilities and expose explicit public contracts. Other modules must not depend on their internal implementation.
+- Avoid circular dependencies and uncontrolled cross-module data access. Logical data ownership is required; separate databases per module are not implied.
+- Synchronous module interactions remain in-process by default. Background work uses explicit job contracts; the queue, broker, and persistence technology are not selected by this ADR.
+- Worker execution must be designed for idempotency, bounded retries, observable job state, graceful shutdown, and safe failure handling.
+- Sensitive or state-changing work must not treat queued payloads or model output as authorization. Do not place long-lived user credentials in job payloads; revalidate the required identity, permission, and approval before execution.
+- The capability areas in the diagram are initial logical boundaries, not a mandate for one package, deployable unit, or independently versioned module per area. Their detailed decomposition is validated during implementation discovery.
+- Extract a module into a separately deployed service only when measured scaling, isolation, security, team ownership, or operational needs justify the added distributed-systems cost. Extraction requires a separately reviewed contract, data ownership, migration, and reliability design.
+
+This decision does not select a programming language, framework, database, message broker, job queue, orchestration framework, container topology, or production deployment model.
 
 ## Data Ownership
 
