@@ -1,0 +1,34 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+private/
+
+# Local agent settings and memory
+.claude/settings.local.json
+.claude/*.local.json
+.codex/*.local.toml
+
+# Runtime and generated output (when an application is added)
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local tooling and operating-system files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

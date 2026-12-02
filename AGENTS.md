@@ -1,0 +1,44 @@
+# Repository Instructions
+
+This file is the shared instruction entry point for coding agents. Keep it concise. Detailed policy belongs in the linked canonical documents, not in harness-specific copies.
+
+## Source of Truth
+
+- This repository is the canonical source for accepted product context, requirements, specifications, architecture decisions, engineering rules, and change history.
+- Read [the Product Brief](docs/product/product-brief.md), [Engineering Constitution](docs/engineering/constitution.md), and [Architecture Overview](docs/architecture/overview.md) before making material design decisions.
+- Accepted architecture decisions live in [ADRs](docs/architecture/decisions/). Proposed technologies and unresolved questions are not accepted decisions.
+- OpenSpec owns specifications and change management. `openspec/changes/<change-id>/tasks.md` is the only canonical task breakdown for a change.
+- Do not create parallel implementation plans, including under `docs/superpowers/plans/`.
+
+## Product and Architecture Boundaries
+
+- Phase 1 centers on user-facing Agentic RAG and the Knowledge Hub, with controlled ServiceDesk Plus integration as the first action capability and staged rollout across agreed active ticketing portals.
+- ServiceDesk Plus remains the ticket system of record. Existing enterprise systems retain ownership of their business data.
+- The model must never receive direct access to operational databases, credentials, or privileged execution capabilities.
+- Ticket submission requires explicit user approval and trusted backend authorization. Never report an action as successful without authoritative confirmation.
+- FastAPI, LangGraph, MCP, Dify, Hybrid Search, Metis API, Local LLM, database, vector store, and deployment choices remain unapproved unless an accepted ADR says otherwise.
+
+## Required Engineering Workflow
+
+1. Inspect relevant specifications, ADRs, source, tests, and documentation before changing behavior.
+2. Use an OpenSpec change for new or modified observable behavior. Keep its proposal, spec deltas, design, and tasks consistent.
+3. Apply the [risk-based workflow](docs/engineering/risk-based-workflow.md) and [Definition of Ready / Done](docs/engineering/definitions-of-ready-done.md).
+4. Use Superpowers engineering workflows where applicable. Consolidate planning output into the OpenSpec `tasks.md`.
+5. Use TDD for behavior changes and security-sensitive logic. For documentation or generated configuration, use deterministic validation appropriate to the artifact.
+6. Verify the implementation against its specification and record evidence before declaring completion or archiving the change.
+
+## Security and AI Rules
+
+- Treat user input, retrieved documents, URLs, model output, tool arguments, and external responses as untrusted.
+- Enforce identity, authorization, data isolation, and tool permissions in trusted server-side boundaries; never rely on prompt instructions as a security control.
+- Apply permission-aware retrieval before content reaches the model or user.
+- Require allowlisted tools, schema validation, least privilege, idempotency, auditability, and human approval for state-changing actions.
+- Do not commit secrets, access tokens, credentials, private datasets, or sensitive production records. Use synthetic or appropriately de-identified evaluation data.
+
+## Collaboration and Git Safety
+
+- Each active change has one accountable owner. Concurrent agents use isolated worktrees or branches and non-overlapping write scopes.
+- Do not let multiple agents independently edit the same shared specification or task ledger.
+- Future product work uses feature branches and pull requests. Direct push to `main` was authorized only for the initial Engineering Foundation bootstrap.
+- Never force-push, rewrite history, bypass required checks, or modify repository permissions, rulesets, branch protection, or secrets without explicit authorization.
+- Report actual verification results. Never claim tests, reviews, or actions that were not performed.
