@@ -1,6 +1,6 @@
 # Engineering Toolchain and Version Policy
 
-This document records the versions used to bootstrap the repository. It is not an application runtime selection.
+This document records the versions used to bootstrap the repository; it is not the application runtime version lock. Python and FastAPI are selected for the application backend under [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md). The exact Python runtime and application dependency versions will be recorded after compatibility validation (Q-13).
 
 ## OpenSpec
 

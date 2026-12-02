@@ -17,7 +17,7 @@ This file is the shared instruction entry point for coding agents. Keep it conci
 - ServiceDesk Plus remains the ticket system of record. Existing enterprise systems retain ownership of their business data.
 - The model must never receive direct access to operational databases, credentials, or privileged execution capabilities.
 - Ticket submission requires explicit user approval and trusted backend authorization. Never report an action as successful without authoritative confirmation.
-- FastAPI, LangGraph, MCP, Dify, Hybrid Search, Metis API, Local LLM, database, vector store, and deployment choices remain unapproved unless an accepted ADR says otherwise.
+- Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](docs/architecture/decisions/ADR-0007-python-fastapi-backend.md); exact runtime/dependency versions remain open. LangGraph, MCP, Dify, Hybrid Search, Metis API, Local LLM, database, vector store, queue, and deployment choices remain unapproved unless an accepted ADR says otherwise.
 
 ## Required Engineering Workflow
 
