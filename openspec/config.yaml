@@ -1,0 +1,55 @@
+schema: spec-driven
+skillsScope: project
+
+context: |
+  Matters AI is an enterprise AI layer embedded in the Matters employee portal.
+  The approved Phase 1 direction is user-facing Agentic RAG and the Knowledge Hub
+  as the core experience, with controlled ServiceDesk Plus integration as the
+  first action capability and staged rollout across agreed active ticketing
+  portals.
+
+  docs/product/product-brief.md is the canonical product context. Accepted
+  decisions, proposals, and unresolved questions must remain distinct.
+
+  This repository is the canonical source of truth for product requirements,
+  specifications, architecture decisions, engineering rules, and change history.
+
+  No application runtime, backend framework, database, vector store, agent
+  orchestration framework, model provider, or deployment topology is approved
+  by this bootstrap. FastAPI, LangGraph, MCP, Dify, Hybrid Search, Metis API,
+  and Local LLM remain conditional options unless accepted through ADRs.
+
+  System-of-record ownership stays with existing enterprise systems. ServiceDesk
+  Plus remains the ticket system of record. The model must not access operational
+  databases, credentials, or execution tools directly. Backend authorization,
+  permission-aware retrieval, data isolation, tool authorization, auditability,
+  and explicit human approval for ticket submission are baseline requirements.
+
+rules:
+  proposal:
+    - Distinguish accepted product decisions from proposals, options, and unresolved questions.
+    - Keep the approved Phase 1 scope aligned with the Product Brief and its approved decision addendum.
+  specs:
+    - Specify observable behavior and testable security or reliability constraints, not implementation details.
+    - Use normative SHALL or MUST language and give every requirement at least one WHEN/THEN scenario.
+  design:
+    - Do not turn an unapproved technology option into an accepted architecture decision.
+    - Explain trust boundaries, authorization ownership, failure behavior, and migration or rollback implications where relevant.
+  tasks:
+    - openspec/changes/<change-id>/tasks.md is the only canonical implementation task breakdown for that change.
+    - Do not create parallel plans in docs/superpowers/plans, prompts, or harness-specific folders.
+    - Every task must include a concrete verification method and must be ordered by dependency.
+    - Scale the workflow and verification depth to the change risk.
+
+operations:
+  apply:
+    guidance:
+      - Treat tasks.md as the sole task ledger; do not create a competing checklist or implementation plan.
+      - Use TDD for behavior changes and security-sensitive logic; validate documentation and generated files with appropriate deterministic checks.
+      - Do not mark a task complete without observed verification evidence.
+      - Do not modify GitHub permissions, rulesets, branch protection, repository secrets, or other repository settings as part of ordinary implementation.
+      - Keep runtime and provider choices open unless an accepted ADR explicitly closes them.
+  archive:
+    guidance:
+      - Archive only after all tracked tasks are complete and verification evidence is available.
+      - Sync the accepted requirement deltas into the canonical specs without rewriting unrelated requirements.

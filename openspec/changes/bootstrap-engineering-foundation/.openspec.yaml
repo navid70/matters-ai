@@ -1,0 +1,7 @@
+schema: spec-driven
+created: 2026-12-02
+goal: Establish a vendor-neutral, repository-owned Engineering Foundation for Matters AI.
+affected_areas:
+  - engineering-governance
+  - agent-harness-compatibility
+  - ai-security-baseline
