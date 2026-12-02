@@ -172,7 +172,7 @@ Independent Matters AI Backend
 ۹. چه سطحی از Workflow Engine یا Agent Orchestration واقعاً لازم است؟  
 ۱۰. Observability، Audit، Evals فارسی، مدیریت Feedback، نسخه‌بندی Prompt/Tool و معیارهای Release چگونه تعریف شوند؟  
 ۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟  
-۱۲. برای استفاده احتمالی گروه‌ها یا محصولات مستقل، مرز Tenant و جداسازی کامل داده و هویت از ابتدا چگونه لحاظ شود؟  
+۱۲. برای استفاده احتمالی گروه‌ها یا محصولات مستقل، مرز Tenant و جداسازی کامل داده و هویت از ابتدا چگونه لحاظ شود؟
 ۱۳. نسخه پشتیبانی‌شده Python، سازگاری Dependencyهای AI و Document Processing، Static Type Checker و ابزار تولید TypeScript از OpenAPI چه Baselineای داشته باشند؟ جهت زبان و Framework در ADR-0007 تأیید شده؛ Baseline اجرایی و نسخه‌ها همچنان نیازمند اعتبارسنجی‌اند.
 
 
