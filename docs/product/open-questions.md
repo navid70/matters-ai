@@ -15,7 +15,8 @@ This document tracks the resolution status of the questions in [Product Brief](p
 | Q-09 | Need for durable workflow or agent orchestration infrastructure | Open | Discovery record and ADR |
 | Q-10 | Observability, audit, Persian AI evaluation, feedback, and prompt/tool versioning | Open | Evaluation and observability design |
 | Q-11 | Deployment, network, secrets, backup/recovery, high availability, monitoring, and capacity | Open | Infrastructure ADR |
-| Q-12 | Future tenant and product-level identity/data isolation | Open | Multi-tenancy ADR |\n| Q-13 | Supported Python runtime, AI/document dependency compatibility, static type checker, and OpenAPI TypeScript generation baseline | Backend language/framework accepted (ADR-0007); exact runtime and tooling baseline pending compatibility validation | Runtime compatibility matrix and toolchain baseline |
+| Q-12 | Future tenant and product-level identity/data isolation | Open | Multi-tenancy ADR |
+| Q-13 | Supported Python runtime, AI/document dependency compatibility, static type checker, and OpenAPI TypeScript generation baseline | Backend language/framework accepted (ADR-0007); exact runtime and tooling baseline pending compatibility validation | Runtime compatibility matrix and toolchain baseline |
 
 ## Resolution Rules
 

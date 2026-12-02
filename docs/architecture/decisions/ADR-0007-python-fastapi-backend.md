@@ -14,7 +14,7 @@ The backend boundary is independent of DEEP (ADR-0004). Its internal structure i
 
 The workload combines I/O-bound API and provider calls with document parsing, OCR, indexing, evaluation, and other background work that may be CPU- or memory-intensive. Initial model inference is cloud-first; local inference is a future option and is not a reason to couple model serving to the application runtime. Deployment remains on-premises within approved company infrastructure, but the operating system, container topology, and production hosting design are not selected here.
 
-The decision must balance AI/document ecosystem maturity, maintainability, security, explicit module boundaries, worker execution, team capability, and long-term cost. The AI Engineering Knowledge Base advises choosing runtime separately from model inference, selecting execution mechanisms from workflow constraints, and avoiding speculative frameworks or agent hierarchies.
+The decision must balance AI/document ecosystem maturity, maintainability, security, explicit module boundaries, worker execution, team capability, and long-term cost. The AI Engineering Knowledge Base advises choosing runtime separately from model inference (SYS-002), selecting execution mechanisms from workflow constraints (SYS-004), preferring portable on-prem equivalents where appropriate (SYS-005), and avoiding speculative frameworks or agent hierarchies (SYS-001). The UnderCover course repository's FastAPI pilot is an example, not a stack mandate; this decision is based on Matters AI's requirements and does not copy its complete technology stack.
 
 ## Decision Drivers
 

@@ -99,7 +99,7 @@ Independent Matters AI Backend
 
 جهت معماری انتقال و واگذاری امن Identity / Authorization Context با Token Exchange و توکن محدود به Audience مطابق [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) تأیید شده است؛ قرارداد اجرایی و بازبینی امنیتی با مالک DEEP هنوز باز است. این تصمیم، استقلال مرز سرویس را تأیید می‌کند اما به‌تنهایی روش استقرار، زبان، Framework یا ساختار داخلی آن را تعیین نمی‌کند.
 
-FastAPI گزینه پیشنهادی برای Backend اختصاصی است، نه تصمیمی که پیاده‌سازی آن از قبل انجام شده باشد. مستقل بودن Backend از DEEP تأیید شده است؛ انتخاب FastAPI، Orchestration Framework، دیتابیس، Vector Store و Deployment Topology همچنان نیازمند Discovery و ADR جداگانه است.
+انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) تأیید شده است؛ این تصمیم به معنی پیاده‌سازی Backend نیست. Orchestration Framework، دیتابیس، Vector Store و Deployment Topology همچنان نیازمند Discovery و ADR جداگانه‌اند.
 
 موارد زیر گزینه‌های مشروط‌اند و نباید بدون اثبات نیاز وارد معماری شوند:
 
@@ -197,9 +197,9 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 - **DEEP:** مرجع هویت سازمانی، مجوزها و منطق کسب‌وکاری موجودی باقی می‌ماند که هم‌اکنون مالک آن است. AI Backend باید از APIهای مجاز DEEP استفاده کند و منطق کسب‌وکار آن را کپی یا بازنویسی نکند.
 - **Matters AI Backend:** یک Application / Service Boundary مستقل از DEEP است و مسئول Agentها، Retrieval، RAG، AI-specific policy، Tool Integration و قابلیت‌های اختصاصی AI خواهد بود. استقلال سرویس به معنی الزام به Microservices نیست.
 - **ارتباط بین سرویس‌ها:** ارتباط AI Backend با DEEP از مسیر APIهای احراز هویت‌شده و Server-to-Server انجام می‌شود. اتصال مستقیم AI Backend به دیتابیس عملیاتی DEEP برای دور زدن APIها مجاز نیست.
-- **وضعیت فعلی تصمیم‌ها:** معماری داخلی Modular Monolith در ADR-0005 و جهت Identity Federation و Delegated Authorization در ADR-0006 تأیید شده‌اند. قرارداد اجرایی هویت، Claims / Scopes، Runtime، Database، Vector Store و Deployment Topology همچنان باز هستند.
+- **وضعیت فعلی تصمیم‌ها:** معماری داخلی Modular Monolith در ADR-0005، جهت Identity Federation و Delegated Authorization در ADR-0006 و انتخاب Python + FastAPI در ADR-0007 تأیید شده‌اند. قرارداد اجرایی هویت، Claims / Scopes، نسخه دقیق Runtime و Dependencyها، Database، Vector Store و Deployment Topology همچنان باز هستند.
 
-این تصمیم هیچ Framework، زبان برنامه‌نویسی، مدل، Provider یا فناوری ذخیره‌سازی را انتخاب نمی‌کند. برای جزئیات به [ADR-0004](../architecture/decisions/ADR-0004-independent-ai-backend-boundary.md) مراجعه شود.
+ADR-0004 به‌تنهایی Framework، زبان برنامه‌نویسی، مدل، Provider یا فناوری ذخیره‌سازی را انتخاب نمی‌کند؛ انتخاب‌های بعدی در ADRهای مرتبط ثبت می‌شوند. برای مرز Backend به [ADR-0004](../architecture/decisions/ADR-0004-independent-ai-backend-boundary.md) مراجعه شود.
 
 ## منابع مبنا
 
