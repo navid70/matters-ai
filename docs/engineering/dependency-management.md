@@ -2,7 +2,7 @@
 
 ## Current Scope
 
-The repository currently contains engineering documentation and repository-validation tooling, not an application runtime. No application package manager, framework, or runtime dependency strategy is selected. This policy governs future dependencies without preselecting a stack.
+The repository currently contains engineering documentation and repository-validation tooling, not an application runtime. Python and FastAPI are selected under [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md), and uv is the accepted Python project/dependency manager. Exact Python and package versions remain pending compatibility validation under Q-13. This policy governs future dependencies.
 
 ## Principles
 

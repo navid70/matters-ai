@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-This document describes the accepted product boundaries and a technology-neutral conceptual architecture. It is not an implementation blueprint and does not approve a runtime, framework, database, vector store, orchestration library, model provider, or deployment topology.
+This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); exact runtime/dependency versions, database, vector store, queue, orchestration library, model provider, and deployment topology remain open.
 
 The approved Product Brief and its 2 December 2026 scope addendum are the product context. Material architecture decisions must be recorded as ADRs.
 
@@ -56,7 +56,7 @@ The diagram shows service and trust boundaries, not a decision to split internal
 - The AI backend must not connect directly to DEEP's operational database to bypass its API and authorization boundary.
 - The backend's internal structure is accepted as a Modular Monolith with independently runnable API and Worker hosts, as recorded in [ADR-0005](decisions/ADR-0005-modular-monolith-with-independent-workers.md).
 - [ADR-0006](decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegated authorization direction. The executable issuance/exchange, claims, scopes, revocation, and service-authentication contract still requires DEEP-owner and Security review.
-- ADR-0004 and ADR-0005 do not select a language, framework, database, vector store, model provider, orchestration framework, or production deployment topology.
+- [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) selects Python as the backend language and FastAPI as the HTTP framework. Exact Python and dependency versions, database, vector store, queue, model provider, orchestration framework, and production deployment topology remain open.
 
 ## Accepted Internal Architecture
 
@@ -92,7 +92,7 @@ Architecture constraints:
 - The capability areas in the diagram are initial logical boundaries, not a mandate for one package, deployable unit, or independently versioned module per area. Their detailed decomposition is validated during implementation discovery.
 - Extract a module into a separately deployed service only when measured scaling, isolation, security, team ownership, or operational needs justify the added distributed-systems cost. Extraction requires a separately reviewed contract, data ownership, migration, and reliability design.
 
-This decision does not select a programming language, framework, database, message broker, job queue, orchestration framework, container topology, or production deployment model.
+ADR-0005 does not select the programming language or HTTP framework; [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) now selects Python and FastAPI. This does not select a database, message broker, job queue, orchestration framework, container topology, or production deployment model.
 
 ## Accepted Identity and Authorization Direction
 

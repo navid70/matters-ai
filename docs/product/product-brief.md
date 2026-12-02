@@ -99,7 +99,7 @@ Independent Matters AI Backend
 
 جهت معماری انتقال و واگذاری امن Identity / Authorization Context با Token Exchange و توکن محدود به Audience مطابق [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) تأیید شده است؛ قرارداد اجرایی و بازبینی امنیتی با مالک DEEP هنوز باز است. این تصمیم، استقلال مرز سرویس را تأیید می‌کند اما به‌تنهایی روش استقرار، زبان، Framework یا ساختار داخلی آن را تعیین نمی‌کند.
 
-FastAPI گزینه پیشنهادی برای Backend اختصاصی است، نه تصمیمی که پیاده‌سازی آن از قبل انجام شده باشد. مستقل بودن Backend از DEEP تأیید شده است؛ انتخاب FastAPI، Orchestration Framework، دیتابیس، Vector Store و Deployment Topology همچنان نیازمند Discovery و ADR جداگانه است.
+انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) تأیید شده است؛ این تصمیم به معنی پیاده‌سازی Backend نیست. Orchestration Framework، دیتابیس، Vector Store و Deployment Topology همچنان نیازمند Discovery و ADR جداگانه‌اند.
 
 موارد زیر گزینه‌های مشروط‌اند و نباید بدون اثبات نیاز وارد معماری شوند:
 
@@ -155,7 +155,7 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 - مخزن Frontend موجود: [Dana-Energy/matters](https://github.com/Dana-Energy/matters) (خصوصی).
 - README و `package.json` شاخه پیش‌فرض `main`، Matters را یک پورتال سازمانی مبتنی بر React و TypeScript با Vite معرفی می‌کنند؛ در آن از ابزارهایی مانند React Router، Mantine، Redux Toolkit، TanStack Query و PWA/Workbox نیز استفاده شده است.
 - فایل‌های شاخه `main` لزوماً وضعیت آخرین شاخه توسعه را نشان نمی‌دهند. پیش از هر تصمیم فنی، شاخه فعال و وضعیت واقعی کد باید بررسی شود.
-- Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است؛ FastAPI همچنان فقط گزینه پیشنهادی است و Runtime، محل استقرار، ساختار داخلی و وضعیت پیاده‌سازی آن هنوز انتخاب یا اثبات نشده‌اند.
+- Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است. انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) ثبت شده است؛ نسخه دقیق Runtime و Dependencyها، سیستم‌عامل استقرار، Database، Queue، Orchestration و Deployment Topology هنوز نیازمند بررسی و تصمیم جداگانه‌اند. این تصمیم به معنی پیاده‌سازی Backend نیست.
 - سازمان حدود ۱۰۰۰ کارمند دارد، اما تعداد درخواست‌های هم‌زمان و الگوی بار هنوز مشخص نیست. ظرفیت مدل و زیرساخت باید با اندازه‌گیری و Load Test تعیین شود، نه صرفاً بر اساس تعداد کارکنان.
 - مدل/Provider نهایی مشخص نشده است. Metis و Local LLM هر دو گزینه‌اند؛ بررسی مدل محلی DeepSeek-V4.1-Flash نیز باید به‌عنوان گزینه در حال ارزیابی تلقی شود، نه تصمیم نهایی محصول.
 
@@ -173,6 +173,7 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 ۱۰. Observability، Audit، Evals فارسی، مدیریت Feedback، نسخه‌بندی Prompt/Tool و معیارهای Release چگونه تعریف شوند؟  
 ۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟  
 ۱۲. برای استفاده احتمالی گروه‌ها یا محصولات مستقل، مرز Tenant و جداسازی کامل داده و هویت از ابتدا چگونه لحاظ شود؟
+۱۳. نسخه پشتیبانی‌شده Python، سازگاری Dependencyهای AI و Document Processing، Static Type Checker و ابزار تولید TypeScript از OpenAPI چه Baselineای داشته باشند؟ جهت زبان و Framework در ADR-0007 تأیید شده؛ Baseline اجرایی و نسخه‌ها همچنان نیازمند اعتبارسنجی‌اند.
 
 
 ## ۱۲. تصمیم تکمیلی تأییدشده درباره Scope فاز اول (۲ دسامبر ۲۰۲۶)
@@ -183,7 +184,7 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 - **اولین قابلیت عملیاتی:** اتصال کنترل‌شده به ServiceDesk Plus اولین Action Integration محصول است. این اتصال جایگزین سامانه مرجع نمی‌شود و ایجاد تیکت فقط پس از تأیید صریح کاربر، اعتبارسنجی سمت Backend و دریافت پاسخ موفق واقعی از ServiceDesk Plus مجاز است.
 - **پوشش حوزه‌ها:** هدف فاز اول پوشش پورتال‌های تیکتینگ فعال و مورد توافق است، نه فعال‌سازی کورکورانه همه Templateها. Rollout مرحله‌ای است و هر حوزه باید کاتالوگ، Template، فیلدهای الزامی، مالکیت، مجوزها و تأییدهای خود را تأیید کند.
 - **ترتیب تحویل:** ابتدا هسته تجربه، دانش پایه و یک جریان End-to-End کنترل‌شده ساخته و ارزیابی می‌شود؛ سپس پوشش حوزه‌ها به‌صورت مرحله‌ای گسترش می‌یابد و در پایلوت کیفیت، امنیت، هزینه و تجربه کاربر سنجیده می‌شود.
-- **عدم تعهد فناوری:** این تصمیم هیچ Backend Framework، Orchestration Framework، Database، Vector Store، Model Provider یا Deployment Topology را انتخاب نمی‌کند. گزینه‌های فنی همچنان تابع Discovery و ADR هستند.
+- **حدود تصمیم فناوری این Addendum:** این Addendum به‌تنهایی Backend Framework، Orchestration Framework، Database، Vector Store، Model Provider یا Deployment Topology را انتخاب نمی‌کند. پس از آن، [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) Python و FastAPI را به‌عنوان فناوری اصلی Backend انتخاب کرده است؛ سایر گزینه‌ها همچنان تابع Discovery و ADRهای جداگانه هستند.
 
 این Addendum تمرکز اولیه فاز اول بر تیکتینگ را حذف نمی‌کند: ServiceDesk Plus همچنان اولین Integration عملیاتی و مرجع تیکت است؛ RAG و Knowledge Hub هسته تجربه کاربر و مسیر دسترسی به دانش و خدمت را تشکیل می‌دهند.
 
@@ -196,9 +197,9 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 - **DEEP:** مرجع هویت سازمانی، مجوزها و منطق کسب‌وکاری موجودی باقی می‌ماند که هم‌اکنون مالک آن است. AI Backend باید از APIهای مجاز DEEP استفاده کند و منطق کسب‌وکار آن را کپی یا بازنویسی نکند.
 - **Matters AI Backend:** یک Application / Service Boundary مستقل از DEEP است و مسئول Agentها، Retrieval، RAG، AI-specific policy، Tool Integration و قابلیت‌های اختصاصی AI خواهد بود. استقلال سرویس به معنی الزام به Microservices نیست.
 - **ارتباط بین سرویس‌ها:** ارتباط AI Backend با DEEP از مسیر APIهای احراز هویت‌شده و Server-to-Server انجام می‌شود. اتصال مستقیم AI Backend به دیتابیس عملیاتی DEEP برای دور زدن APIها مجاز نیست.
-- **وضعیت فعلی تصمیم‌ها:** معماری داخلی Modular Monolith در ADR-0005 و جهت Identity Federation و Delegated Authorization در ADR-0006 تأیید شده‌اند. قرارداد اجرایی هویت، Claims / Scopes، Runtime، Database، Vector Store و Deployment Topology همچنان باز هستند.
+- **وضعیت فعلی تصمیم‌ها:** معماری داخلی Modular Monolith در ADR-0005، جهت Identity Federation و Delegated Authorization در ADR-0006 و انتخاب Python + FastAPI در ADR-0007 تأیید شده‌اند. قرارداد اجرایی هویت، Claims / Scopes، نسخه دقیق Runtime و Dependencyها، Database، Vector Store و Deployment Topology همچنان باز هستند.
 
-این تصمیم هیچ Framework، زبان برنامه‌نویسی، مدل، Provider یا فناوری ذخیره‌سازی را انتخاب نمی‌کند. برای جزئیات به [ADR-0004](../architecture/decisions/ADR-0004-independent-ai-backend-boundary.md) مراجعه شود.
+ADR-0004 به‌تنهایی Framework، زبان برنامه‌نویسی، مدل، Provider یا فناوری ذخیره‌سازی را انتخاب نمی‌کند؛ انتخاب‌های بعدی در ADRهای مرتبط ثبت می‌شوند. برای مرز Backend به [ADR-0004](../architecture/decisions/ADR-0004-independent-ai-backend-boundary.md) مراجعه شود.
 
 ## منابع مبنا
 

@@ -28,7 +28,7 @@ OpenSpec owns specifications and change management. Superpowers provides enginee
 
 ## Technology decisions
 
-No application runtime, backend framework, orchestration framework, database, vector store, model provider, or deployment topology is selected by this repository bootstrap. Those decisions require discovery and explicit approval.
+Python is the accepted primary backend language and FastAPI the accepted HTTP API framework under [ADR-0007](docs/architecture/decisions/ADR-0007-python-fastapi-backend.md). Exact runtime/dependency versions, type checker, database, vector store, queue, orchestration framework, model provider, and deployment topology remain subject to compatibility validation and separate decisions.
 
 ## Current status
 
