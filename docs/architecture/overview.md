@@ -55,7 +55,7 @@ The diagram shows service and trust boundaries, not a decision to split internal
 - DEEP remains the owner of its existing enterprise identity, authorization, and business logic. The AI backend must reuse approved DEEP APIs rather than duplicate that logic.
 - The AI backend must not connect directly to DEEP's operational database to bypass its API and authorization boundary.
 - The backend's internal structure is accepted as a Modular Monolith with independently runnable API and Worker hosts, as recorded in [ADR-0005](decisions/ADR-0005-modular-monolith-with-independent-workers.md).
-- The exact SSO, token exchange, claims, scopes, and delegated user-context contract remains open under Q-04 and requires DEEP-owner and security review before implementation.
+- [ADR-0006](decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegated authorization direction. The executable issuance/exchange, claims, scopes, revocation, and service-authentication contract still requires DEEP-owner and Security review.
 - ADR-0004 and ADR-0005 do not select a language, framework, database, vector store, model provider, orchestration framework, or production deployment topology.
 
 ## Accepted Internal Architecture
@@ -93,6 +93,12 @@ Architecture constraints:
 - Extract a module into a separately deployed service only when measured scaling, isolation, security, team ownership, or operational needs justify the added distributed-systems cost. Extraction requires a separately reviewed contract, data ownership, migration, and reliability design.
 
 This decision does not select a programming language, framework, database, message broker, job queue, orchestration framework, container topology, or production deployment model.
+
+## Accepted Identity and Authorization Direction
+
+[ADR-0006](decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) defines a provider-independent Identity & Access module within the Modular Monolith. DEEP (or its approved identity provider) remains authoritative for enterprise identity and permissions it owns. Matters obtains a short-lived access token intended for Matters AI through the existing enterprise session and an approved issuance flow. AI validates this credential, resolves a trusted security context, and enforces AI-specific permissions and source-aware access. Downstream user-delegated calls use separately scoped, resource-specific credentials obtained through an authenticated exchange; never reuse an AI-audience token as a downstream API credential.
+
+User, delegated user and workload identities are distinct. Background jobs use workload credentials or verified user delegation and reauthorize sensitive operations at execution. No user access/refresh tokens or signing credentials may be serialized into jobs or exposed to the model. The same authorization and tenant boundaries apply to retrieval, cache access and tools. The final identity contract, provider migration details and tenancy model remain open for review and validation.
 
 ## Data Ownership
 

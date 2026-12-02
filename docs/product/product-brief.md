@@ -97,7 +97,7 @@ Independent Matters AI Backend
 
 **مرزهای تأییدشده:** Matters مالک تجربه کاربری است؛ DEEP مالک هویت سازمانی، مجوزها و منطق کسب‌وکاری موجودی است که هم‌اکنون مدیریت می‌کند؛ Matters AI مالک قابلیت‌ها و منطق اختصاصی AI است. Backend هوش مصنوعی نباید منطق DEEP را دوباره پیاده‌سازی کند یا برای دور زدن APIهای آن مستقیماً به دیتابیس عملیاتی DEEP متصل شود.
 
-قرارداد دقیق انتقال و واگذاری امن Identity / Authorization Context، از جمله روش SSO یا Token Exchange، هنوز باز است و باید پیش از پیاده‌سازی با مالک DEEP و تیم امنیت مشخص شود. این تصمیم، استقلال مرز سرویس را تأیید می‌کند اما به‌تنهایی روش استقرار، زبان، Framework یا ساختار داخلی آن را تعیین نمی‌کند.
+جهت معماری انتقال و واگذاری امن Identity / Authorization Context با Token Exchange و توکن محدود به Audience مطابق [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) تأیید شده است؛ قرارداد اجرایی و بازبینی امنیتی با مالک DEEP هنوز باز است. این تصمیم، استقلال مرز سرویس را تأیید می‌کند اما به‌تنهایی روش استقرار، زبان، Framework یا ساختار داخلی آن را تعیین نمی‌کند.
 
 FastAPI گزینه پیشنهادی برای Backend اختصاصی است، نه تصمیمی که پیاده‌سازی آن از قبل انجام شده باشد. مستقل بودن Backend از DEEP تأیید شده است؛ انتخاب FastAPI، Orchestration Framework، دیتابیس، Vector Store و Deployment Topology همچنان نیازمند Discovery و ADR جداگانه است.
 
@@ -164,7 +164,7 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 ۱. مرز Backend مستقل Matters AI با Matters و DEEP چیست؟ **تصمیم: Backend مستقل از DEEP؛** جزئیات قرارداد API و انتقال هویت در پرسش‌های بعدی بررسی می‌شود (ADR-0004).
 ۲. آیا یک Modular Monolith برای شروع مناسب‌تر است یا نیاز واقعی به سرویس‌های جدا وجود دارد؟  
 ۳. قرارداد امن و قابل اتکای ServiceDesk Plus برای فهرست خدمات، دریافت Template، ایجاد تیکت، خواندن وضعیت و افزودن یادداشت چیست؟  
-۴. قرارداد امن انتقال و واگذاری Identity / Authorization Context از DEEP به AI Backend چگونه است؟ منبع هویت سازمانی DEEP است؛ روش فنی انتقال و Delegation هنوز باز است.
+۴. قرارداد امن انتقال و واگذاری Identity / Authorization Context از DEEP به AI Backend چگونه است؟ جهت معماری در ADR-0006 تأیید شده؛ قرارداد اجرایی، شواهد Integration و بازبینی امنیتی هنوز باز هستند.
 ۵. چه عملیاتی نیازمند تأیید کاربر یا کارشناس‌اند و Idempotency و جلوگیری از Duplicate چگونه تضمین می‌شود؟  
 ۶. دانش هر حوزه از چه منابعی می‌آید، مالک آن کیست و مجوزها چگونه در Retrieval اعمال می‌شوند؟  
 ۷. کدام داده باید در PostgreSQL مستقل ذخیره شود و چه چیزی فقط در سامانه مرجع باقی بماند؟  
@@ -196,7 +196,7 @@ FastAPI گزینه پیشنهادی برای Backend اختصاصی است، ن�
 - **DEEP:** مرجع هویت سازمانی، مجوزها و منطق کسب‌وکاری موجودی باقی می‌ماند که هم‌اکنون مالک آن است. AI Backend باید از APIهای مجاز DEEP استفاده کند و منطق کسب‌وکار آن را کپی یا بازنویسی نکند.
 - **Matters AI Backend:** یک Application / Service Boundary مستقل از DEEP است و مسئول Agentها، Retrieval، RAG، AI-specific policy، Tool Integration و قابلیت‌های اختصاصی AI خواهد بود. استقلال سرویس به معنی الزام به Microservices نیست.
 - **ارتباط بین سرویس‌ها:** ارتباط AI Backend با DEEP از مسیر APIهای احراز هویت‌شده و Server-to-Server انجام می‌شود. اتصال مستقیم AI Backend به دیتابیس عملیاتی DEEP برای دور زدن APIها مجاز نیست.
-- **موارد حل‌نشده:** روش SSO، Token Exchange یا Delegation، قرارداد Claims / Scopes، ساختار داخلی Modular Monolith در برابر سرویس‌های جدا، Runtime، Database، Vector Store و Deployment Topology هنوز تصمیم‌گیری نشده‌اند.
+- **وضعیت فعلی تصمیم‌ها:** معماری داخلی Modular Monolith در ADR-0005 و جهت Identity Federation و Delegated Authorization در ADR-0006 تأیید شده‌اند. قرارداد اجرایی هویت، Claims / Scopes، Runtime، Database، Vector Store و Deployment Topology همچنان باز هستند.
 
 این تصمیم هیچ Framework، زبان برنامه‌نویسی، مدل، Provider یا فناوری ذخیره‌سازی را انتخاب نمی‌کند. برای جزئیات به [ADR-0004](../architecture/decisions/ADR-0004-independent-ai-backend-boundary.md) مراجعه شود.
 
