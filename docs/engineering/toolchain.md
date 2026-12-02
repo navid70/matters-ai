@@ -56,6 +56,8 @@ The OpenSpec CLI also provides standalone binaries; if using them, pin the exact
 | Installation | Separate installation in each harness |
 | Repository vendoring | Not allowed |
 
+The upstream v7.0.2 tag currently reports as unsigned in GitHub's tag verification metadata. The commit SHA identifies the reviewed source revision but is not a cryptographic authenticity guarantee. Review upstream provenance and source before adopting or upgrading the plugin.
+
 Install through the official harness distribution paths:
 
 - **Codex App / CLI:** install Superpowers from the official Codex plugin marketplace.
@@ -71,13 +73,15 @@ Third-party actions are pinned to full commit SHAs rather than mutable version t
 
 | Action | Release | Pinned commit |
 |---|---|---|
-| `actions/checkout` | `v4.2.2` | `11bd71901bbe5b1630ceea73d27597364c9af683` |
-| `actions/setup-node` | `v4.4.0` | `49933ea5288caeca8642d1e84afbd3f7d6820020` |
-| `gitleaks/gitleaks-action` | `v2.3.9` | `ff98106e4c7b2bc287b24eaf42907196329070c7` |
+| `actions/checkout` | `v7.0.1` | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
+| `actions/setup-node` | `v7.1.0` | `949feb2413d6458794dcd2491c4babbbce0c15c1` |
+| `gitleaks/gitleaks-action` | `v3.0.0` | `e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e` |
+
+The pinned action releases use the Node 24 Actions runtime. The OpenSpec CLI itself runs under the explicitly selected Node.js 22.20.0 toolchain. GitHub-hosted runners support the action runtime requirements.
 
 Dependabot is configured to propose updates for GitHub Actions. Review the release, source, permissions, and changelog before accepting an update.
 
-Gitleaks Action v2.3.9 does not require a license for a personal-account repository. If this repository is moved to a GitHub organization, its licensing requirements must be reviewed before relying on the workflow.
+Gitleaks Action v3 does not require a license for a personal-account repository. If this repository is moved to a GitHub organization, its licensing requirements must be reviewed before relying on the workflow.
 
 ## Upgrade Policy
 
