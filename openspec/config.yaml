@@ -16,10 +16,12 @@ context: |
 
   Python is the accepted primary backend language and FastAPI the accepted
   HTTP API framework under ADR-0007. Pydantic v2, Uvicorn, uv, Ruff, and pytest
-  are the accepted initial tooling baseline. Exact Python and dependency
-  versions, the static type checker, OpenAPI TypeScript generator, database,
-  vector store, queue, orchestration framework, model provider, and deployment
-  topology remain open pending compatibility validation or separate ADRs.
+  are the accepted initial tooling baseline. ADR-0008 accepts Pyright strict
+  and openapi-typescript. CPython 3.14 is the preferred compatibility candidate
+  and 3.15 the comparison candidate; the final Python runtime and exact
+  dependency/tool versions remain open. Database, vector store, queue,
+  orchestration framework, model provider, and deployment topology remain open
+  pending compatibility validation or separate ADRs.
   LangGraph, MCP, Dify, Hybrid Search, Metis API, and Local LLM remain conditional.
 
   System-of-record ownership stays with existing enterprise systems. ServiceDesk

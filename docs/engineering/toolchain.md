@@ -1,6 +1,6 @@
 # Engineering Toolchain and Version Policy
 
-This document records the versions used to bootstrap the repository; it is not the application runtime version lock. Python and FastAPI are selected for the application backend under [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md). The exact Python runtime and application dependency versions will be recorded after compatibility validation (Q-13).
+This document records the versions used to bootstrap the repository; it is not the application runtime version lock. Python and FastAPI are selected for the application backend under [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md). The accepted application toolchain direction is recorded below; the exact Python runtime and dependency versions will be recorded after compatibility validation (Q-13).
 
 ## OpenSpec
 
@@ -82,6 +82,23 @@ The pinned action releases use the Node 24 Actions runtime. The OpenSpec CLI its
 Dependabot is configured to propose updates for GitHub Actions. Review the release, source, permissions, and changelog before accepting an update.
 
 Gitleaks Action v3 does not require a license for a personal-account repository. If this repository is moved to a GitHub organization, its licensing requirements must be reviewed before relying on the workflow.
+
+## Application Toolchain Direction
+
+[ADR-0008](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the following direction, not an installed or tested runtime baseline.
+
+| Item | Baseline |
+|---|---|
+| CPython | Standard GIL-enabled build; 3.14 preferred compatibility candidate, 3.15 comparison candidate; 3.13 documented contingency only |
+| Python project/environment management | uv; `pyproject.toml`, `uv.lock`, `.python-version` when introduced |
+| HTTP / validation / ASGI | FastAPI, Pydantic v2, Uvicorn (ADR-0007) |
+| Lint / format | Ruff |
+| Static type checking | Pyright strict |
+| Tests | pytest |
+| API contracts | Deterministic backend-generated OpenAPI and openapi-typescript |
+| CI | Locked synchronization, lint, format, type checks, tests, contract drift and relevant supply-chain checks; preserve existing repository gates |
+
+Exact runtime and tool/dependency versions, Python and platform compatibility, Pyright distribution, and cross-repository API artifact delivery are pending Q-13 compatibility validation. Record the verified versions and commands here before scaffolding. No application manifest, dependency installation, lockfile or runtime CI configuration is introduced by this decision.
 
 ## Upgrade Policy
 
