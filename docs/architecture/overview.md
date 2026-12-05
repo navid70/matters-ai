@@ -104,6 +104,12 @@ User, delegated user and workload identities are distinct. Background jobs use w
 
 [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts on-premises x86-64 Linux VMs with Ubuntu Server LTS (26.04 preferred compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose. API and Worker hosts remain independently runnable from the shared codebase. Development, Staging and Production are logically isolated; future releases promote immutable validated artifacts through approved GitHub Actions workflows. Initial inference is cloud-first, independent of application hosting. Kubernetes is deferred pending evidence. Final OS/runtime compatibility, network and operational controls, persistent service placement, capacity, HA and recovery objectives remain open under Q-11. No provisioning or implementation is authorized by this direction.
 
+## Accepted Knowledge Architecture
+
+[ADR-0010](decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) accepts Hybrid Knowledge Governance: authoritative connected knowledge, expert-managed native knowledge, source-bound derived artifacts, and authorized live operational context rather than general indexing of operational records. Domain experts govern publication under shared risk-based rules. Resource-level authorization preserves source permissions and applies before protected evidence reaches rerankers, models or users, including derived artifacts and reuse paths.
+
+Independent workers perform asynchronous incremental and version-aware ingestion, with complete-revision activation, Persian-first structure-aware adaptive extraction, and quality gates. The balanced Phase 1 source/format scope and evaluation approach are recorded in the ADR. Source contracts, actual ACL mappings, storage/index technology, parser/OCR, model provider, queue and runtime compatibility are not selected by this decision. Q-06 remains open for executable specifications, owner/security review and validation.
+
 ## Data Ownership
 
 | Data | System of record / owner | AI-layer responsibility |

@@ -9,7 +9,7 @@ This document tracks the resolution status of the questions in [Product Brief](p
 | Q-03 | ServiceDesk Plus API contracts, templates, catalogues, and write capabilities | Open | Integration contract and ADR |
 | Q-04 | Secure propagation and delegation of user authorization context from DEEP to the AI backend | Architecture accepted (ADR-0006); executable contract and security review pending | [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) / API contract |
 | Q-05 | Ticket approval, idempotency, duplicate prevention, and failure recovery | Open | OpenSpec change and ADR |
-| Q-06 | Knowledge sources, ownership, review, publication, and access policy | Open | Knowledge governance specification |
+| Q-06 | Knowledge sources, ownership, review, publication, and access policy | Architecture and Phase 1 scope accepted ([ADR-0010](../architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md)); source contracts, executable specifications, owner/security review and empirical validation remain open | ADR-0010 / knowledge governance specification / source contracts and evaluation evidence |
 | Q-07 | Data owned by the AI layer versus data retained by systems of record | Open | Data architecture ADR |
 | Q-08 | Model Gateway, provider routing, egress policy, and fallback | Open | ADR and security review |
 | Q-09 | Need for durable workflow or agent orchestration infrastructure | Open | Discovery record and ADR |

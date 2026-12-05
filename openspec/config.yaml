@@ -29,6 +29,14 @@ context: |
   operational controls, capacity and HA remain open; Kubernetes is deferred.
   LangGraph, MCP, Dify, Hybrid Search, Metis API, and Local LLM remain conditional.
 
+  ADR-0010 accepts hybrid knowledge governance with balanced enterprise scope,
+  delegated risk-based publication, RBAC plus resource authorization, async
+  incremental/version-aware ingestion, adaptive structure-aware Persian-first
+  processing and knowledge quality gates. Source contracts, executable specs,
+  security review, parser/OCR, storage, queue, model choices and empirical
+  validation remain open. Protect all derived artifacts and reuse paths;
+  keep live operational data behind authorized APIs.
+
   System-of-record ownership stays with existing enterprise systems. ServiceDesk
   Plus remains the ticket system of record. The model must not access operational
   databases, credentials, or execution tools directly. Backend authorization,

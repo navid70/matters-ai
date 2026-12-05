@@ -30,6 +30,8 @@ OpenSpec owns specifications and change management. Superpowers provides enginee
 
 Python is the accepted primary backend language and FastAPI the accepted HTTP API framework under [ADR-0007](docs/architecture/decisions/ADR-0007-python-fastapi-backend.md). [ADR-0008](docs/architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts Pyright strict and openapi-typescript, with CPython 3.14 as the preferred compatibility candidate and 3.15 as the comparison candidate. [ADR-0009](docs/architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts On-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate; 24.04 fallback), Docker Engine and Docker Compose as the hosting direction. Final runtime/dependency versions, database, vector store, queue, orchestration framework, model provider, operational tooling, capacity, availability and detailed deployment topology remain subject to compatibility validation and separate decisions.
 
+[ADR-0010](docs/architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) accepts hybrid knowledge governance, balanced enterprise source scope, delegated risk-based publication, RBAC plus resource authorization, asynchronous incremental ingestion, Persian-first adaptive processing and knowledge quality gates. Source contracts, executable specifications, security review, dependency choices and empirical validation remain open.
+
 ## Current status
 
 The Engineering Foundation is complete; architecture discovery and decision-making are in progress. Application scaffolding and runtime implementation have not begun.
