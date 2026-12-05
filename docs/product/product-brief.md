@@ -171,7 +171,7 @@ Independent Matters AI Backend
 ۸. Model Gateway، انتخاب Metis یا Local LLM، سیاست خروج داده، Fallback و Routing چگونه طراحی شوند؟  
 ۹. چه سطحی از Workflow Engine یا Agent Orchestration واقعاً لازم است؟  
 ۱۰. Observability، Audit، Evals فارسی، مدیریت Feedback، نسخه‌بندی Prompt/Tool و معیارهای Release چگونه تعریف شوند؟  
-۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟ جهت میزبانی و Container Deployment طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ جزئیات اجرایی، سازگاری زیرساخت، ظرفیت و HA همچنان باز هستند.  
+۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟ جهت میزبانی و Container Deployment طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ جزئیات اجرایی، سازگاری زیرساخت، ظرفیت و HA همچنان باز هستند.
 ۱۲. برای استفاده احتمالی گروه‌ها یا محصولات مستقل، مرز Tenant و جداسازی کامل داده و هویت از ابتدا چگونه لحاظ شود؟
 ۱۳. نسخه پشتیبانی‌شده Python، سازگاری Dependencyهای AI و Document Processing، Static Type Checker و ابزار تولید TypeScript از OpenAPI چه Baselineای داشته باشند؟ جهت زبان و Framework در ADR-0007 تأیید شده؛ Pyright Strict و openapi-typescript طبق [ADR-0008](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md) پذیرفته شده‌اند. Python 3.14 گزینه ترجیحی بررسی سازگاری و 3.15 گزینه مقایسه است؛ Runtime نهایی، نسخه‌ها و Baseline اجرایی همچنان نیازمند اعتبارسنجی‌اند.
 
