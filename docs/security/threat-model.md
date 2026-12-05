@@ -52,6 +52,20 @@ The following are design requirements, not implemented controls or a completed s
 | Tenant spoofing, unsafe identity mapping or cache reuse | Cross-domain disclosure | Trusted subject/tenant mapping, resource-scoped policy, permission-aware retrieval and cache isolation tests |
 | Identity authority outage or signing-key rotation | Protected operations unavailable or unsafe bypass | Bounded retries and key caching, monitored rollover, deny unauthorized fallback, explicit failure behavior |
 
+## Knowledge Governance and Ingestion Threats (ADR-0010)
+
+The following are design requirements; independent security review of executable source contracts and controls remains pending. See [ADR-0010](../architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md).
+
+| Threat | Potential impact | Required mitigation |
+|---|---|---|
+| Untrusted source ACL mapping, overly broad connector privileges or unauthorized publication | Cross-domain disclosure | Verify source contracts and ownership; restrict workload identities; use source-constrained resource policy and authorized review/publication |
+| Revoked or withdrawn content remains in index, cache, history or citations | Unauthorized reuse or disclosure | Recheck current policy/eligibility, bound freshness, invalidate access independently of artifact cleanup, deny when authorization is unknown |
+| Duplicate/stale jobs, missed source deletion or partial index activation | Incorrect or ineligible knowledge exposed | Version-aware idempotency, reconciliation, supersession guards and complete-revision activation |
+| Document/URL parser exploitation, resource exhaustion, forged webhooks | Unauthorized network access or service disruption | Approved destinations, SSRF controls, input validation and quarantine, limited parser resources/privileges, authenticated event validation and reconciliation |
+| Corrupted OCR/table data, forged provenance or conflicting policy | Incorrect grounded-looking advice | Source-faithful evidence, extraction/quality gates, traceable revisions, domain review and abstention |
+| Unauthorized content exposed to rerankers, embeddings, vision or evaluator providers | External disclosure | Trusted authorization where applicable, approved workload permissions and Q-08 egress policy; no implicit provider approval |
+| Compensating security failures with aggregate quality scores or AI approval | Unsafe publication | Non-overridable hard gates, human approval when required, calibrated evaluations and negative tests |
+
 ## Security Assumptions to Validate
 
 - [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegation direction. Confirm production issuer, token issuance/exchange, audience, scopes, subject/tenant mapping, workload authentication, revocation, key rotation, permission cache freshness and failure policy with DEEP owners and Security before implementation.

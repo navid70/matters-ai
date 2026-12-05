@@ -16,6 +16,8 @@ Evaluation must demonstrate that Matters AI retrieves authorized and relevant kn
 
 | Category | What it checks | Candidate metrics / evidence |
 |---|---|---|
+| Source and extraction quality | Valid source, Persian/mixed-language reading order, faithful tables, dates and numbers | CER, WER, reading-order checks, cell accuracy, exact numeric match |
+| Index integrity and freshness | Complete eligible revision, correct provenance, timely updates and withdrawal | Revision/metadata checks, indexing lag, reconciliation and invalidation tests |
 | Retrieval relevance | Relevant sources appear in top results | Recall@K, Precision@K, MRR, nDCG |
 | Answer correctness | Answer is supported and complete | Expert rubric, exact-match where applicable |
 | Groundedness | Claims are supported by retrieved evidence | Groundedness rubric, unsupported-claim rate |
@@ -32,6 +34,7 @@ These are candidate measurements. Final metrics and thresholds require represent
 ## Test Set Design
 
 Include:
+- Representative approved Persian/mixed-language documents, including text/scanned PDFs, complex RTL tables, Office documents, HTML and structured content, with verified extraction ground truth.
 - Common Persian questions and natural spelling/wording variation.
 - Domain-specific terminology and service catalogue language.
 - Ambiguous, incomplete, and out-of-scope requests.
@@ -47,6 +50,7 @@ Include:
 Each evaluation run should record:
 
 - Dataset and test-case version.
+- Source revision, parser/OCR, normalization, chunking and embedding configuration versions where relevant.
 - Model provider and model version.
 - Prompt version.
 - Retrieval/index and ranking configuration version.
@@ -58,9 +62,11 @@ Each evaluation run should record:
 
 Material changes to model, prompt, retrieval, chunking, reranking, permissions, tool schema, or action flow must run the relevant evaluation subset before release. R3/R4 changes require explicit authorization and security review. A release must not proceed when a critical authorization or safety regression is unresolved.
 
+[ADR-0010](../architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) separates source acceptance, extraction quality, index integrity, publication readiness and continuous evaluation. Security and critical eligibility/integrity gates cannot be compensated by aggregate scores. Assess extraction, retrieval and generation separately. Any observed unauthorized disclosure in the defined security suite blocks release; passing that suite does not prove absence of all leakage.
+
 ## Human Evaluation
 
-Use qualified domain reviewers for correctness, source quality, Persian-language behavior, and workflow usefulness. Keep evaluator instructions and scoring rubrics versioned. Resolve disagreement through documented adjudication rather than silently averaging incompatible judgments.
+Use qualified domain reviewers for correctness, source quality, Persian-language behavior, and workflow usefulness. Keep evaluator instructions and scoring rubrics versioned. Resolve disagreement through documented adjudication rather than silently averaging incompatible judgments. Use LLM-as-a-judge only as a calibrated complement to deterministic checks and expert labels; it must not authorize access or publication.
 
 ## Baselines and Thresholds
 
