@@ -157,7 +157,7 @@ Independent Matters AI Backend
 - فایل‌های شاخه `main` لزوماً وضعیت آخرین شاخه توسعه را نشان نمی‌دهند. پیش از هر تصمیم فنی، شاخه فعال و وضعیت واقعی کد باید بررسی شود.
 - Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است. انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) ثبت شده است؛ نسخه دقیق Runtime و Dependencyها، نسخه دقیق سیستم‌عامل استقرار، جزئیات اجرایی Database و Retrieval، Queue، Orchestration و Deployment Topology هنوز نیازمند بررسی و تصمیم جداگانه‌اند. جهت میزبانی داخلی روی Linux VM، Ubuntu Server LTS و Docker Engine / Compose طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ سازگاری و جزئیات اجرایی هنوز باز هستند. این تصمیم به معنی پیاده‌سازی Backend نیست.
 - سازمان حدود ۱۰۰۰ کارمند دارد، اما تعداد درخواست‌های هم‌زمان و الگوی بار هنوز مشخص نیست. ظرفیت مدل و زیرساخت باید با اندازه‌گیری و Load Test تعیین شود، نه صرفاً بر اساس تعداد کارکنان.
-- مدل/Provider نهایی مشخص نشده است. Metis و AvalAI کاندید ارزیابی هستند؛ LiteLLM Proxy جهت ترجیحی مشروط است و Local LLM، از جمله گزینه‌های مدل محلی، نیازمند بررسی جداگانه است.
+- مدل/Provider نهایی مشخص نشده است. Metis و AvalAI کاندید ارزیابی هستند؛ LiteLLM Proxy جهت ترجیحی مشروط است و Local LLM، از جمله DeepSeek-V4.1-Flash به‌عنوان گزینه در حال ارزیابی، نیازمند بررسی جداگانه است.
 
 ## ۱۱. تصمیم‌های باز برای گفت‌وگوی معماری
 
