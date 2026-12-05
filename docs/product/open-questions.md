@@ -16,7 +16,7 @@ This document tracks the resolution status of the questions in [Product Brief](p
 | Q-10 | Observability, audit, Persian AI evaluation, feedback, and prompt/tool versioning | Open | Evaluation and observability design |
 | Q-11 | Deployment, network, secrets, backup/recovery, high availability, monitoring, and capacity | Open | Infrastructure ADR |
 | Q-12 | Future tenant and product-level identity/data isolation | Open | Multi-tenancy ADR |
-| Q-13 | Supported Python runtime, AI/document dependency compatibility, static type checker, and OpenAPI TypeScript generation baseline | Backend language/framework accepted (ADR-0007); exact runtime and tooling baseline pending compatibility validation | Runtime compatibility matrix and toolchain baseline |
+| Q-13 | Supported Python runtime, AI/document dependency compatibility, static type checker, and OpenAPI TypeScript generation baseline | Backend language/framework accepted (ADR-0007); toolchain direction accepted ([ADR-0008](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md)); Q-13 remains open for runtime compatibility and exact versions | Runtime compatibility matrix and toolchain baseline |
 
 ## Resolution Rules
 
@@ -24,4 +24,4 @@ This document tracks the resolution status of the questions in [Product Brief](p
 - Record evidence from the actual system, API, license, environment, or stakeholder.
 - A decision that changes a durable architecture constraint requires an ADR.
 - A decision that changes observable product behavior requires an OpenSpec change.
-- Python and FastAPI are accepted under [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md). Keep exact runtime/dependency versions, static type checker, OpenAPI generator, LangGraph, MCP, Dify, Hybrid Search, Metis API, Local LLM, database, vector store, queue, and deployment choices open until discovery and compatibility validation support a decision.
+- Python and FastAPI are accepted under [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md). Pyright strict and openapi-typescript are accepted under ADR-0008; Python 3.14 and 3.15 are compatibility candidates, not final runtime selections. Keep exact runtime/dependency and tool versions, LangGraph, MCP, Dify, Hybrid Search, Metis API, Local LLM, database, vector store, queue, and deployment choices open until discovery and compatibility validation support a decision.

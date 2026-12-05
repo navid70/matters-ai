@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); exact runtime/dependency versions, database, vector store, queue, orchestration library, model provider, and deployment topology remain open.
+This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). Final runtime/dependency versions, database, vector store, queue, orchestration library, model provider, and deployment topology remain open.
 
 The approved Product Brief and its 2 December 2026 scope addendum are the product context. Material architecture decisions must be recorded as ADRs.
 
