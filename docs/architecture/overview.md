@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). Final runtime/dependency versions, database, vector store, queue, orchestration library, model provider, and deployment topology remain open.
+This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts On-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate; 24.04 fallback), Docker Engine and Docker Compose as the hosting direction. Final runtime/dependency versions, database, vector store, queue, orchestration library, model provider, capacity and detailed deployment topology remain open.
 
 The approved Product Brief and its 2 December 2026 scope addendum are the product context. Material architecture decisions must be recorded as ADRs.
 
@@ -92,13 +92,17 @@ Architecture constraints:
 - The capability areas in the diagram are initial logical boundaries, not a mandate for one package, deployable unit, or independently versioned module per area. Their detailed decomposition is validated during implementation discovery.
 - Extract a module into a separately deployed service only when measured scaling, isolation, security, team ownership, or operational needs justify the added distributed-systems cost. Extraction requires a separately reviewed contract, data ownership, migration, and reliability design.
 
-ADR-0005 does not select the programming language or HTTP framework; [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) now selects Python and FastAPI. This does not select a database, message broker, job queue, orchestration framework, container topology, or production deployment model.
+ADR-0005 does not select the programming language or HTTP framework; [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) now selects Python and FastAPI. These ADRs do not select a database, message broker, job queue, orchestration framework, container topology, or production deployment model. ADR-0009 establishes the container-based hosting direction; the final physical topology remains open.
 
 ## Accepted Identity and Authorization Direction
 
 [ADR-0006](decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) defines a provider-independent Identity & Access module within the Modular Monolith. DEEP (or its approved identity provider) remains authoritative for enterprise identity and permissions it owns. Matters obtains a short-lived access token intended for Matters AI through the existing enterprise session and an approved issuance flow. AI validates this credential, resolves a trusted security context, and enforces AI-specific permissions and source-aware access. Downstream user-delegated calls use separately scoped, resource-specific credentials obtained through an authenticated exchange; never reuse an AI-audience token as a downstream API credential.
 
 User, delegated user and workload identities are distinct. Background jobs use workload credentials or verified user delegation and reauthorize sensitive operations at execution. No user access/refresh tokens or signing credentials may be serialized into jobs or exposed to the model. The same authorization and tenant boundaries apply to retrieval, cache access and tools. The final identity contract, provider migration details and tenancy model remain open for review and validation.
+
+## Accepted Hosting Direction
+
+[ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts on-premises x86-64 Linux VMs with Ubuntu Server LTS (26.04 preferred compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose. API and Worker hosts remain independently runnable from the shared codebase. Development, Staging and Production are logically isolated; future releases promote immutable validated artifacts through approved GitHub Actions workflows. Initial inference is cloud-first, independent of application hosting. Kubernetes is deferred pending evidence. Final OS/runtime compatibility, network and operational controls, persistent service placement, capacity, HA and recovery objectives remain open under Q-11. No provisioning or implementation is authorized by this direction.
 
 ## Data Ownership
 
