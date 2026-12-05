@@ -25,7 +25,8 @@ This baseline defines mandatory security constraints for Matters AI. It is techn
 
 - The model is an untrusted reasoning component, not an identity provider or policy enforcement point.
 - Do not provide the model with operational database credentials, system access tokens, secrets, or direct privileged network access.
-- Send only approved, minimized, and appropriately classified data to an external provider.
+- Send only authorized data necessary for an approved purpose to approved provider routes under reviewed processing terms; preserve applicable data classification and owner/legal restrictions. [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) does not require classification-based routing or blanket redaction by default; apply targeted restrictions/redaction when required and deny unapproved data or destinations. This direction is not operational egress approval.
+- Restrict Model Gateway access to approved workloads and configured routes; prevent untrusted credential/base-URL/routing overrides, isolate provider secrets and administrative functions, verify artifact provenance and current security advisories, and require independent Security approval before use.
 - Record provider, model version, data-egress policy, and relevant request metadata without logging sensitive payloads unnecessarily.
 - Provide a controlled local-model or unavailable-provider path only if approved by architecture and operations.
 
