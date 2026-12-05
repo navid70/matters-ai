@@ -155,7 +155,7 @@ Independent Matters AI Backend
 - مخزن Frontend موجود: [Dana-Energy/matters](https://github.com/Dana-Energy/matters) (خصوصی).
 - README و `package.json` شاخه پیش‌فرض `main`، Matters را یک پورتال سازمانی مبتنی بر React و TypeScript با Vite معرفی می‌کنند؛ در آن از ابزارهایی مانند React Router، Mantine، Redux Toolkit، TanStack Query و PWA/Workbox نیز استفاده شده است.
 - فایل‌های شاخه `main` لزوماً وضعیت آخرین شاخه توسعه را نشان نمی‌دهند. پیش از هر تصمیم فنی، شاخه فعال و وضعیت واقعی کد باید بررسی شود.
-- Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است. انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) ثبت شده است؛ نسخه دقیق Runtime و Dependencyها، سیستم‌عامل استقرار، Database، Queue، Orchestration و Deployment Topology هنوز نیازمند بررسی و تصمیم جداگانه‌اند. این تصمیم به معنی پیاده‌سازی Backend نیست.
+- Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است. انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) ثبت شده است؛ نسخه دقیق Runtime و Dependencyها، نسخه دقیق سیستم‌عامل استقرار، Database، Queue، Orchestration و جزئیات Deployment Topology هنوز نیازمند بررسی و تصمیم جداگانه‌اند. جهت میزبانی داخلی روی Linux VM، Ubuntu Server LTS و Docker Engine / Compose طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ سازگاری و جزئیات اجرایی هنوز باز هستند. این تصمیم به معنی پیاده‌سازی Backend نیست.
 - سازمان حدود ۱۰۰۰ کارمند دارد، اما تعداد درخواست‌های هم‌زمان و الگوی بار هنوز مشخص نیست. ظرفیت مدل و زیرساخت باید با اندازه‌گیری و Load Test تعیین شود، نه صرفاً بر اساس تعداد کارکنان.
 - مدل/Provider نهایی مشخص نشده است. Metis و Local LLM هر دو گزینه‌اند؛ بررسی مدل محلی DeepSeek-V4.1-Flash نیز باید به‌عنوان گزینه در حال ارزیابی تلقی شود، نه تصمیم نهایی محصول.
 
@@ -171,7 +171,7 @@ Independent Matters AI Backend
 ۸. Model Gateway، انتخاب Metis یا Local LLM، سیاست خروج داده، Fallback و Routing چگونه طراحی شوند؟  
 ۹. چه سطحی از Workflow Engine یا Agent Orchestration واقعاً لازم است؟  
 ۱۰. Observability، Audit، Evals فارسی، مدیریت Feedback، نسخه‌بندی Prompt/Tool و معیارهای Release چگونه تعریف شوند؟  
-۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟  
+۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟ جهت میزبانی و Container Deployment طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ جزئیات اجرایی، سازگاری زیرساخت، ظرفیت و HA همچنان باز هستند.
 ۱۲. برای استفاده احتمالی گروه‌ها یا محصولات مستقل، مرز Tenant و جداسازی کامل داده و هویت از ابتدا چگونه لحاظ شود؟
 ۱۳. نسخه پشتیبانی‌شده Python، سازگاری Dependencyهای AI و Document Processing، Static Type Checker و ابزار تولید TypeScript از OpenAPI چه Baselineای داشته باشند؟ جهت زبان و Framework در ADR-0007 تأیید شده؛ Pyright Strict و openapi-typescript طبق [ADR-0008](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md) پذیرفته شده‌اند. Python 3.14 گزینه ترجیحی بررسی سازگاری و 3.15 گزینه مقایسه است؛ Runtime نهایی، نسخه‌ها و Baseline اجرایی همچنان نیازمند اعتبارسنجی‌اند.
 
@@ -184,7 +184,7 @@ Independent Matters AI Backend
 - **اولین قابلیت عملیاتی:** اتصال کنترل‌شده به ServiceDesk Plus اولین Action Integration محصول است. این اتصال جایگزین سامانه مرجع نمی‌شود و ایجاد تیکت فقط پس از تأیید صریح کاربر، اعتبارسنجی سمت Backend و دریافت پاسخ موفق واقعی از ServiceDesk Plus مجاز است.
 - **پوشش حوزه‌ها:** هدف فاز اول پوشش پورتال‌های تیکتینگ فعال و مورد توافق است، نه فعال‌سازی کورکورانه همه Templateها. Rollout مرحله‌ای است و هر حوزه باید کاتالوگ، Template، فیلدهای الزامی، مالکیت، مجوزها و تأییدهای خود را تأیید کند.
 - **ترتیب تحویل:** ابتدا هسته تجربه، دانش پایه و یک جریان End-to-End کنترل‌شده ساخته و ارزیابی می‌شود؛ سپس پوشش حوزه‌ها به‌صورت مرحله‌ای گسترش می‌یابد و در پایلوت کیفیت، امنیت، هزینه و تجربه کاربر سنجیده می‌شود.
-- **حدود تصمیم فناوری این Addendum:** این Addendum به‌تنهایی Backend Framework، Orchestration Framework، Database، Vector Store، Model Provider یا Deployment Topology را انتخاب نمی‌کند. پس از آن، [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) Python و FastAPI را به‌عنوان فناوری اصلی Backend انتخاب کرده است؛ سایر گزینه‌ها همچنان تابع Discovery و ADRهای جداگانه هستند.
+- **حدود تصمیم فناوری این Addendum:** این Addendum به‌تنهایی Backend Framework، Orchestration Framework، Database، Vector Store، Model Provider یا Deployment Topology را انتخاب نمی‌کند. پس از آن، [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) Python و FastAPI را به‌عنوان فناوری اصلی Backend انتخاب کرده است؛ جهت میزبانی و Container Deployment در ADR-0009 پذیرفته شده است؛ سایر گزینه‌ها و جزئیات استقرار همچنان تابع Discovery و ADRهای جداگانه هستند.
 
 این Addendum تمرکز اولیه فاز اول بر تیکتینگ را حذف نمی‌کند: ServiceDesk Plus همچنان اولین Integration عملیاتی و مرجع تیکت است؛ RAG و Knowledge Hub هسته تجربه کاربر و مسیر دسترسی به دانش و خدمت را تشکیل می‌دهند.
 
