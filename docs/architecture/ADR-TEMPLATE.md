@@ -12,9 +12,11 @@ Describe the situation, constraints, and the decision that must be made. Separat
 
 ## Decision Drivers
 
-- <driver and why it matters>
+- <driver and why it matters; current, approved future or hard constraint; relative priority>
 
 ## Considered Options
+
+Apply the Architecture Decision Quality Gate in [Architecture Governance](governance.md#architecture-decision-quality-gate). Compare credible build/adopt alternatives on common criteria, cite evidence and identify uncertainties or material exclusions. State the strongest counterargument to the preferred option.
 
 ### Option 1 — <name>
 
@@ -52,4 +54,4 @@ Describe trust boundaries, permissions, data classification, egress, audit, and 
 
 ## Validation and Revisit Conditions
 
-State the evidence required to validate the decision and the conditions that would trigger reconsideration.
+State the required evidence, bounded validation or spike where warranted, acceptance conditions, fallback and revisit triggers. Distinguish measured results from documented capabilities and conditional direction from implementation approval.

@@ -33,7 +33,7 @@ Initial product-level threat model, based on the approved Product Brief and acce
 | Forged, stale, or ambiguous user approval | Unapproved ticket submission | Bind approval to exact action payload; expire approval; reauthorize at execution |
 | Duplicate or partially completed ticket submission | Duplicate records or inconsistent user state | Idempotency, authoritative response handling, reconciliation, and explicit failure states |
 | Malicious URL or document parser input | SSRF, parser exploit, resource exhaustion | URL allowlists, network egress restrictions, safe parsers, size limits, scanning, isolation |
-| Sensitive data sent to an external model provider | Data leakage or policy violation | Data classification, minimization, approved egress policy, redaction, provider governance |
+| Sensitive data sent to an external model provider | Data leakage or policy violation | Authorized necessary context, approved route and processing terms, applicable classification/owner restrictions and targeted redaction where required; no implicit external approval |
 | Secrets exposed in source, logs, or CI | Unauthorized access and persistence | Secret manager, least privilege, secret scanning, rotation and incident response |
 | Model or prompt regression | Incorrect answers, fabricated citations, unsafe behavior | Versioning, evaluation dataset, regression gates, monitoring and rollback |
 | Compromised or overprivileged coding agent | Unauthorized repository or environment changes | Least-privilege permissions, reviewed diffs, protected future PR workflow, no secrets in prompts, audit |
@@ -66,13 +66,25 @@ The following are design requirements; independent security review of executable
 | Unauthorized content exposed to rerankers, embeddings, vision or evaluator providers | External disclosure | Trusted authorization where applicable, approved workload permissions and Q-08 egress policy; no implicit provider approval |
 | Compensating security failures with aggregate quality scores or AI approval | Unsafe publication | Non-overridable hard gates, human approval when required, calibrated evaluations and negative tests |
 
+## Model Gateway, Data and Tenant Threats (ADR-0011 / ADR-0012)
+
+Design requirements under [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) and [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md); executable controls and independent Security review are pending.
+
+| Threat | Potential impact | Required mitigation |
+|---|---|---|
+| Gateway artifact compromise or credential/route override | Provider credential theft or unauthorized egress | Verified approved immutable artifact, advisory review, trusted workload authentication, explicit route/parameter allowlists, isolated secrets/admin and restricted egress |
+| Unapproved upstream provider, logging/callback or retry replay | Unauthorized disclosure or duplicate effects | Route-specific terms and approval, payload minimization, controlled telemetry and retry boundaries, authoritative action-state checks |
+| Stale Qdrant candidate, partial activation or inconsistent restore | Invalid or unauthorized evidence | Authoritative PostgreSQL access/revision checks, versioned idempotent index updates, reconciliation and fail-closed retrieval |
+| Tenant context spoofing, RLS bypass, shared index or file/cache leakage | Cross-tenant or cross-domain disclosure | Trusted tenant context, non-bypass runtime roles, filters on all retrieval branches, source-constrained backend authorization, partitioned storage and negative tests |
+| Incompatible embedding or failed index migration | Incorrect retrieval or availability loss | Versioned embedding/index generations, staged evaluation, controlled activation and recovery |
+
 ## Security Assumptions to Validate
 
 - [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegation direction. Confirm production issuer, token issuance/exchange, audience, scopes, subject/tenant mapping, workload authentication, revocation, key rotation, permission cache freshness and failure policy with DEEP owners and Security before implementation.
 - Actual ServiceDesk Plus API permissions, version, licensing, and integration contracts must be verified.
 - DEEP, Strapi, and other knowledge-source permissions and APIs must be inspected.
-- External model data-egress policy and provider retention terms require organizational approval.
-- The exact tenant/domain isolation model must be defined before shared indexes or caches are introduced.
+- Actual model routes, upstream processing, retention/training terms, gateway artifact, egress controls and independent Security review require organizational approval under ADR-0011.
+- Executable tenant/domain mapping, RLS, search filters, authoritative revalidation, file isolation and recovery require review under ADR-0012; no shared multi-tenant index/cache or second tenant is approved.
 
 ## Required Review Triggers
 

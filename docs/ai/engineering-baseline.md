@@ -19,6 +19,7 @@ The ingestion lifecycle should account for discovery, authorization, fetch, vali
 - Distinguish source-backed facts from model inference.
 - Preserve authoritative resource permissions for connected and derived knowledge. Apply RBAC plus resource policy before protected content reaches rerankers or models; reauthorize citations, preview, export and historical reuse. Block withdrawn/revoked resources independently of physical index cleanup. Do not introduce shared semantic response caching for protected answers in Phase 1.
 - Keep live operational context behind authorized system APIs instead of indexing it as general knowledge.
+- Under [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md), use PostgreSQL as authoritative state and conditional Qdrant as a derived candidate index; filter each retrieval branch and revalidate current resource authorization and active revision before protected evidence reaches rerankers/models/users. Select retrieval techniques and index configuration only from representative evaluation.
 
 ## 3. Answer Quality
 
@@ -48,7 +49,7 @@ The assistant must not fabricate ticket identifiers, source references, service 
 
 - Record model provider, model identifier/version, configuration, prompt version, tool schema version, and relevant retrieval/index version for material evaluations and production traces.
 - Keep prompts in version-controlled artifacts when they become reusable runtime assets; do not create a generic `prompts/` directory before real prompt artifacts exist.
-- Separate provider-specific integration from domain logic.
+- Separate provider-specific integration from domain logic. [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) prefers conditional LiteLLM Proxy behind a thin Model Access module; use approved capability aliases and routes, coordinated retries, no incompatible embedding fallback, and versioned index/model migrations. Do not duplicate gateway capabilities or treat gateway/model as an authorization authority.
 - Evaluate model and prompt changes before release.
 - Define rollback or routing fallback for material regressions.
 - Do not place secrets or privileged policy in user-editable prompts.

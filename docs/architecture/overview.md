@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts On-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate; 24.04 fallback), Docker Engine and Docker Compose as the hosting direction. Final runtime/dependency versions, database, vector store, queue, orchestration library, model provider, capacity and detailed deployment topology remain open.
+This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts On-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate; 24.04 fallback), Docker Engine and Docker Compose as the hosting direction. Final runtime/dependency versions, queue, orchestration library, provider/model routes, capacity and detailed deployment topology remain open. Model access and data architecture directions are summarized below.
 
 The approved Product Brief and its 2 December 2026 scope addendum are the product context. Material architecture decisions must be recorded as ADRs.
 
@@ -41,8 +41,8 @@ Independent Matters AI Backend
           +-- DEEP APIs (enterprise identity, authorization, existing business logic)
           +-- ServiceDesk Plus REST API (ticket system of record)
           +-- Strapi / approved organizational sources
-          +-- AI-owned state and knowledge metadata (if approved)
-          +-- Model Gateway and data-egress policy
+          +-- AI-owned state (PostgreSQL), derived retrieval index (Qdrant), protected files
+          +-- Model Access / LiteLLM Proxy (conditional) and data-egress policy
 ```
 
 The diagram shows service and trust boundaries, not a decision to split internal capabilities into microservices. Matters continues to own the employee-facing experience and existing non-AI flows. AI-specific requests are handled by an independent Matters AI backend. DEEP remains authoritative for the enterprise identity, permissions, and business logic it currently owns; the AI backend consumes approved DEEP APIs through authenticated server-to-server calls.
@@ -56,7 +56,7 @@ The diagram shows service and trust boundaries, not a decision to split internal
 - The AI backend must not connect directly to DEEP's operational database to bypass its API and authorization boundary.
 - The backend's internal structure is accepted as a Modular Monolith with independently runnable API and Worker hosts, as recorded in [ADR-0005](decisions/ADR-0005-modular-monolith-with-independent-workers.md).
 - [ADR-0006](decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegated authorization direction. The executable issuance/exchange, claims, scopes, revocation, and service-authentication contract still requires DEEP-owner and Security review.
-- [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) selects Python as the backend language and FastAPI as the HTTP framework. Exact Python and dependency versions, database, vector store, queue, model provider, orchestration framework, and production deployment topology remain open.
+- [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) selects Python as the backend language and FastAPI as the HTTP framework. Exact Python and dependency versions, queue, provider/model routes, orchestration framework, and production deployment topology remain open; the later data and gateway directions are recorded below.
 
 ## Accepted Internal Architecture
 
@@ -98,7 +98,7 @@ ADR-0005 does not select the programming language or HTTP framework; [ADR-0007](
 
 [ADR-0006](decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) defines a provider-independent Identity & Access module within the Modular Monolith. DEEP (or its approved identity provider) remains authoritative for enterprise identity and permissions it owns. Matters obtains a short-lived access token intended for Matters AI through the existing enterprise session and an approved issuance flow. AI validates this credential, resolves a trusted security context, and enforces AI-specific permissions and source-aware access. Downstream user-delegated calls use separately scoped, resource-specific credentials obtained through an authenticated exchange; never reuse an AI-audience token as a downstream API credential.
 
-User, delegated user and workload identities are distinct. Background jobs use workload credentials or verified user delegation and reauthorize sensitive operations at execution. No user access/refresh tokens or signing credentials may be serialized into jobs or exposed to the model. The same authorization and tenant boundaries apply to retrieval, cache access and tools. The final identity contract, provider migration details and tenancy model remain open for review and validation.
+User, delegated user and workload identities are distinct. Background jobs use workload credentials or verified user delegation and reauthorize sensitive operations at execution. No user access/refresh tokens or signing credentials may be serialized into jobs or exposed to the model. The same authorization and tenant boundaries apply to retrieval, cache access and tools. The final identity contract, provider migration details and executable tenant mapping/isolation remain open for review and validation under ADR-0012.
 
 ## Accepted Hosting Direction
 
@@ -110,13 +110,19 @@ User, delegated user and workload identities are distinct. Background jobs use w
 
 Independent workers perform asynchronous incremental and version-aware ingestion, with complete-revision activation, Persian-first structure-aware adaptive extraction, and quality gates. The balanced Phase 1 source/format scope and evaluation approach are recorded in the ADR. Source contracts, actual ACL mappings, storage/index technology, parser/OCR, model provider, queue and runtime compatibility are not selected by this decision. Q-06 remains open for executable specifications, owner/security review and validation.
 
+## Accepted AI and Data Foundation
+
+[ADR-0011](decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) accepts cloud-first model access via a thin application Model Access module and a separately isolated LiteLLM Proxy as the preferred conditional gateway. Metis and AvalAI remain candidates; no provider/route, external destination, exact model, artifact or commercial licence is approved. Security and compatibility gates must pass before deployment. Local inference remains conditional. No enterprise tool authorization or business-data access belongs to the gateway.
+
+[ADR-0012](decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) accepts PostgreSQL as authoritative AI-owned state, Qdrant as the preferred conditional derived retrieval index and protected persistent file storage. The trusted backend filters candidates and validates current access and active revision against authoritative state before protected evidence is used. Single-organization deployment is tenant-aware from the start; shared multi-tenant hosting is not approved. These infrastructure components do not split the business application into microservices. Exact schemas, index settings, file backend, retention, tenant mappings, operational topology and empirical validation remain open.
+
 ## Data Ownership
 
 | Data | System of record / owner | AI-layer responsibility |
 |---|---|---|
 | Tickets, ticket status, catalogue, forms, and workflows | ManageEngine ServiceDesk Plus | Access through approved APIs; never replace the source of truth |
 | Business data and authoritative organizational content | Existing business systems such as DEEP, Strapi, or approved APIs | Retrieve or index only within approved ownership and permission rules |
-| AI-managed knowledge metadata, ingestion state, conversation/workflow state, and evaluation artifacts | To be decided for each data class | Store only where there is a justified AI-owned need |
+| AI-managed knowledge metadata, ingestion state, conversation/workflow state, and evaluation artifacts | Matters AI / PostgreSQL and approved protected storage | Store only where justified; retention and exact schemas pending |
 | Model output and derived content | AI service, subject to policy and provenance | Label, validate, cite, retain, or discard under approved governance |
 
 No AI component may silently become the authoritative owner of data that belongs to an existing enterprise system.

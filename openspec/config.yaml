@@ -19,8 +19,8 @@ context: |
   are the accepted initial tooling baseline. ADR-0008 accepts Pyright strict
   and openapi-typescript. CPython 3.14 is the preferred compatibility candidate
   and 3.15 the comparison candidate; the final Python runtime and exact
-  dependency/tool versions remain open. Database, vector store, queue,
-  orchestration framework, model provider, and detailed deployment topology
+  dependency/tool versions remain open. Queue, orchestration framework,
+  provider/model routes, and detailed deployment topology
   remain open pending compatibility validation or separate ADRs. ADR-0009
   accepts on-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred
   compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose.
@@ -36,6 +36,17 @@ context: |
   security review, parser/OCR, storage, queue, model choices and empirical
   validation remain open. Protect all derived artifacts and reuse paths;
   keep live operational data behind authorized APIs.
+
+  ADR-0011 accepts cloud-first model access with conditional LiteLLM Proxy
+  behind a thin Model Access module; Metis and AvalAI remain candidates.
+  Artifact, provider-route, egress and security gates are pending.
+  ADR-0012 accepts PostgreSQL authoritative state, conditional Qdrant derived
+  retrieval index, protected persistent files and tenant-aware single-
+  organization deployment. Exact schema, index, dependency, retention,
+  tenant mapping and executable/security validation remain open.
+  Apply the Architecture Decision Quality Gate in docs/architecture/governance.md
+  before material recommendations; compare credible build/adopt options,
+  total lifecycle cost, hard constraints, counterarguments and evidence gaps.
 
   System-of-record ownership stays with existing enterprise systems. ServiceDesk
   Plus remains the ticket system of record. The model must not access operational

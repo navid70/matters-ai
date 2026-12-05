@@ -6,7 +6,7 @@ The repository currently contains engineering documentation and repository-valid
 
 ## Principles
 
-- Add a dependency only when it provides material value that cannot be met cleanly by the platform or an existing approved dependency.
+- Add a dependency or external service only when it provides material value compared with existing platform capabilities, mature alternatives and custom implementation. Apply the [Architecture Decision Quality Gate](../architecture/governance.md#architecture-decision-quality-gate) for durable choices; assess total lifecycle cost including custom code, testing, upgrades, operations and replacement, not just dependency count.
 - Prefer maintained, well-supported packages with clear ownership, release history, security response, documentation, and compatible licences.
 - Evaluate direct and transitive dependencies, maintenance activity, known vulnerabilities, licence obligations, provenance, install scripts, permissions, runtime compatibility, performance, and operational cost.
 - Avoid overlapping libraries, unnecessary wrappers, abandoned packages, and dependencies used for trivial functionality.

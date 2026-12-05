@@ -43,6 +43,18 @@ Material decisions should address:
 - Cost, capacity, regional constraints, and relevant infrastructure limitations.
 - Alternatives considered and why they were rejected.
 
+## Architecture Decision Quality Gate
+
+Before recommending a material architecture or technology decision, apply this gate proportionately to its risk and reversibility. Record the evidence and rationale in the existing RFC/ADR, not a parallel document or approval ceremony.
+
+1. Define requirements and hard constraints first. Distinguish current needs, approved long-term product needs, speculative growth and unknowns. Choose decision criteria and their relative importance before comparing candidates; do not invent scores or measurements.
+2. Survey credible alternatives using current primary documentation, actual system evidence and relevant independent evidence where useful. Compare existing platform capabilities, mature libraries/SDKs, specialized services and custom development where viable; include doing less or deferring if appropriate. Explain material exclusions rather than exhaustively listing products.
+3. Compare viable candidates on the same criteria, including capability/quality, total lifecycle cost (development, testing, operations, support, security, migration and replacement), maturity, compatibility, licensing, supply-chain exposure and operational constraints. Count custom code and operational complexity together, not just services or dependencies. Security, legal, authorization and other mandatory requirements are non-compensable gates.
+4. Challenge the preferred option before seeking approval: state its strongest counterargument, material failure modes, when an alternative wins, and whether a mature tool removes more complexity than it adds. Challenge both an agent's initial preference and a stakeholder's preferred technology. Use independent review when warranted; disclose when it was unavailable and never substitute self-review for required independent security review.
+5. Distinguish verified facts, documented capabilities, assumptions and measured results. Specify a bounded spike with representative workloads, required evidence, acceptance/revisit conditions and a fallback when a material uncertainty affects the choice. Mark conditional directions as such; human approval of direction is not evidence of executable readiness.
+
+Use one coherent decision package for related choices. Routine reversible implementation choices do not require this full gate. Preserve existing review, OpenSpec, testing and approval requirements; do not reopen accepted ADRs absent a material finding or revisit trigger.
+
 ## ADR Lifecycle
 
 - ADRs are numbered sequentially and use the shared template.
@@ -65,4 +77,4 @@ An ADR or formal architecture review is expected for changes to:
 
 ## Avoiding Premature Architecture
 
-Do not select microservices, workflow engines, vector databases, message brokers, model gateways, or orchestration frameworks solely because they are available. Require evidence that the capability is needed and compare the simplest viable option against the expected growth and operational cost.
+Do not select microservices, workflow engines, vector databases, message brokers, model gateways, or orchestration frameworks solely because they are available. Require evidence that the capability is needed. Prefer the lowest sufficient total system complexity and lifecycle cost across development, operations, security and evolution, not automatically the fewest services. A mature specialized component may be simpler overall than maintaining equivalent custom code; apply the Architecture Decision Quality Gate.
