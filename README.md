@@ -34,6 +34,8 @@ Python is the accepted primary backend language and FastAPI the accepted HTTP AP
 
 [ADR-0011](docs/architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) accepts LiteLLM Proxy as the preferred conditional Model Gateway, with cloud-first inference through approved routes. [ADR-0012](docs/architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) accepts PostgreSQL as authoritative state, Qdrant as the preferred conditional derived search index, protected persistent file storage and a tenant-aware single-organization deployment. Provider selection, security gates, retrieval evaluation, storage/retention contracts and compatibility evidence remain open.
 
+[ADR-0013](docs/architecture/decisions/ADR-0013-enterprise-integration-and-action-architecture.md) accepts lightweight hybrid enterprise adapters, deterministic ticket preparation/confirmation/execution, selected read-only knowledge connectors and deferred live SDP validation. Only Production SDP currently exists; no standalone Mock API is required. A draft-first demo may precede Test provisioning, but real writes remain disabled until safe validation and approvals.
+
 ## Current status
 
 The Engineering Foundation is complete; architecture discovery and decision-making are in progress. Application scaffolding and runtime implementation have not begun.

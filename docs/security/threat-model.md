@@ -78,6 +78,16 @@ Design requirements under [ADR-0011](../architecture/decisions/ADR-0011-model-ac
 | Tenant context spoofing, RLS bypass, shared index or file/cache leakage | Cross-tenant or cross-domain disclosure | Trusted tenant context, non-bypass runtime roles, filters on all retrieval branches, source-constrained backend authorization, partitioned storage and negative tests |
 | Incompatible embedding or failed index migration | Incorrect retrieval or availability loss | Versioned embedding/index generations, staged evaluation, controlled activation and recovery |
 
+## Integration and Action Threats (ADR-0013)
+
+Design-level controls under [ADR-0013](../architecture/decisions/ADR-0013-enterprise-integration-and-action-architecture.md); executable contracts and independent Security review remain pending.
+
+| Threat | Potential impact | Required mitigation |
+|---|---|---|
+| Incorrect portal/requester mapping, stale template rules or untrusted tool fields | Cross-domain disclosure or incorrect ticket | Trusted scoped mapping, source rules, server-side validation and reauthorization; no implicit portal default |
+| Ambiguous remote write, duplicate dispatch or fabricated success | Duplicate or misleading ticket outcome | Exact draft confirmation, durable execution intent, operation-level success and authoritative ID; no blind retry, verified reconciliation |
+| Development/demo call reaches Production write endpoint | Unapproved operational effects | Writes disabled until safe live validation and approvals; isolated tests, no live Production CI, approved least-privilege read-only discovery |
+
 ## Security Assumptions to Validate
 
 - [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegation direction. Confirm production issuer, token issuance/exchange, audience, scopes, subject/tenant mapping, workload authentication, revocation, key rotation, permission cache freshness and failure policy with DEEP owners and Security before implementation.
