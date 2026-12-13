@@ -94,6 +94,12 @@ Architecture constraints:
 
 ADR-0005 does not select the programming language or HTTP framework; [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) now selects Python and FastAPI. These ADRs do not select a database, message broker, job queue, orchestration framework, container topology, or production deployment model. ADR-0009 establishes the container-based hosting direction; the final physical topology remains open.
 
+## Accepted Enterprise Integration and Action Direction
+
+[ADR-0013](decisions/ADR-0013-enterprise-integration-and-action-architecture.md) accepts lightweight in-process SDP and DEEP adapters and selected DeepCMS/knowledge connectors, preserving existing source authority and business rules. Use source-backed catalogue/template metadata with limited explicit mappings and existing Matters form fallback; no duplicate catalogue, generic form engine or separate integration platform by default. Server-side portal/requester authorization and deterministic draft, explicit confirmation, reauthorization, idempotency, authoritative outcome and uncertain-outcome reconciliation govern ticket submission.
+
+Only Production SDP currently exists. Deliver independent RAG and draft-first demo functionality before requesting SDP Test; no standalone Mock API or permanent fake adapter. Keep focused isolated tests and authorized read-only discovery; real writes remain disabled pending approved safe validation, executable contracts, owner/Security review and release gates. Q-03/Q-04/Q-05/Q-06 implementation evidence remains open.
+
 ## Accepted Identity and Authorization Direction
 
 [ADR-0006](decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) defines a provider-independent Identity & Access module within the Modular Monolith. DEEP (or its approved identity provider) remains authoritative for enterprise identity and permissions it owns. Matters obtains a short-lived access token intended for Matters AI through the existing enterprise session and an approved issuance flow. AI validates this credential, resolves a trusted security context, and enforces AI-specific permissions and source-aware access. Downstream user-delegated calls use separately scoped, resource-specific credentials obtained through an authenticated exchange; never reuse an AI-audience token as a downstream API credential.

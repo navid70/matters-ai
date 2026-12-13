@@ -48,6 +48,15 @@ context: |
   before material recommendations; compare credible build/adopt options,
   total lifecycle cost, hard constraints, counterarguments and evidence gaps.
 
+  ADR-0013 accepts lightweight hybrid enterprise integration, source-backed
+  catalogue/templates and selected read-only knowledge connectors. Use trusted
+  portal/requester mapping, validated drafts, explicit confirmation, idempotency,
+  authoritative outcomes and reconciliation of uncertain writes. SDP currently
+  has only Production; deliver draft-first demo before requesting Test. No
+  standalone Mock API; keep focused isolated tests and disable real writes
+  until safe live validation, executable contracts and required approvals.
+  Q-03/Q-04/Q-05/Q-06 contract and security evidence remains open.
+
   System-of-record ownership stays with existing enterprise systems. ServiceDesk
   Plus remains the ticket system of record. The model must not access operational
   databases, credentials, or execution tools directly. Backend authorization,
