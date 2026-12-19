@@ -43,6 +43,14 @@ Material decisions should address:
 - Cost, capacity, regional constraints, and relevant infrastructure limitations.
 - Alternatives considered and why they were rejected.
 
+## Infrastructure Independence Hard Constraints
+
+For all new or upgraded Matters AI infrastructure and runtime dependencies, the required production capabilities MUST be legally usable for internal commercial operations without purchasing a commercial licence, a foreign cloud account, online activation, periodic licence validation, or mandatory connectivity to a vendor-operated service. Self-hosting and a no-cost licence alone are insufficient: verify the exact edition, version, required feature entitlements, transitive dependencies and applicable licence and legal restrictions. Optional paid or hosted features must not be required for the accepted operating model. Do not bypass licence or access restrictions.
+
+Infrastructure must support independent installation, operation, restart, recovery, backup/restore, maintenance and upgrades inside the approved internal network. Acquire verified, pinned artifacts and dependencies through approved channels and retain or mirror them internally; separate acquisition from runtime operation. Disable external telemetry and optional vendor integrations; default-deny public egress, including browser-side calls where applicable. Verify required functionality with vendor/public internet access blocked, including failure behavior, licensing and outbound traffic. Essential security, isolation, retention, audit and recovery capabilities must work in the permitted edition; do not compensate for unavailable paid capabilities by introducing a bespoke control plane or weakening required controls.
+
+Approved cloud inference and related model calls remain governed exclusively by [ADR-0011](decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md); use only approved routes and handling policies. Existing enterprise source systems and development/CI services are not newly selected Matters AI runtime infrastructure; their existing contracts remain subject to applicable approvals and do not authorize new vendor-runtime dependencies. Apply the constraints to previously accepted conditional technology directions at their existing compatibility/security gates; preserve accepted ADR history and revisit through governance if a hard constraint cannot be met.
+
 ## Architecture Decision Quality Gate
 
 Before recommending a material architecture or technology decision, apply this gate proportionately to its risk and reversibility. Record the evidence and rationale in the existing RFC/ADR, not a parallel document or approval ceremony.
