@@ -1,6 +1,6 @@
 # ADR-0012: Data Persistence, Retrieval and Tenant Isolation Architecture
 
-- **Status:** Accepted (PostgreSQL and conditional Qdrant direction; detailed storage/identity contracts, compatibility, evaluation and security approval pending)
+- **Status:** Partially superseded by [ADR-0014](ADR-0014-sql-server-first-persistence.md) for the application database and engine-specific assumptions. Retrieval, protected files, ownership and isolation decisions remain accepted. The original decision follows.
 - **Date:** 2026-12-05
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approval recorded. Engineering, Security, Operations and affected system/data owners must review executable contracts and evidence; independent Security review remains pending.

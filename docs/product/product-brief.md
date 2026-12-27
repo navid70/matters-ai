@@ -47,7 +47,7 @@ Matters AI باید این مسیر را ساده‌تر کند: **بیان نی
 
 ۱. تشخیص نیت و خدمت مناسب از کاتالوگ مجاز.  
 ۲. دریافت اطلاعات لازم و شناسایی فیلدهای ناقص.  
-۳. نمایش پیش‌نویس نهایی و گرفتن تأیید کاربر، در موارد لازم.  
+۳. پیش از هر ارسال تیکت، پیش‌نویس نهایی به کاربر نمایش داده می‌شود و تأیید صریح او برای همان نسخه لازم است.\
 ۴. اعتبارسنجی مجوز، مالکیت، پورتال و Template در Backend.  
 ۵. ثبت از طریق API رسمی ServiceDesk Plus و جلوگیری از ثبت تکراری.  
 ۶. اعلام شماره و وضعیت فقط پس از دریافت موفقیت واقعی از API.  
@@ -62,7 +62,7 @@ Matters AI باید این مسیر را ساده‌تر کند: **بیان نی
 | Matters | رابط اصلی کارکنان و محل ارائه تجربه AI؛ حفظ مسیرهای فعلی و فرم عادی |
 | ManageEngine ServiceDesk Plus | سامانه مرجع (System of Record) برای تیکت‌ها، فرم‌ها، کاتالوگ، گردش‌کار و وضعیت؛ ارتباط از طریق REST API و قراردادهای قابل تأیید |
 | DEEP / Strapi / CMS | منابع معتبر داده‌های کسب‌وکار، راهنماها و محتوای سازمانی؛ جزئیات و APIهای قابل استفاده باید بررسی شوند |
-| PostgreSQL مستقل، Qdrant و File Storage | وضعیت معتبر و مجوزهای اختصاصی AI در PostgreSQL، ایندکس مشتق‌شده در Qdrant (مشروط به اعتبارسنجی) و فایل‌ها در فضای محافظت‌شده مستقل؛ نه جایگزین سامانه‌های مرجع |
+| پایگاه داده مستقل SQL Server، ایندکس Qdrant و فضای فایل | وضعیت معتبر و مجوزهای اختصاصی AI در SQL Server نگهداری می‌شوند. ایندکس مشتق‌شده Qdrant مشروط به اعتبارسنجی است و فایل‌ها در فضای محافظت‌شده قرار می‌گیرند. |
 | LiteLLM Proxy (مشروط)، Metis / AvalAI و Local LLM | ارائه مدل از مسیر Gateway مستقل پس از تأیید امنیت و سازگاری؛ Provider و Route و مدل نهایی انتخاب نشده‌اند؛ استنتاج محلی گزینه آینده است |
 
 **اصل کلیدی:** ServiceDesk Plus مرجع تیکت باقی می‌ماند و سامانه‌های اصلی مالک داده‌های کسب‌وکار خود هستند. مدل زبانی نباید دسترسی مستقیم به دیتابیس عملیاتی، توکن‌های سامانه‌ها یا ابزارهای اجرایی داشته باشد. خواندن و نوشتن باید از مسیر Backend و APIهای مجاز انجام شود.
@@ -99,13 +99,16 @@ Independent Matters AI Backend
 
 جهت معماری انتقال و واگذاری امن Identity / Authorization Context با Token Exchange و توکن محدود به Audience مطابق [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) تأیید شده است؛ قرارداد اجرایی و بازبینی امنیتی با مالک DEEP هنوز باز است. این تصمیم، استقلال مرز سرویس را تأیید می‌کند اما به‌تنهایی روش استقرار، زبان، Framework یا ساختار داخلی آن را تعیین نمی‌کند.
 
-انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) تأیید شده است؛ این تصمیم به معنی پیاده‌سازی Backend نیست. جهت Model Gateway و Data Architecture در [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) و [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) پذیرفته شده است؛ اعتبارسنجی عملی، Orchestration Framework و جزئیات Deployment Topology همچنان باز هستند.
+انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) تأیید شده است؛ این تصمیم به معنی پیاده‌سازی Backend نیست. جهت دسترسی به مدل در [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) و مرزهای بازیابی و جداسازی داده در [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) ثبت شده‌اند.
+
+اولویت فعلی استفاده داخلی در دانا انرژی است. طبق [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md)، داده‌های اختصاصی محصول در یک پایگاه مستقل SQL Server نگهداری می‌شوند. استفاده از PostgreSQL نیازمند توجیه فنی و اقتصادی است. انتخاب موتور مشترک مجوز دسترسی مستقیم به دیتابیس DEEP ایجاد نمی‌کند.
+
+طبق [ADR-0015](../architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md)، پرسش‌های مستقیم از مسیر ساده بازیابی پاسخ می‌گیرند و Agent در موارد نیاز به رفع ابهام یا انتخاب ابزار مجاز، با حدود مشخص وارد جریان می‌شود. انتخاب LangChain `create_agent` و Celery همراه Valkey مشروط به اعتبارسنجی است. جایگزین Broker در صورت شکست اعتبارسنجی، RabbitMQ است. مسئولیت مجوز، تأیید و اجرای عملیات با Backend است.
 
 موارد زیر گزینه‌های مشروط‌اند و نباید بدون اثبات نیاز وارد معماری شوند:
 
-- **LangGraph:** فقط در صورت نیاز واقعی به Workflowهای stateful، قابل توقف، قابل ادامه یا نیازمند Human-in-the-loop.
-- **MCP:** گزینه‌ای برای استانداردسازی یا استفاده مجدد از ابزارها؛ الزام معماری نیست.
-- **Dify:** گزینه‌ای برای ارزیابی محدود و سریع Chatflow، دانش پایه و اتصال ابزارها؛ انتخاب نهایی نیازمند بررسی کنترل دسترسی، مجوز نرم‌افزار و تناسب با نیازهای سازمان است.
+- استفاده مستقیم از **LangGraph** برای طراحی گردش‌کار سفارشی به اثبات نیاز وابسته است. وابستگی داخلی LangChain به LangGraph به‌معنی انتخاب این روش نیست.
+- استفاده از **MCP** برای اشتراک ابزارها، **Dify** برای طراحی جریان و معماری چندعاملی تا اثبات نیاز مشخص به تعویق افتاده‌اند.
 - **ManageEngine Zia:** ابتدا قابلیت نسخه نصب‌شده و امکان اتصال آن به تجربه Matters بررسی شود؛ نباید بدون ارزیابی کنار گذاشته یا به‌عنوان راه‌حل قطعی فرض شود.
 - **Hybrid Search / Vector Search:** برای بازیابی دانش فارسی باید با مجموعه داده و معیارهای واقعی ارزیابی شود؛ جهت Qdrant مشروط پذیرفته شده است؛ روش Retrieval و طراحی ایندکس باید با شواهد عملی انتخاب شوند.
 
@@ -155,7 +158,7 @@ Independent Matters AI Backend
 - مخزن Frontend موجود: [Dana-Energy/matters](https://github.com/Dana-Energy/matters) (خصوصی).
 - README و `package.json` شاخه پیش‌فرض `main`، Matters را یک پورتال سازمانی مبتنی بر React و TypeScript با Vite معرفی می‌کنند؛ در آن از ابزارهایی مانند React Router، Mantine، Redux Toolkit، TanStack Query و PWA/Workbox نیز استفاده شده است.
 - فایل‌های شاخه `main` لزوماً وضعیت آخرین شاخه توسعه را نشان نمی‌دهند. پیش از هر تصمیم فنی، شاخه فعال و وضعیت واقعی کد باید بررسی شود.
-- Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است. انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) ثبت شده است؛ نسخه دقیق Runtime و Dependencyها، نسخه دقیق سیستم‌عامل استقرار، جزئیات اجرایی Database و Retrieval، Queue، Orchestration و Deployment Topology هنوز نیازمند بررسی و تصمیم جداگانه‌اند. جهت میزبانی داخلی روی Linux VM، Ubuntu Server LTS و Docker Engine / Compose طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ سازگاری و جزئیات اجرایی هنوز باز هستند. این تصمیم به معنی پیاده‌سازی Backend نیست.
+- بخش Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است. انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) ثبت شده است؛ نسخه دقیق Runtime و Dependencyها، نسخه دقیق سیستم‌عامل استقرار، جزئیات اجرایی Database و Retrieval، قراردادهای اجرایی صف و Agent و Deployment Topology هنوز نیازمند بررسی و تصمیم جداگانه‌اند. جهت میزبانی داخلی روی Linux VM، Ubuntu Server LTS و Docker Engine / Compose طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ سازگاری و جزئیات اجرایی هنوز باز هستند. این تصمیم به معنی پیاده‌سازی Backend نیست.
 - سازمان حدود ۱۰۰۰ کارمند دارد، اما تعداد درخواست‌های هم‌زمان و الگوی بار هنوز مشخص نیست. ظرفیت مدل و زیرساخت باید با اندازه‌گیری و Load Test تعیین شود، نه صرفاً بر اساس تعداد کارکنان.
 - مدل/Provider نهایی مشخص نشده است. Metis و AvalAI کاندید ارزیابی هستند؛ LiteLLM Proxy جهت ترجیحی مشروط است و Local LLM، از جمله DeepSeek-V4.1-Flash به‌عنوان گزینه در حال ارزیابی، نیازمند بررسی جداگانه است.
 
@@ -167,11 +170,11 @@ Independent Matters AI Backend
 ۴. قرارداد امن انتقال و واگذاری Identity / Authorization Context از DEEP به AI Backend چگونه است؟ جهت معماری در ADR-0006 تأیید شده؛ قرارداد اجرایی، شواهد Integration و بازبینی امنیتی هنوز باز هستند.
 ۵. چه عملیاتی نیازمند تأیید کاربر یا کارشناس‌اند و Idempotency و جلوگیری از Duplicate چگونه تضمین می‌شود؟ جهت اجرای قطعی، تأیید صریح نسخه پیش‌نویس، ثبت نتیجه معتبر و Reconciliation طبق [ADR-0013](../architecture/decisions/ADR-0013-enterprise-integration-and-action-architecture.md) پذیرفته شده؛ قرارداد اجرایی و اعتبارسنجی ثبت واقعی باز هستند.
 ۶. دانش هر حوزه از چه منابعی می‌آید، مالک آن کیست و مجوزها چگونه در Retrieval اعمال می‌شوند؟ جهت معماری ترکیبی دانش، محدوده متعادل فاز اول، انتشار تفویض‌شده متناسب با ریسک، کنترل دسترسی منابع، پردازش تدریجی و ساختارمحور فارسی و ارزیابی کیفیت طبق [ADR-0010](../architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) پذیرفته شده است؛ قرارداد منابع، سیاست‌های اجرایی، مشخصات OpenSpec، بازبینی امنیتی و اعتبارسنجی عملی همچنان باز هستند.
-۷. کدام داده در لایه AI ذخیره شود و چه چیزی فقط در سامانه مرجع باقی بماند؟ جهت PostgreSQL، Qdrant مشروط و File Storage محافظت‌شده طبق [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) پذیرفته شده؛ قرارداد داده، Retention، Schema و اعتبارسنجی اجرایی باز هستند.
+۷. کدام داده در لایه AI ذخیره شود و چه چیزی فقط در سامانه مرجع باقی بماند؟ جهت SQL Server طبق [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md) و Qdrant مشروط و File Storage محافظت‌شده طبق [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) پذیرفته شده؛ قرارداد داده، Retention، Schema و اعتبارسنجی اجرایی باز هستند.
 ۸. نحوه دسترسی مدل، Model Gateway، Providerها، خروج داده و Fallback چگونه طراحی شوند؟ جهت Cloud-first و LiteLLM Proxy مشروط طبق [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) پذیرفته شده؛ انتخاب Route و مدل، شرایط قراردادی، تأیید امنیتی و آزمون عملی باز هستند.
-۹. چه سطحی از Workflow Engine یا Agent Orchestration واقعاً لازم است؟  
+۹. چه سطحی از Workflow Engine یا Agent Orchestration واقعاً لازم است؟ جهت معماری و گزینه‌های مشروط در [ADR-0015](../architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md) ثبت شده‌اند. قرارداد اجرا و اعتبارسنجی باز هستند.
 ۱۰. Observability، Audit، Evals فارسی، مدیریت Feedback، نسخه‌بندی Prompt/Tool و معیارهای Release چگونه تعریف شوند؟  
-۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟ جهت میزبانی و Container Deployment طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ جزئیات اجرایی، سازگاری زیرساخت، ظرفیت و HA همچنان باز هستند.
+۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟ جهت میزبانی و Container Deployment طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ بازیابی خودکار فرایند Worker و بازیابی کنترل‌شده با مداخله تیم زیرساخت پس از خرابی Host برای فاز اول پذیرفته شده‌اند. جزئیات اجرایی، سازگاری زیرساخت، ظرفیت و HA همچنان باز هستند.
 ۱۲. برای استفاده احتمالی گروه‌ها یا محصولات مستقل، مرز Tenant و جداسازی کامل داده و هویت از ابتدا چگونه لحاظ شود؟ جهت استقرار اولیه تک‌سازمانی با معماری Tenant-aware طبق [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) پذیرفته شده؛ نگاشت هویت، جداسازی اجرایی و اعتبارسنجی امنیتی باز هستند.
 ۱۳. نسخه پشتیبانی‌شده Python، سازگاری Dependencyهای AI و Document Processing، Static Type Checker و ابزار تولید TypeScript از OpenAPI چه Baselineای داشته باشند؟ جهت زبان و Framework در ADR-0007 تأیید شده؛ Pyright Strict و openapi-typescript طبق [ADR-0008](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md) پذیرفته شده‌اند. Python 3.14 گزینه ترجیحی بررسی سازگاری و 3.15 گزینه مقایسه است؛ Runtime نهایی، نسخه‌ها و Baseline اجرایی همچنان نیازمند اعتبارسنجی‌اند.
 

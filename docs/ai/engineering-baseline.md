@@ -19,7 +19,7 @@ The ingestion lifecycle should account for discovery, authorization, fetch, vali
 - Distinguish source-backed facts from model inference.
 - Preserve authoritative resource permissions for connected and derived knowledge. Apply RBAC plus resource policy before protected content reaches rerankers or models; reauthorize citations, preview, export and historical reuse. Block withdrawn/revoked resources independently of physical index cleanup. Do not introduce shared semantic response caching for protected answers in Phase 1.
 - Keep live operational context behind authorized system APIs instead of indexing it as general knowledge.
-- Under [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md), use PostgreSQL as authoritative state and conditional Qdrant as a derived candidate index; filter each retrieval branch and revalidate current resource authorization and active revision before protected evidence reaches rerankers/models/users. Select retrieval techniques and index configuration only from representative evaluation.
+- Under [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) and [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md), use SQL Server as authoritative state and conditional Qdrant as a derived candidate index; filter each retrieval branch and revalidate current resource authorization and active revision before protected evidence reaches rerankers/models/users. Select retrieval techniques and index configuration only from representative evaluation.
 
 ## 3. Answer Quality
 
@@ -68,7 +68,7 @@ Capture traces, metrics, and structured logs for latency, errors, retries, token
 
 ## 8. Reliability and Operations
 
-Define timeouts, bounded retries, idempotency, circuit breaking where appropriate, provider fallback, queue behavior, cancellation, and graceful degradation based on actual runtime requirements. Do not add orchestration infrastructure until statefulness, durability, or human-interaction requirements justify it.
+Under [ADR-0015](../architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md), bound model and tool calls, time, cost and retries across the full request. Use a direct path when agent decisions add no measurable value. Keep approval and execution in the trusted backend. Preserve durable work intent, reconcile lost deliveries and handle duplicate jobs idempotently. Never replay an uncertain external write. Define cancellation, circuit breaking and safe fallback per workflow.
 
 ## 9. Product Evaluation
 

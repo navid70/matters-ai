@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts On-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate; 24.04 fallback), Docker Engine and Docker Compose as the hosting direction. Final runtime/dependency versions, queue, orchestration library, provider/model routes, capacity and detailed deployment topology remain open. Model access and data architecture directions are summarized below.
+This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts On-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate; 24.04 fallback), Docker Engine and Docker Compose as the hosting direction. Final runtime/dependency versions, provider/model routes, capacity and detailed deployment topology remain open. Model access and data architecture directions are summarized below.
 
 The approved Product Brief and its 2 December 2026 scope addendum are the product context. Material architecture decisions must be recorded as ADRs.
 
@@ -41,7 +41,7 @@ Independent Matters AI Backend
           +-- DEEP APIs (enterprise identity, authorization, existing business logic)
           +-- ServiceDesk Plus REST API (ticket system of record)
           +-- Strapi / approved organizational sources
-          +-- AI-owned state (PostgreSQL), derived retrieval index (Qdrant), protected files
+          +-- AI-owned state (SQL Server), derived retrieval index (conditional Qdrant), protected files
           +-- Model Access / LiteLLM Proxy (conditional) and data-egress policy
 ```
 
@@ -56,7 +56,7 @@ The diagram shows service and trust boundaries, not a decision to split internal
 - The AI backend must not connect directly to DEEP's operational database to bypass its API and authorization boundary.
 - The backend's internal structure is accepted as a Modular Monolith with independently runnable API and Worker hosts, as recorded in [ADR-0005](decisions/ADR-0005-modular-monolith-with-independent-workers.md).
 - [ADR-0006](decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegated authorization direction. The executable issuance/exchange, claims, scopes, revocation, and service-authentication contract still requires DEEP-owner and Security review.
-- [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) selects Python as the backend language and FastAPI as the HTTP framework. Exact Python and dependency versions, queue, provider/model routes, orchestration framework, and production deployment topology remain open; the later data and gateway directions are recorded below.
+- [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) selects Python as the backend language and FastAPI as the HTTP framework.
 
 ## Accepted Internal Architecture
 
@@ -86,13 +86,17 @@ Architecture constraints:
 
 - Modules own their responsibilities and expose explicit public contracts. Other modules must not depend on their internal implementation.
 - Avoid circular dependencies and uncontrolled cross-module data access. Logical data ownership is required; separate databases per module are not implied.
-- Synchronous module interactions remain in-process by default. Background work uses explicit job contracts; the queue, broker, and persistence technology are not selected by this ADR.
+- Synchronous module interactions remain in-process by default. Background work uses explicit job contracts.
 - Worker execution must be designed for idempotency, bounded retries, observable job state, graceful shutdown, and safe failure handling.
 - Sensitive or state-changing work must not treat queued payloads or model output as authorization. Do not place long-lived user credentials in job payloads; revalidate the required identity, permission, and approval before execution.
 - The capability areas in the diagram are initial logical boundaries, not a mandate for one package, deployable unit, or independently versioned module per area. Their detailed decomposition is validated during implementation discovery.
 - Extract a module into a separately deployed service only when measured scaling, isolation, security, team ownership, or operational needs justify the added distributed-systems cost. Extraction requires a separately reviewed contract, data ownership, migration, and reliability design.
 
-ADR-0005 does not select the programming language or HTTP framework; [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md) now selects Python and FastAPI. These ADRs do not select a database, message broker, job queue, orchestration framework, container topology, or production deployment model. ADR-0009 establishes the container-based hosting direction; the final physical topology remains open.
+## Agent orchestration and worker recovery
+
+[ADR-0015](decisions/ADR-0015-agent-orchestration-and-background-processing.md) uses direct permission-aware retrieval for straightforward questions and bounded agent decisions for clarification and typed tool selection. LangChain `create_agent` is conditional. Trusted backend code owns authorization, draft revision, approval and execution. Unconfirmed external effects require reconciliation.
+
+Workers process durable SQL Server work records. Celery with Valkey is conditional, with RabbitMQ as the broker fallback. Reconcile lost messages and handle duplicates idempotently. Phase 1 requires automatic worker process recovery and permits controlled operator recovery after host loss. Recovery times and physical topology remain open under Q-11.
 
 ## Accepted Enterprise Integration and Action Direction
 
@@ -120,7 +124,7 @@ Independent workers perform asynchronous incremental and version-aware ingestion
 
 [ADR-0011](decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) accepts cloud-first model access via a thin application Model Access module and a separately isolated LiteLLM Proxy as the preferred conditional gateway. Metis and AvalAI remain candidates; no provider/route, external destination, exact model, artifact or commercial licence is approved. Security and compatibility gates must pass before deployment. Local inference remains conditional. No enterprise tool authorization or business-data access belongs to the gateway.
 
-[ADR-0012](decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) accepts PostgreSQL as authoritative AI-owned state, Qdrant as the preferred conditional derived retrieval index and protected persistent file storage. The trusted backend filters candidates and validates current access and active revision against authoritative state before protected evidence is used. Single-organization deployment is tenant-aware from the start; shared multi-tenant hosting is not approved. These infrastructure components do not split the business application into microservices. Exact schemas, index settings, file backend, retention, tenant mappings, operational topology and empirical validation remain open.
+[ADR-0014](decisions/ADR-0014-sql-server-first-persistence.md) selects a separate SQL Server database for authoritative AI-owned state. PostgreSQL requires demonstrated need and review. [ADR-0012](decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) retains Qdrant as the preferred conditional derived retrieval index and protected persistent file storage. The trusted backend filters candidates and validates current access and active revision against authoritative state before protected evidence is used. Single-organization deployment is tenant-aware from the start; shared multi-tenant hosting is not approved. These infrastructure components do not split the business application into microservices. Exact schemas, index settings, file backend, retention, tenant mappings, operational topology and empirical validation remain open.
 
 ## Data Ownership
 
@@ -128,7 +132,7 @@ Independent workers perform asynchronous incremental and version-aware ingestion
 |---|---|---|
 | Tickets, ticket status, catalogue, forms, and workflows | ManageEngine ServiceDesk Plus | Access through approved APIs; never replace the source of truth |
 | Business data and authoritative organizational content | Existing business systems such as DEEP, Strapi, or approved APIs | Retrieve or index only within approved ownership and permission rules |
-| AI-managed knowledge metadata, ingestion state, conversation/workflow state, and evaluation artifacts | Matters AI / PostgreSQL and approved protected storage | Store only where justified; retention and exact schemas pending |
+| AI-managed knowledge metadata, ingestion state, conversation/workflow state, and evaluation artifacts | Matters AI / SQL Server and approved protected storage | Store only where justified; retention and exact schemas pending |
 | Model output and derived content | AI service, subject to policy and provenance | Label, validate, cite, retain, or discard under approved governance |
 
 No AI component may silently become the authoritative owner of data that belongs to an existing enterprise system.
