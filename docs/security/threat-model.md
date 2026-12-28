@@ -66,9 +66,9 @@ The following are design requirements; independent security review of executable
 | Unauthorized content exposed to rerankers, embeddings, vision or evaluator providers | External disclosure | Trusted authorization where applicable, approved workload permissions and Q-08 egress policy; no implicit provider approval |
 | Compensating security failures with aggregate quality scores or AI approval | Unsafe publication | Non-overridable hard gates, human approval when required, calibrated evaluations and negative tests |
 
-## Model Gateway, Data and Tenant Threats (ADR-0011 / ADR-0012 / ADR-0014)
+## Model Gateway, Data and Tenant Threats (ADR-0011 / ADR-0012 / ADR-0014 / ADR-0017)
 
-Design requirements under [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md), [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) and [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md). Executable controls and independent Security review are pending.
+Design requirements under [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md), [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md), [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md) and [ADR-0017](../architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md). Executable controls and independent Security review are pending.
 
 | Threat | Potential impact | Required mitigation |
 |---|---|---|
@@ -77,6 +77,8 @@ Design requirements under [ADR-0011](../architecture/decisions/ADR-0011-model-ac
 | Stale Qdrant candidate, partial activation or inconsistent restore | Invalid or unauthorized evidence | Authoritative SQL Server access/revision checks, versioned idempotent index updates, reconciliation and fail-closed retrieval |
 | Tenant context spoofing, RLS bypass, shared index or file/cache leakage | Cross-tenant or cross-domain disclosure | Trusted tenant context, non-bypass runtime roles, filters on all retrieval branches, source-constrained backend authorization, partitioned storage and negative tests |
 | Incompatible embedding or failed index migration | Incorrect retrieval or availability loss | Versioned embedding/index generations, staged evaluation, controlled activation and recovery |
+| Lost idempotency key or ambiguous provider outcome | Duplicate charges or replayed work | Correlate attempts to provider transactions, reconcile conflicts and prevent automatic replay |
+| Unpriced route, stale counter or unscoped credential | Unbounded spend across services | Scope every paid route to the shared budget, reject unverifiable spend and reconcile before recovery |
 
 ## Agent and worker threats (ADR-0015)
 
@@ -113,7 +115,7 @@ Apply the [integrated controls](../architecture/decisions/ADR-0016-llmops-observ
 - [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegation direction. Confirm production issuer, token issuance/exchange, audience, scopes, subject/tenant mapping, workload authentication, revocation, key rotation, permission cache freshness and failure policy with DEEP owners and Security before implementation.
 - Actual ServiceDesk Plus API permissions, version, licensing, and integration contracts must be verified.
 - DEEP, Strapi, and other knowledge-source permissions and APIs must be inspected.
-- Actual model routes, upstream processing, retention/training terms, gateway artifact, egress controls and independent Security review require organizational approval under ADR-0011.
+- Actual model routes, upstream processing, retention/training terms, gateway artifact, egress controls and independent Security review require organizational approval under ADR-0011 and ADR-0017.
 - Executable tenant/domain mapping, RLS, search filters, authoritative revalidation, file isolation and recovery require review under ADR-0012 and ADR-0014. No shared multi-tenant index/cache or second tenant is approved.
 
 ## Required Review Triggers

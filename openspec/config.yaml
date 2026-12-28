@@ -26,7 +26,7 @@ context: |
   Development, Staging and Production are isolated environments; promote
   immutable validated artifacts. Exact OS/tool versions, infrastructure and
   operational controls, capacity and HA remain open; Kubernetes is deferred.
-  Hybrid Search, Metis API and Local LLM remain conditional.
+  Hybrid Search, alternate providers and Local LLM remain conditional.
 
   ADR-0010 accepts hybrid knowledge governance with balanced enterprise scope,
   delegated risk-based publication, RBAC plus resource authorization, async
@@ -36,9 +36,11 @@ context: |
   validation remain open. Protect all derived artifacts and reuse paths;
   keep live operational data behind authorized APIs.
 
-  ADR-0011 accepts cloud-first model access with conditional LiteLLM Proxy
-  behind a thin Model Access module; Metis and AvalAI remain candidates.
-  Artifact, provider-route, egress and security gates are pending.
+  ADR-0011 and ADR-0017 prefer cloud-first access through Model Access and
+  conditional LiteLLM Proxy OSS with AvalAI. Use dedicated gateway PostgreSQL,
+  a shared production team budget and isolated Valkey coordination if needed.
+  Direct AvalAI is a validation baseline and reviewed alternative only.
+  Route, egress, security, cost and supply-chain gates remain open.
   ADR-0012 retains conditional Qdrant as a derived index, protected persistent
   files and tenant-aware single-organization deployment. ADR-0014 supersedes
   application persistence with an independent SQL Server database. PostgreSQL
