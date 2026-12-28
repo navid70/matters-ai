@@ -110,6 +110,17 @@ Apply the [integrated controls](../architecture/decisions/ADR-0016-llmops-observ
 | Untrusted feedback or mutable prompt alias | Poisoned evaluation or unreviewed production change | Reviewed labels, immutable Git revisions and regression checks before promotion |
 | Export outage, duplicate spans or lost audit | Blocked work, incorrect spend or untraceable actions | Bounded export, usage reconciliation per attempt and independent mandatory audit |
 
+## Deployment and recovery
+
+The [Q-11 design](../architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) defines the following checks for future deployment review. No site enforcement has been verified.
+
+| Threat | Potential impact | Required mitigation and evidence |
+|---|---|---|
+| Published port, shared administration or compromised ingestion process | Lateral access to production credentials or provider egress | Separate hosts and deployment permissions, least-privilege mounts, test denied traffic from each role and outside the host after restart |
+| Compromised release, secret rotation failure or registry outage | Unauthorized code, leaked keys or failed recovery | Verify provenance and digest, deny stale credentials, rehearse offline rollback with compatible state |
+| Restore resurrects withdrawn knowledge, expired samples, approvals or old spend | Disclosure, duplicate ticket or excess charges | Fence old hosts and external effects, reapply current policy and deletion records, reconcile missing attempts independently before resuming |
+| Host loss silences local monitoring or a stuck worker still appears healthy | Silent outage and stalled ingestion | Off-host checks, progress and backup age alerts, timed failure and recovery drills with named responders |
+
 ## Security Assumptions to Validate
 
 - [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegation direction. Confirm production issuer, token issuance/exchange, audience, scopes, subject/tenant mapping, workload authentication, revocation, key rotation, permission cache freshness and failure policy with DEEP owners and Security before implementation.
