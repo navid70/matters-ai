@@ -98,6 +98,16 @@ Design-level controls under [ADR-0013](../architecture/decisions/ADR-0013-enterp
 | Ambiguous remote write, duplicate dispatch or fabricated success | Duplicate or misleading ticket outcome | Exact draft confirmation, durable execution intent, operation-level success and authoritative ID; no blind retry, verified reconciliation |
 | Development/demo call reaches Production write endpoint | Unapproved operational effects | Writes disabled until safe live validation and approvals; isolated tests, no live Production CI, approved least-privilege read-only discovery |
 
+## Observability and evaluation threats (ADR-0016)
+
+Apply the [integrated controls](../architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md#integrated-acceptance-criteria) across the API, gateway, workers and analysis tools.
+
+| Threat | Potential impact | Required mitigation |
+|---|---|---|
+| Payload capture, broad experiment access or restored expired samples | Disclosure outside the authorized audience or retention period | Allowlisted metadata, source redaction, scoped UI/API/artifact access, deletion and restore checks |
+| Untrusted feedback or mutable prompt alias | Poisoned evaluation or unreviewed production change | Reviewed labels, immutable Git revisions and regression checks before promotion |
+| Export outage, duplicate spans or lost audit | Blocked work, incorrect spend or untraceable actions | Bounded export, usage reconciliation per attempt and independent mandatory audit |
+
 ## Security Assumptions to Validate
 
 - [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegation direction. Confirm production issuer, token issuance/exchange, audience, scopes, subject/tenant mapping, workload authentication, revocation, key rotation, permission cache freshness and failure policy with DEEP owners and Security before implementation.

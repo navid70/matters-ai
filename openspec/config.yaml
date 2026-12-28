@@ -49,7 +49,11 @@ context: |
   broker fallback. Record work intent durably and handle duplicate delivery.
   Recover worker processes automatically and allow controlled host recovery.
   Defer direct graph orchestration, MCP, Dify and multi-agent architecture.
-  OpenTelemetry is accepted. Q-10 platform selection remains open.
+  ADR-0016 conditionally prefers MLflow OSS with a dedicated SQL Server database.
+  Use OpenTelemetry and introduce monitoring components only when justified.
+  Git owns prompts and evaluation code. Start with pytest, MLflow Evaluation,
+  deterministic scorers and curated Persian cases. Reuse Q-13B validation.
+  Keep security audit independent of telemetry. Final approval remains open.
   Apply the Architecture Decision Quality Gate in docs/architecture/governance.md
   before material recommendations; compare credible build/adopt options,
   total lifecycle cost, hard constraints, counterarguments and evidence gaps.

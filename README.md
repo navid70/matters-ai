@@ -40,4 +40,6 @@ Python is the accepted primary backend language and FastAPI the accepted HTTP AP
 
 ## Current status
 
-The Engineering Foundation is complete. Resume Package 3 at [Q-10 — observability and evaluation](docs/product/open-questions.md#current-discovery-focus). No LLMOps platform has been selected. Application scaffolding and runtime implementation have not begun.
+[ADR-0016](docs/architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md) conditionally selects MLflow OSS with a dedicated SQL Server database for Q-10. OpenTelemetry remains the standard. Git owns prompts and evaluation code. Final approval requires integrated validation.
+
+The Engineering Foundation is complete. Continue with [Q-08 — model routes and budget enforcement](docs/product/open-questions.md#current-discovery-focus). Application scaffolding and runtime implementation have not begun.

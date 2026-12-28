@@ -126,6 +126,10 @@ Independent workers perform asynchronous incremental and version-aware ingestion
 
 [ADR-0014](decisions/ADR-0014-sql-server-first-persistence.md) selects a separate SQL Server database for authoritative AI-owned state. PostgreSQL requires demonstrated need and review. [ADR-0012](decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) retains Qdrant as the preferred conditional derived retrieval index and protected persistent file storage. The trusted backend filters candidates and validates current access and active revision against authoritative state before protected evidence is used. Single-organization deployment is tenant-aware from the start; shared multi-tenant hosting is not approved. These infrastructure components do not split the business application into microservices. Exact schemas, index settings, file backend, retention, tenant mappings, operational topology and empirical validation remain open.
 
+## Observability and evaluation
+
+[ADR-0016](decisions/ADR-0016-llmops-observability-and-evaluation.md) conditionally selects MLflow OSS with a dedicated SQL Server database for traces, experiment tracking and evaluation results. Use OpenTelemetry across API, model and worker boundaries. Git owns prompt definitions and evaluation code. Matters retains feedback and mandatory audit independently of telemetry. Validate the platform and introduce monitoring components incrementally.
+
 ## Data Ownership
 
 | Data | System of record / owner | AI-layer responsibility |

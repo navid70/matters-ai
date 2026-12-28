@@ -60,6 +60,8 @@ Maintain versioned evaluation cases for retrieval, answer quality, citations, pe
 
 Evaluation should include deterministic checks where possible and human review for subjective or high-impact outcomes. Thresholds must be established from a measured baseline and agreed acceptance criteria, not invented in advance.
 
+Under [ADR-0016](../architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md), start with pytest, MLflow Evaluation and deterministic scorers over curated Persian and mixed-language cases. Git owns prompts and evaluation code. Apply the [evaluation strategy](evaluation-strategy.md) and reuse the integrated validation evidence before adopting the platform.
+
 ## 7. Observability
 
 Use OpenTelemetry as the vendor-neutral instrumentation standard when runtime implementation begins. Correlate a request across identity, retrieval, orchestration, model inference, tool authorization, external integration, and final response.
