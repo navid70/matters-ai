@@ -122,9 +122,13 @@ Independent workers perform asynchronous incremental and version-aware ingestion
 
 ## Accepted AI and Data Foundation
 
-[ADR-0011](decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) accepts cloud-first model access via a thin application Model Access module and a separately isolated LiteLLM Proxy as the preferred conditional gateway. Metis and AvalAI remain candidates; no provider/route, external destination, exact model, artifact or commercial licence is approved. Security and compatibility gates must pass before deployment. Local inference remains conditional. No enterprise tool authorization or business-data access belongs to the gateway.
+[ADR-0011](decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) accepts cloud-first model access via a thin application Model Access module and a separately isolated LiteLLM Proxy as the preferred conditional gateway. [ADR-0017](decisions/ADR-0017-avalai-gateway-and-spending-controls.md) prioritizes AvalAI and a shared production team budget. Dedicated gateway PostgreSQL stores keys, budgets and spend. Isolated Valkey coordination is conditional. Keep inference, management and financial reconciliation credentials separate. Direct AvalAI is a validation baseline and a reviewed alternative only. Route, contract, supply-chain, egress, security and cost gates remain open. Local inference remains conditional. No enterprise tool authorization or business-data access belongs to the gateway.
 
 [ADR-0014](decisions/ADR-0014-sql-server-first-persistence.md) selects a separate SQL Server database for authoritative AI-owned state. PostgreSQL requires demonstrated need and review. [ADR-0012](decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) retains Qdrant as the preferred conditional derived retrieval index and protected persistent file storage. The trusted backend filters candidates and validates current access and active revision against authoritative state before protected evidence is used. Single-organization deployment is tenant-aware from the start; shared multi-tenant hosting is not approved. These infrastructure components do not split the business application into microservices. Exact schemas, index settings, file backend, retention, tenant mappings, operational topology and empirical validation remain open.
+
+## Observability and evaluation
+
+[ADR-0016](decisions/ADR-0016-llmops-observability-and-evaluation.md) conditionally selects MLflow OSS with a dedicated SQL Server database for traces, experiment tracking and evaluation results. Use OpenTelemetry across API, model and worker boundaries. Git owns prompt definitions and evaluation code. Matters retains feedback and mandatory audit independently of telemetry. Validate the platform and introduce monitoring components incrementally.
 
 ## Data Ownership
 

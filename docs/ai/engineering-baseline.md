@@ -49,7 +49,7 @@ The assistant must not fabricate ticket identifiers, source references, service 
 
 - Record model provider, model identifier/version, configuration, prompt version, tool schema version, and relevant retrieval/index version for material evaluations and production traces.
 - Keep prompts in version-controlled artifacts when they become reusable runtime assets; do not create a generic `prompts/` directory before real prompt artifacts exist.
-- Separate provider-specific integration from domain logic. [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) prefers conditional LiteLLM Proxy behind a thin Model Access module; use approved capability aliases and routes, coordinated retries, no incompatible embedding fallback, and versioned index/model migrations. Do not duplicate gateway capabilities or treat gateway/model as an authorization authority.
+- Separate provider-specific integration from domain logic. [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) prefers conditional LiteLLM Proxy behind a thin Model Access module; use approved capability aliases and routes, coordinated retries, no incompatible embedding fallback, and versioned index/model migrations. Do not duplicate gateway capabilities or treat gateway/model as an authorization authority. Apply [ADR-0017](../architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md) to paid routes. Preserve provider idempotency and request correlation, reconcile settled charges once and stop new paid calls when recorded spend reaches the shared cap or cannot be verified.
 - Evaluate model and prompt changes before release.
 - Define rollback or routing fallback for material regressions.
 - Do not place secrets or privileged policy in user-editable prompts.
@@ -59,6 +59,8 @@ The assistant must not fabricate ticket identifiers, source references, service 
 Maintain versioned evaluation cases for retrieval, answer quality, citations, permissions, prompt injection, tool selection, action authorization, and failure handling. Use synthetic or appropriately de-identified data in the repository. Sensitive production data must remain in approved protected systems.
 
 Evaluation should include deterministic checks where possible and human review for subjective or high-impact outcomes. Thresholds must be established from a measured baseline and agreed acceptance criteria, not invented in advance.
+
+Under [ADR-0016](../architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md), start with pytest, MLflow Evaluation and deterministic scorers over curated Persian and mixed-language cases. Git owns prompts and evaluation code. Apply the [evaluation strategy](evaluation-strategy.md) and reuse the integrated validation evidence before adopting the platform.
 
 ## 7. Observability
 

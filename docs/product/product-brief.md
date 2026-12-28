@@ -63,7 +63,7 @@ Matters AI باید این مسیر را ساده‌تر کند: **بیان نی
 | ManageEngine ServiceDesk Plus | سامانه مرجع (System of Record) برای تیکت‌ها، فرم‌ها، کاتالوگ، گردش‌کار و وضعیت؛ ارتباط از طریق REST API و قراردادهای قابل تأیید |
 | DEEP / Strapi / CMS | منابع معتبر داده‌های کسب‌وکار، راهنماها و محتوای سازمانی؛ جزئیات و APIهای قابل استفاده باید بررسی شوند |
 | پایگاه داده مستقل SQL Server، ایندکس Qdrant و فضای فایل | وضعیت معتبر و مجوزهای اختصاصی AI در SQL Server نگهداری می‌شوند. ایندکس مشتق‌شده Qdrant مشروط به اعتبارسنجی است و فایل‌ها در فضای محافظت‌شده قرار می‌گیرند. |
-| LiteLLM Proxy (مشروط)، Metis / AvalAI و Local LLM | ارائه مدل از مسیر Gateway مستقل پس از تأیید امنیت و سازگاری؛ Provider و Route و مدل نهایی انتخاب نشده‌اند؛ استنتاج محلی گزینه آینده است |
+| درگاه LiteLLM Proxy OSS و سرویس AvalAI (مشروط) | دسترسی از مسیر Model Access پس از تأیید امنیت، قرارداد و سازگاری. مدل و مسیر نهایی انتخاب نشده‌اند. استنتاج محلی گزینهٔ آینده است. |
 
 **اصل کلیدی:** ServiceDesk Plus مرجع تیکت باقی می‌ماند و سامانه‌های اصلی مالک داده‌های کسب‌وکار خود هستند. مدل زبانی نباید دسترسی مستقیم به دیتابیس عملیاتی، توکن‌های سامانه‌ها یا ابزارهای اجرایی داشته باشد. خواندن و نوشتن باید از مسیر Backend و APIهای مجاز انجام شود.
 
@@ -91,7 +91,7 @@ Independent Matters AI Backend
           ├── ServiceDesk Plus REST API (ticket system of record)
           ├── Strapi / other approved organizational APIs
           └── Model Access / LiteLLM Proxy (conditional) + Data Egress Policy
-                    ├── Metis / AvalAI (candidates)
+                    ├── AvalAI (conditional primary provider)
                     └── Local LLM (future option)
 ```
 
@@ -160,7 +160,7 @@ Independent Matters AI Backend
 - فایل‌های شاخه `main` لزوماً وضعیت آخرین شاخه توسعه را نشان نمی‌دهند. پیش از هر تصمیم فنی، شاخه فعال و وضعیت واقعی کد باید بررسی شود.
 - بخش Backend اختصاصی Matters AI به‌عنوان مرزی مستقل از DEEP تأیید شده است. انتخاب Python به‌عنوان زبان اصلی Backend و FastAPI به‌عنوان HTTP Framework در [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) ثبت شده است؛ نسخه دقیق Runtime و Dependencyها، نسخه دقیق سیستم‌عامل استقرار، جزئیات اجرایی Database و Retrieval، قراردادهای اجرایی صف و Agent و Deployment Topology هنوز نیازمند بررسی و تصمیم جداگانه‌اند. جهت میزبانی داخلی روی Linux VM، Ubuntu Server LTS و Docker Engine / Compose طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ سازگاری و جزئیات اجرایی هنوز باز هستند. این تصمیم به معنی پیاده‌سازی Backend نیست.
 - سازمان حدود ۱۰۰۰ کارمند دارد، اما تعداد درخواست‌های هم‌زمان و الگوی بار هنوز مشخص نیست. ظرفیت مدل و زیرساخت باید با اندازه‌گیری و Load Test تعیین شود، نه صرفاً بر اساس تعداد کارکنان.
-- مدل/Provider نهایی مشخص نشده است. Metis و AvalAI کاندید ارزیابی هستند؛ LiteLLM Proxy جهت ترجیحی مشروط است و Local LLM، از جمله DeepSeek-V4.1-Flash به‌عنوان گزینه در حال ارزیابی، نیازمند بررسی جداگانه است.
+- دسترسی به API سرویس AvalAI وجود دارد. انتخاب آن به‌عنوان ارائه‌دهندهٔ اولیه مشروط به اعتبارسنجی است. استفاده از Metis یا مدل محلی، از جمله گزینهٔ قبلی DeepSeek-V4.1-Flash، به بررسی و تأیید جداگانه نیاز دارد.
 
 ## ۱۱. تصمیم‌های باز برای گفت‌وگوی معماری
 
@@ -171,9 +171,9 @@ Independent Matters AI Backend
 ۵. چه عملیاتی نیازمند تأیید کاربر یا کارشناس‌اند و Idempotency و جلوگیری از Duplicate چگونه تضمین می‌شود؟ جهت اجرای قطعی، تأیید صریح نسخه پیش‌نویس، ثبت نتیجه معتبر و Reconciliation طبق [ADR-0013](../architecture/decisions/ADR-0013-enterprise-integration-and-action-architecture.md) پذیرفته شده؛ قرارداد اجرایی و اعتبارسنجی ثبت واقعی باز هستند.
 ۶. دانش هر حوزه از چه منابعی می‌آید، مالک آن کیست و مجوزها چگونه در Retrieval اعمال می‌شوند؟ جهت معماری ترکیبی دانش، محدوده متعادل فاز اول، انتشار تفویض‌شده متناسب با ریسک، کنترل دسترسی منابع، پردازش تدریجی و ساختارمحور فارسی و ارزیابی کیفیت طبق [ADR-0010](../architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) پذیرفته شده است؛ قرارداد منابع، سیاست‌های اجرایی، مشخصات OpenSpec، بازبینی امنیتی و اعتبارسنجی عملی همچنان باز هستند.
 ۷. کدام داده در لایه AI ذخیره شود و چه چیزی فقط در سامانه مرجع باقی بماند؟ جهت SQL Server طبق [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md) و Qdrant مشروط و File Storage محافظت‌شده طبق [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) پذیرفته شده؛ قرارداد داده، Retention، Schema و اعتبارسنجی اجرایی باز هستند.
-۸. نحوه دسترسی مدل، Model Gateway، Providerها، خروج داده و Fallback چگونه طراحی شوند؟ جهت Cloud-first و LiteLLM Proxy مشروط طبق [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) پذیرفته شده؛ انتخاب Route و مدل، شرایط قراردادی، تأیید امنیتی و آزمون عملی باز هستند.
+۸. نحوه دسترسی مدل، Model Gateway، Providerها، خروج داده و Fallback چگونه طراحی شوند؟ طبق [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) و [ADR-0017](../architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md)، جهت مشروط شامل LiteLLM Proxy OSS، سرویس AvalAI، پایگاه PostgreSQL اختصاصی درگاه و در صورت نیاز Valkey مستقل است. برای تست، گزارش و هشدار هزینه کافی است. در محیط عملیاتی پس از رسیدن هزینهٔ ثبت‌شده به سقف مشترک، درخواست پولی جدید متوقف می‌شود. فقط درخواست‌های در حال اجرا می‌توانند در محدودهٔ مصوب هزینهٔ اضافه ایجاد کنند. اتصال مستقیم گزینهٔ مقایسه و جایگزین نیازمند تأیید است.
 ۹. چه سطحی از Workflow Engine یا Agent Orchestration واقعاً لازم است؟ جهت معماری و گزینه‌های مشروط در [ADR-0015](../architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md) ثبت شده‌اند. قرارداد اجرا و اعتبارسنجی باز هستند.
-۱۰. Observability، Audit، Evals فارسی، مدیریت Feedback، نسخه‌بندی Prompt/Tool و معیارهای Release چگونه تعریف شوند؟  
+۱۰. Observability، Audit، Evals فارسی، مدیریت Feedback، نسخه‌بندی Prompt/Tool و معیارهای Release چگونه تعریف شوند؟ طبق [ADR-0016](../architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md)، انتخاب MLflow OSS با پایگاه مستقل SQL Server مشروط به اعتبارسنجی است. استاندارد ثبت داده‌های پایش OpenTelemetry است و مرجع نسخه‌های Prompt و کد ارزیابی، Git است.
 ۱۱. استقرار، شبکه، Secrets، Backup/Recovery، HA، Monitoring و ظرفیت‌سنجی چه الزاماتی دارند؟ جهت میزبانی و Container Deployment طبق [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) پذیرفته شده است؛ بازیابی خودکار فرایند Worker و بازیابی کنترل‌شده با مداخله تیم زیرساخت پس از خرابی Host برای فاز اول پذیرفته شده‌اند. جزئیات اجرایی، سازگاری زیرساخت، ظرفیت و HA همچنان باز هستند.
 ۱۲. برای استفاده احتمالی گروه‌ها یا محصولات مستقل، مرز Tenant و جداسازی کامل داده و هویت از ابتدا چگونه لحاظ شود؟ جهت استقرار اولیه تک‌سازمانی با معماری Tenant-aware طبق [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) پذیرفته شده؛ نگاشت هویت، جداسازی اجرایی و اعتبارسنجی امنیتی باز هستند.
 ۱۳. نسخه پشتیبانی‌شده Python، سازگاری Dependencyهای AI و Document Processing، Static Type Checker و ابزار تولید TypeScript از OpenAPI چه Baselineای داشته باشند؟ جهت زبان و Framework در ADR-0007 تأیید شده؛ Pyright Strict و openapi-typescript طبق [ADR-0008](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md) پذیرفته شده‌اند. Python 3.14 گزینه ترجیحی بررسی سازگاری و 3.15 گزینه مقایسه است؛ Runtime نهایی، نسخه‌ها و Baseline اجرایی همچنان نیازمند اعتبارسنجی‌اند.
