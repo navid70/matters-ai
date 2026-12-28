@@ -112,7 +112,7 @@ Apply the [integrated controls](../architecture/decisions/ADR-0016-llmops-observ
 
 ## Deployment and recovery
 
-The [Q-11 design](../architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) defines the following checks for future deployment review. No site enforcement has been verified.
+The [Q-11 design](../architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) assigns operational checks and incident response to Infrastructure. Matters supplies application-level assertions. Security independently reviews the controls. No site enforcement has been verified.
 
 | Threat | Potential impact | Required mitigation and evidence |
 |---|---|---|

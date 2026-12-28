@@ -44,6 +44,6 @@ Python is the accepted primary backend language and FastAPI the accepted HTTP AP
 
 [ADR-0017](docs/architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md) conditionally selects AvalAI through LiteLLM Proxy OSS with dedicated gateway PostgreSQL, one shared production team budget and Valkey coordination if needed. Direct AvalAI is the comparison baseline and an alternative requiring review.
 
-The [Q-11 design](docs/architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) records the Phase 1 deployment boundaries, recovery targets and operational acceptance criteria for review. Corporate host compatibility, capacity and release readiness remain unverified.
+The [Q-11 design](docs/architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) records the Phase 1 deployment boundaries and handoff to Infrastructure for review. Infrastructure owns operations and recovery policy. Matters supplies the application contract and checks. Corporate host compatibility, capacity and release readiness remain unverified.
 
 The Engineering Foundation is complete. See [current discovery status](docs/product/open-questions.md#current-discovery-focus) for outstanding gates. Application scaffolding and runtime implementation have not begun.

@@ -114,7 +114,7 @@ User, delegated user and workload identities are distinct. Background jobs use w
 
 [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts on-premises x86-64 Linux VMs with Ubuntu Server LTS (26.04 preferred compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose. API and Worker hosts remain independently runnable from the shared codebase.
 
-The [Q-11 design in ADR-0018](decisions/ADR-0018-phase-1-deployment-and-recovery.md) selects one application VM and, for connected inference, a separate gateway VM per Staging or Production environment. Keep authoritative application state off the application VM. Prefer controlled host recovery over automatic failover for the pilot. Isolate environments and promote the same immutable release after Staging validation. Kubernetes remains deferred. The design awaits human acceptance. Site controls, restore times and capacity need operational evidence.
+The [Q-11 design in ADR-0018](decisions/ADR-0018-phase-1-deployment-and-recovery.md) selects one application VM and, for connected inference, a separate gateway VM per Staging or Production environment. Keep authoritative application state off the application VM. Prefer controlled host recovery over automatic failover for the pilot. Infrastructure operates the stack, promotes the validated release, monitors services and leads recovery. Matters provides application checks and resolves product defects. Kubernetes remains deferred. The design and operational handoff await acceptance. Site controls, restore times and capacity need operational evidence.
 
 ## Accepted Knowledge Architecture
 
