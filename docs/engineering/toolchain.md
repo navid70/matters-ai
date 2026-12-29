@@ -6,16 +6,16 @@ This document records the versions used to bootstrap the repository; it is not t
 
 | Item | Baseline |
 |---|---|
-| CLI | `2.2.0` |
+| CLI | `2.5.0` |
 | Upstream | [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec) |
-| Release | [v2.2.0](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.2.0) |
-| Source commit | `f1cd852f4edce22b8df9548a4df889172ca8ff25` |
+| Release | [v2.5.0](https://github.com/Fission-AI/OpenSpec/releases/tag/v2.5.0) |
+| Source commit | `7c853de78c51fc31a2728296f38eae754b9798d5` |
 | Schema | Built-in `spec-driven` |
 | Scope | Project |
 | Tools | Codex and Claude Code |
 | Profile | Core six workflows plus optional Verify |
 
-OpenSpec v2.2.0 introduced the `openspec` skill router and reference files for skills. The official workflow skills are sourced from the v2.2.0 release and committed under `.agents/skills/`; Claude-specific copies are generated under `.claude/skills/`.
+The official OpenSpec v2.5.0 skills are committed under `.agents/skills/`; Claude-specific copies are generated under `.claude/skills/`.
 
 ### Developer setup
 
@@ -41,7 +41,7 @@ Do not run `init` over an already initialized clone. Use `update` after selectin
 The npm distribution requires Node.js 22.20.0 or newer. A pinned installation is:
 
 ```bash
-npm install --global @fission-ai/openspec@2.2.0
+npm install --global @fission-ai/openspec@2.5.0
 ```
 
 The OpenSpec CLI also provides standalone binaries; if using them, pin the exact release and verify its published checksum. Do not use `latest` in reproducible automation.

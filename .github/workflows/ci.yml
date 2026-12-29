@@ -34,10 +34,10 @@ jobs:
         run: node scripts/check-local-links.mjs
 
       - name: Validate OpenSpec changes and specifications
-        run: npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec validate --all --strict
+        run: npm exec --yes --package=@fission-ai/openspec@2.5.0 -- openspec validate --all --strict
 
       - name: Validate main specifications
-        run: npm exec --yes --package=@fission-ai/openspec@2.2.0 -- openspec validate --specs
+        run: npm exec --yes --package=@fission-ai/openspec@2.5.0 -- openspec validate --specs
 
       - name: Verify OpenSpec harness adapters
         shell: bash

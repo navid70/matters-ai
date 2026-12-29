@@ -2,7 +2,7 @@
 
 ## OpenSpec Workflow Skills
 
-The OpenSpec workflow skill files committed under `.agents/skills/` and their generated Claude Code copies under `.claude/skills/` are sourced from [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec), release `v2.2.0`, source commit `f1cd852f4edce22b8df9548a4df889172ca8ff25`.
+The OpenSpec workflow skill files committed under `.agents/skills/` and their generated Claude Code copies under `.claude/skills/` are sourced from [Fission-AI/OpenSpec](https://github.com/Fission-AI/OpenSpec), release `v2.5.0`, source commit `7c853de78c51fc31a2728296f38eae754b9798d5`.
 
 OpenSpec is distributed under the MIT License. The license text is reproduced below to satisfy the notice requirement for the copied skill files.
 
