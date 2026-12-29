@@ -1,14 +1,14 @@
 # Release and GitHub Workflow
 
-## Bootstrap Exception
+## Discovery Repository
 
-The initial Engineering Foundation bootstrap was explicitly authorized for direct commits and pushes to `main`, without a feature branch or pull request. This is a one-time exception for the initial repository setup only.
+The owner selected direct work on `main` for this repository through [verified handoff](../product/open-questions.md#handoff-to-development). Do not create feature branches or pull requests here. This replaces the bootstrap-only exception and does not authorize unrequested commits or pushes.
 
-No repository permissions, rulesets, branch protection, secrets, or other GitHub settings may be changed as part of this exception. If GitHub blocks a direct push, stop and report the exact limitation.
+Serialize edits. Check remote `main`, review the diff, run applicable checks and obtain required reviews and approvals before pushing. Record evidence in the relevant change or commit. Push only a fast-forward update and check CI on the pushed revision. If GitHub blocks the push, report the limitation without bypassing checks or changing repository settings.
 
-## Standard Development Workflow
+## Destination Development Workflow
 
-All future product and engineering changes use:
+Reconcile the following product workflow with the destination repository at handoff:
 
 1. Create an OpenSpec change and confirm its Definition of Ready.
 2. Create a feature branch or isolated worktree.

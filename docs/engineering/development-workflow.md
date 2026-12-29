@@ -46,9 +46,9 @@ Do not create `docs/superpowers/plans/`, a second task checklist, or harness-spe
 | Writing Plans | Consolidate the plan into the same OpenSpec `tasks.md` |
 | TDD | Tests and implementation tasks |
 | Systematic Debugging | Root-cause analysis; update the change if scope or requirements change |
-| Code Review | Pull-request review and review evidence |
+| Code Review | Review the diff and record evidence under the [applicable Git workflow](../release/release-management.md) |
 | Verification Before Completion | OpenSpec Verify, CI, test output, and acceptance evidence |
-| Subagent / parallel work | Isolated worktrees and tasks assigned from the same `tasks.md` |
+| Subagent / parallel work | Read-only investigation and review here, coordinated through the same `tasks.md` |
 
 Superpowers does not own a second specification or task system.
 
@@ -64,7 +64,7 @@ Superpowers does not own a second specification or task system.
 ## Multi-Agent Execution
 
 - Assign one accountable owner to each active change.
-- Give each parallel agent a separate worktree or branch and a bounded set of files/tasks.
+- Serialize edits on `main` during discovery. Use isolated worktrees or branches for parallel implementation in the destination under its own Git policy.
 - Do not let two agents independently modify the same spec, ADR, or `tasks.md`.
 - The change owner maintains the canonical task ledger and integrates work.
 - A reviewer should independently assess correctness, security, and maintainability.

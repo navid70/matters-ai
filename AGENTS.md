@@ -42,8 +42,8 @@ This file is the shared instruction entry point for coding agents. Keep it conci
 
 ## Collaboration and Git Safety
 
-- Each active change has one accountable owner. Concurrent agents use isolated worktrees or branches and non-overlapping write scopes.
+- Each active change has one accountable owner. Serialize edits in this repository. Parallel investigation and review are read-only.
 - Do not let multiple agents independently edit the same shared specification or task ledger.
-- Future product work uses feature branches and pull requests. Direct push to `main` was authorized only for the initial Engineering Foundation bootstrap.
+- Work only on `main` in this discovery repository. Follow the [discovery workflow](docs/release/release-management.md#discovery-repository) for authorized commits and pushes. Do not create branches or pull requests here.
 - Never force-push, rewrite history, bypass required checks, or modify repository permissions, rulesets, branch protection, or secrets without explicit authorization.
 - Report actual verification results. Never claim tests, reviews, or actions that were not performed.

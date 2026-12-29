@@ -39,17 +39,14 @@ OpenSpec router invocations differ by harness. Use the native invocation shown b
 
 ## Git and Review
 
-- Product changes use a feature branch and pull request targeting `main`.
-- A pull request must explain the change, link the OpenSpec change, summarize risk, list verification evidence, and identify any migration or rollback implications.
+- Work directly on `main` in this discovery repository. Follow the [review and verification rules](docs/release/release-management.md#discovery-repository) before pushing.
 - Keep commits focused and descriptive.
 - Do not force-push or rewrite shared history.
 - Do not bypass checks or change repository settings to make a change pass.
-- The direct-to-`main` permission granted for the initial Engineering Foundation bootstrap is a one-time exception and does not apply to future product work.
 
 ## Multi-Agent Collaboration
 
 - Assign one accountable owner to each OpenSpec change.
-- Use separate worktrees or branches for parallel implementation.
-- Assign non-overlapping files or modules to concurrent agents.
+- Serialize edits on `main`. Parallel work here is limited to read-only investigation and review.
 - The change owner coordinates the single `tasks.md` and integrates all results.
 - A reviewer should independently assess correctness, security, and maintainability.
