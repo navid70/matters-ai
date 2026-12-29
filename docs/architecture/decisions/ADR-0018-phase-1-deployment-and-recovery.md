@@ -10,7 +10,7 @@
 
 The employee portal must remain useful when AI is unavailable. The pilot covers authorized Persian knowledge retrieval, ingestion and ticket drafts. Ordinary Matters forms remain available independently. [ADR-0013](ADR-0013-enterprise-integration-and-action-architecture.md) keeps real submissions disabled.
 
-The initial estimate is under 1,000 AI requests per day. Peak demand, document volume, OCR cost, provider limits and support coverage are unknown. The two engineers who built the Matters frontend and the DEEP backend develop Matters AI together. Current SQL Server expertise does not establish operational coverage for the pilot. No shared monitoring service, target VM, firewall path, restore capability or recovery time has been verified. This decision refines ADR-0009 within its existing scope. It authorizes no implementation or deployment.
+The initial estimate is under 1,000 AI requests per day. Peak demand, document volume, OCR cost, provider limits and support coverage are unknown. Current SQL Server expertise does not establish operational coverage for the pilot. No shared monitoring service, target VM, firewall path, restore capability or recovery time has been verified. This decision refines ADR-0009 within its existing scope. It authorizes no implementation or deployment.
 
 ## Decision Drivers
 
@@ -41,7 +41,7 @@ Infrastructure is the primary operator and first responder for the entire deploy
 
 Infrastructure runs the supplied checks on release and recovery. Escalate to Matters only when evidence points to an application defect or a product-specific ambiguity. Security, data owners, Finance and release approvers retain their respective authorities. Operational access does not grant business permissions or approval to send data.
 
-Both Matters engineers share responsibility for application development and correctness. Assign one accountable owner per change within the team. Neither engineer is the default database administrator or platform operator for Matters AI.
+Matters owns application development and correctness. Assign one accountable owner per change. Infrastructure owns database administration and platform operations.
 
 Confirm service coverage and named responders with Infrastructure before enabling each capability. Missing coverage blocks that capability.
 

@@ -4,7 +4,7 @@ This file is the shared instruction entry point for coding agents. Keep it conci
 
 ## Source of Truth
 
-- This repository is the canonical source for accepted product context, requirements, specifications, architecture decisions, engineering rules, and change history.
+- This repository owns discovery until [verified handoff](docs/product/open-questions.md#handoff-to-development). Finalize product and architecture decisions and record evidence here. Keep scaffolding and implementation in the destination repository. Isolated validation requires separate authorization.
 - Read [the Product Brief](docs/product/product-brief.md), [Engineering Constitution](docs/engineering/constitution.md), and [Architecture Overview](docs/architecture/overview.md) before making material design decisions.
 - Follow [Architecture Governance](docs/architecture/governance.md) and [Dependency Management](docs/engineering/dependency-management.md) for durable technology and dependency choices. Apply the Architecture Decision Quality Gate before recommending material choices: compare credible build/adopt alternatives, total lifecycle cost, hard constraints and counterarguments; identify evidence gaps and validation conditions.
 - Accepted architecture decisions live in [ADRs](docs/architecture/decisions/). Proposed technologies and unresolved questions are not accepted decisions.

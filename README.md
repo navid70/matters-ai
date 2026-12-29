@@ -14,7 +14,7 @@ The authoritative product context is maintained in [the Product Brief](docs/prod
 
 ## Engineering foundation
 
-This repository is the canonical source of truth for product requirements, specifications, architecture decisions, engineering policies, and change history.
+This repository is the canonical source for Phase 1 discovery. Finalize the product scope, architecture, contracts and supporting evidence here. Development starts in a separate repository after [verified handoff](docs/product/open-questions.md#handoff-to-development).
 
 - [Engineering Constitution](docs/engineering/constitution.md)
 - [Architecture Overview](docs/architecture/overview.md)
@@ -46,4 +46,4 @@ Python is the accepted primary backend language and FastAPI the accepted HTTP AP
 
 The [Q-11 design](docs/architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) records the Phase 1 deployment boundaries and handoff to Infrastructure for review. Infrastructure owns operations and recovery policy. Matters supplies the application contract and checks. Corporate host compatibility, capacity and release readiness remain unverified.
 
-The Engineering Foundation is complete. See [current discovery status](docs/product/open-questions.md#current-discovery-focus) for outstanding gates. Application scaffolding and runtime implementation have not begun.
+The Engineering Foundation is complete. [Current discovery status](docs/product/open-questions.md#current-discovery-focus) tracks what still blocks handoff and which checks require a running product.
