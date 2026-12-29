@@ -92,6 +92,14 @@ Architecture constraints:
 - The capability areas in the diagram are initial logical boundaries, not a mandate for one package, deployable unit, or independently versioned module per area. Their detailed decomposition is validated during implementation discovery.
 - Extract a module into a separately deployed service only when measured scaling, isolation, security, team ownership, or operational needs justify the added distributed-systems cost. Extraction requires a separately reviewed contract, data ownership, migration, and reliability design.
 
+## Backend execution and data access
+
+[ADR-0019](decisions/ADR-0019-backend-and-sql-server-data-access.md) organizes code by capability. API and worker entry points call application services through typed module contracts. Keep SQLAlchemy mappings and queries with the owning feature, external adapters at the integration boundary and shared database configuration in platform code. Create only the modules and files a feature needs.
+
+Async requests offload short synchronous SQLAlchemy ORM/Core operations to bounded threads. Release the session before model streaming or external calls. Use Alembic for reviewed migrations and a transactional outbox for durable worker dispatch. Use mssql-python for SQL Server, with pyodbc as a separately qualified fallback. The choice is made before deployment.
+
+The destination layout groups API and worker entry points under `src/matters_ai/api` and `worker`, feature code under `modules`, enterprise adapters under `integrations` and shared infrastructure under `platform`. Keep migrations, tests, prompts and evaluation cases at the project boundary. Within a feature, separate routing and validation, use cases and policy, persistence and queries as needed. Host and adapter dependencies must not leak into business rules. These are layout guidelines for handoff. No application directories are required here.
+
 ## Agent orchestration and worker recovery
 
 [ADR-0015](decisions/ADR-0015-agent-orchestration-and-background-processing.md) uses direct permission-aware retrieval for straightforward questions and bounded agent decisions for clarification and typed tool selection. LangChain `create_agent` is conditional. Trusted backend code owns authorization, draft revision, approval and execution. Unconfirmed external effects require reconciliation.

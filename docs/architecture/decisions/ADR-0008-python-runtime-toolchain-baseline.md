@@ -1,6 +1,6 @@
 # ADR-0008: Python Runtime and Developer Toolchain Baseline
 
-- **Status:** Accepted (toolchain direction; runtime compatibility and exact versions pending)
+- **Status:** Partially superseded by [ADR-0019](ADR-0019-backend-and-sql-server-data-access.md) for the Python candidate order only. Toolchain direction and validation gates remain accepted. The original decision follows.
 - **Date:** 2026-12-05
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approval recorded. Engineering and Operations review the executable compatibility baseline before application scaffolding and deployment.

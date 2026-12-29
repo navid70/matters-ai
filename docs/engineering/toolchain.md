@@ -85,13 +85,14 @@ Gitleaks Action v3 does not require a license for a personal-account repository.
 
 ## Application Toolchain Direction
 
-[ADR-0008](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the following direction, not an installed or tested runtime baseline.
+[ADR-0008](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md) and [ADR-0019](../architecture/decisions/ADR-0019-backend-and-sql-server-data-access.md) define the direction below. Runtime qualification is pending.
 
 | Item | Baseline |
 |---|---|
-| CPython | Standard GIL-enabled build; 3.14 preferred compatibility candidate, 3.15 comparison candidate; 3.13 documented contingency only |
+| CPython | Standard GIL-enabled build. [ADR-0019](../architecture/decisions/ADR-0019-backend-and-sql-server-data-access.md) prioritizes 3.15, with 3.14 for comparison and fallback. Keep 3.13 as a documented contingency only. |
 | Python project/environment management | uv; `pyproject.toml`, `uv.lock`, `.python-version` when introduced |
 | HTTP / validation / ASGI | FastAPI, Pydantic v2, Uvicorn (ADR-0007) |
+| Data access and migrations | SQLAlchemy ORM/Core and Alembic with mssql-python as primary and pyodbc as fallback, subject to Q-13B |
 | Lint / format | Ruff |
 | Static type checking | Pyright strict |
 | Tests | pytest |
@@ -99,6 +100,43 @@ Gitleaks Action v3 does not require a license for a personal-account repository.
 | CI | Locked synchronization, lint, format, type checks, tests, contract drift and relevant supply-chain checks; preserve existing repository gates |
 
 Exact runtime and tool/dependency versions, Python and platform compatibility, Pyright distribution, and cross-repository API artifact delivery are pending Q-13 compatibility validation. Record the verified versions and commands here before scaffolding. No application manifest, dependency installation, lockfile or runtime CI configuration is introduced by this decision.
+
+## Q-13B documentary screening
+
+Reviewed 2026-12-28 for the [first employee journey](../product/open-questions.md#current-discovery-focus). These are comparison inputs only. Windows inventory reported Python 3.15.2 and 3.12.16 (`py -0p`, `py -3.15 -V`) and uv 0.13.8 (`uv --version`). Python 3.14 was absent from that listing. Availability of an approved Linux VM, internal artifacts and isolated SQL Server is unknown.
+
+| Boundary | Evidence and consequence |
+|---|---|
+| Runtime | Compare [CPython 3.15.3 and 3.14.11](https://blog.python.org/2026/12/python-3153-31411/). Start with [3.15 for its longer support window](https://devguide.python.org/versions/). Recheck patch releases before qualification. |
+| API and worker | [FastAPI 0.169.1](https://pypi.org/project/fastapi/0.169.1/) and [Pydantic 2.14.4](https://pypi.org/project/pydantic/2.14.4/) list both minors. [pydantic-core 2.50.5](https://pypi.org/project/pydantic-core/2.50.5/#files) publishes matching wheels. [Celery 5.7](https://docs.celeryq.dev/en/stable/history/whatsnew-5.7.html#supported-python-versions) lists both. Exercise worker recovery on Linux even for Windows development given [Celery's platform limitation](https://docs.celeryq.dev/en/stable/getting-started/introduction.html#what-do-i-need). |
+| Data access | [SQLAlchemy 2.1.10](https://pypi.org/project/SQLAlchemy/2.1.10/) and [Alembic 1.20.1](https://pypi.org/project/alembic/1.20.1/) are MIT-licensed comparison inputs. Check the [driver qualification](#sql-server-driver-qualification) below. |
+| Text PDF | Start with [pypdf 7.4.2](https://pypi.org/project/pypdf/7.4.2/) as a trial. Its BSD-3-Clause base distribution has a universal wheel with no required extras for these Python versions. Test [reading order](https://pypdf.readthedocs.io/en/stable/modules/PageObject.html) and resource limits. A [closed digit-loss regression](https://github.com/py-pdf/pypdf/issues/4142) motivates an end-of-line Persian number case. Escalate to layout-aware comparison if fidelity fails. |
+| Optional inference dependencies | [ONNX Runtime 1.32.0](https://pypi.org/project/onnxruntime/1.32.0/#files) publishes standard 3.14 wheels for both targets but no 3.15 wheel in this release. This matters only if a required path selects that runtime. Text PDF extraction alone does not require it. Retain the broader ADR-0010 document and OCR evaluation. |
+
+For each package, inspect `https://pypi.org/pypi/{name}/{version}/json` for Python constraints, dependency markers and non-yanked files. The targets above are Windows amd64 and Linux glibc x86-64. [uv required environments](https://docs.astral.sh/uv/concepts/projects/config/#required-environments) alone cannot establish wheel coverage where a source distribution exists. No lock, install, vulnerability clearance, transitive licence review or runtime test is claimed.
+
+### SQL Server driver qualification
+
+**Primary: mssql-python. Fallback: pyodbc.** The Product Owner accepted this order in [ADR-0019](../architecture/decisions/ADR-0019-backend-and-sql-server-data-access.md#sql-server-driver). The versions below are screening inputs. Both candidates publish wheels for the two target Python minors and OS families. Both are synchronous and use Microsoft ODBC in the configurations under review.
+
+| Candidate | Developer and operations impact | What could rule it out |
+|---|---|---|
+| [mssql-python 1.20.0](https://pypi.org/project/mssql-python/1.20.0/#files) via `mssql+mssqlpython` | [Windows needs no separate driver install](https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/installation). Linux still needs system libraries. [SQLAlchemy 2.1.10 disables internal pooling by default](https://github.com/sqlalchemy/sqlalchemy/blob/rel_2_1_10/lib/sqlalchemy/dialects/mssql/mssqlpython.py#L105-L108). Use one pool owner before any connection. | Newer dialect, bundled patch cadence and extra dependencies. [Microsoft's support matrix](https://learn.microsoft.com/en-us/sql/connect/python/mssql-python/support-lifecycle) excludes Always Encrypted and MARS at this version. Assess procedure output handling if required. |
+| [pyodbc 5.5.0](https://pypi.org/project/pyodbc/5.5.0/#files) via `mssql+pyodbc` | Established dialect. Separately install and patch the approved ODBC driver and Linux driver manager. [Disable pyodbc pooling before connecting](https://docs.sqlalchemy.org/en/21/dialects/mssql.html#pyodbc-pooling-connection-close-behavior). The dialect exposes fast_executemany for eligible bounded batches. | Requires reproducible OS packages and driver registration across workstations and images. Local 64-bit Windows inventory showed only “SQL Server”, with no ODBC Driver 18 entry. |
+
+[Microsoft's release](https://github.com/microsoft/mssql-python/releases/tag/v1.20.0) pins [mssql-python-odbc 18.7.2.1](https://pypi.org/project/mssql-python-odbc/18.7.2.1/) and [mssql-python-rs 0.6.0](https://pypi.org/project/mssql-python-rs/0.6.0/). Package metadata also requires azure-identity >=1.12.0. Verify the approved on-premises path with external access blocked. The [pyodbc MIT-0 licence](https://pypi.org/project/pyodbc/5.5.0/) and [Microsoft source licence](https://github.com/microsoft/mssql-python/blob/v1.20.0/LICENSE) do not clear proprietary binaries. Review internal use and redistribution rights for each artifact. Compare [ODBC 18.7.1.1 on Windows and 18.7.2.1 on Linux](https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server). Verify the container OS against the [support matrix](https://learn.microsoft.com/en-us/sql/connect/odbc/linux-mac/system-requirements) separately from the VM.
+
+Use the planned Q-13B run after authorization. Confirm server version, edition, patch, authentication, required features, procedure and DDL policies with Infrastructure. Screen unsupported paths out before testing. Qualify mssql-python first. If both remain viable, compare them in the same harness with the same SQL Server build, authentication, TLS, isolation, mappings, migrations and synthetic data. Vary only driver configuration and required artifacts. Recheck error mapping, binding and batching. Avoid driver-specific bulk APIs without measured need.
+
+- Verify clean offline installation and restart, trusted certificate success, wrong-host and untrusted certificate rejection, account rotation and credential renewal where relevant. Require no unexpected egress, credential disclosure or privilege escalation.
+- Run identical fresh and upgrade migrations and rehearse recovery. Round-trip Persian mixed text, long NVARCHAR, dates, decimals, NULLs and rowversion. Test stale writes, affected-row detection and any required triggers or procedures. Test alternating identities, failed transactions, connection loss and cancellation. Require exact expected values, zero unauthorized reads or writes and no leaked connections.
+- Reuse the [ADR-0019 concurrency and recovery cases](../architecture/decisions/ADR-0019-backend-and-sql-server-data-access.md#validation-and-revisit-conditions). Agree on limits before testing. Record setup steps, artifact inventory, sanitized diagnostics, p95, pool waits, memory and ingestion throughput. Require bounded recovery and all agreed limits to pass. Retain mssql-python when it qualifies. Document any fallback trigger and require pyodbc to pass the same gates before use. Block adoption if neither qualifies. No runtime results are recorded yet.
+
+### Shared acceptance evidence
+
+Use the [ADR-0008 matrix](../architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md#validation-and-revisit-conditions) with one synthetic, multi-page Facility PDF, its replacement and a rejected image-only control. Mark source pages, RTL order, half-spaces, mixed Latin codes, quantities and dates in advance. Require all marked values and page references to match, no partial activation and no protected evidence after revocation. Measure extraction memory and API responsiveness during retries against agreed limits. A parser failure blocks that path until corrected or replaced.
+
+Reuse those revisions for the [integrated gates](../product/open-questions.md#current-discovery-focus). Qualify client dependencies with the application and verify separately deployed services through their contracts. Record the locked graph, platform artifacts, commands, results and review here after an authorized run. Verify offline sync, imports, strict tooling and generated contract compilation on the actual targets before accepting pins.
 
 ## Upgrade Policy
 

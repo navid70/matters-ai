@@ -17,10 +17,12 @@ context: |
   Python is the accepted primary backend language and FastAPI the accepted
   HTTP API framework under ADR-0007. Pydantic v2, Uvicorn, uv, Ruff, and pytest
   are the accepted initial tooling baseline. ADR-0008 accepts Pyright strict
-  and openapi-typescript. CPython 3.14 is the preferred compatibility candidate
-  and 3.15 the comparison candidate; the final Python runtime and exact
-  dependency/tool versions remain open. Provider/model routes and detailed
-  deployment topology require validation or separate decisions. ADR-0009
+  and openapi-typescript. ADR-0019 changes the candidate order to CPython
+  3.15 first and 3.14 for comparison. Use feature modules, async API I/O,
+  bounded synchronous SQLAlchemy ORM/Core work, Alembic, optimistic concurrency
+  and a transactional outbox. The primary SQL Server driver is mssql-python
+  with pyodbc as fallback. Both require qualification before use. Exact versions,
+  model routes and deployment details remain subject to validation. ADR-0009
   accepts on-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred
   compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose.
   Development, Staging and Production are isolated environments; promote

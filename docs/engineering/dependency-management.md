@@ -25,7 +25,7 @@ When an application workspace is introduced:
 
 ## Version and Update Policy
 
-- Prefer compatible, supported stable releases.
+- Prefer the newest stable release that meets compatibility, security, licensing, independent operation and support requirements. Document the reason and revisit trigger when selecting an older release. Keep reviewed versions reproducible. Among viable options, consider transferable production skills and evidence of real use.
 - Apply security fixes according to severity and exposure; do not defer a known exploitable vulnerability merely to preserve a routine update cadence.
 - Group low-risk patch updates when appropriate and verify them with the full relevant test suite.
 - Handle major upgrades as explicit changes with release-note review, migration analysis, regression testing, and rollback considerations.
