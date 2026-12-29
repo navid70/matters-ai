@@ -28,9 +28,9 @@ This document tracks the resolution status of the questions in [Product Brief](p
 
 ## Current discovery focus
 
-Q-08 and Q-10 are conditionally decided. AvalAI API access is confirmed by the Product Owner. Actual routes, upstream terms, tariff, budget unit, reset window, cap and bounded in-flight allowance remain open. No live usage or deployment is approved.
+The Product Owner selected [non-confidential Facility correspondence](../../openspec/changes/guide-facility-correspondence/proposal.md) for the first synthetic demo. A domain expert publishes a text PDF in the Knowledge Hub. Show guidance first, even on a direct request. If no reliable guidance is available, say so and still allow an explicit draft choice against an independently authorized, valid template. No real submission. Rollout still covers the agreed active portals.
 
-The Q-11 design is recorded in [ADR-0018](../architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md). The [responsibility split](../architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md#operating-responsibility) keeps routine operations with Infrastructure. The [pre-scaffolding conditions](../architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md#before-scaffolding) define the Linux target and site evidence needed for Q-13B.
+The [Q-13B documentary screening](../engineering/toolchain.md#q-13b-documentary-screening) identifies comparison inputs. The qualification environment remains unconfirmed. Confirm the Facility owner, procedure, template and permission contract, then reuse the same Persian and mixed-language cases for acceptance and runtime qualification.
 
 Resolve the following together. Review existing evidence first. Reopen accepted choices only on a material finding. No spike, provisioning, live access or deployment is authorized here.
 
