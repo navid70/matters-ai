@@ -10,7 +10,7 @@ Navid Talebi is Product Owner and sole change owner. Keep all executable tasks o
 
 ### Next stage before handoff
 
-- [ ] 1.4 Complete the [technical decision review](../../../docs/product/open-questions.md#technical-decision-review) when requested. Verify each outstanding choice has a justified decision or an explicit destination evidence requirement with owner, acceptance criteria and fallback. Record Product Owner acceptance before handoff.
+- [ ] 1.4 Complete the [technical decision review](../../../docs/product/open-questions.md#technical-decision-review). Initial screening is complete. All four detailed reviews remain open. Verify each outstanding choice has a justified decision or an explicit destination evidence requirement with owner, acceptance criteria and fallback. Record Product Owner acceptance before handoff.
 
 ## 2. Destination repository after verified transfer and authorization
 

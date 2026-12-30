@@ -32,7 +32,9 @@ context: |
   Development, Staging and Production are isolated environments; promote
   immutable validated artifacts. Exact OS/tool versions, infrastructure and
   operational controls, capacity and HA remain open; Kubernetes is deferred.
-  Hybrid Search, alternate providers and Local LLM remain conditional.
+  ADR-0022 targets Qdrant with BM25 and dense retrieval fused by RRF.
+  Adoption requires Persian evaluation and security and operational review.
+  Alternate providers and Local LLM remain conditional.
 
   ADR-0020 limits Phase 1 to native articles, FAQs, guides and text PDFs.
   Defer other formats, OCR, image interpretation and knowledge connectors.

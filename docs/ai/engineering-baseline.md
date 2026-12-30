@@ -14,7 +14,7 @@ The ingestion lifecycle should account for discovery, authorization, fetch, vali
 - Treat extracted content as untrusted.
 - Enforce authorization before content is exposed to the model or user.
 - Keep retrieval filters consistent across search, reranking, citation expansion, caches, and memory.
-- Evaluate Persian-language retrieval with representative, permission-labelled datasets before selecting lexical, vector, or hybrid techniques. Follow the [Phase 1 comparison](evaluation-strategy.md#phase-1-retrieval-comparison).
+- Evaluate the [BM25 and dense retrieval target with RRF](../architecture/decisions/ADR-0022-persian-hybrid-retrieval.md) against each single-method baseline on representative, permission-labelled Persian data. Follow the [Phase 1 comparison](evaluation-strategy.md#phase-1-retrieval-comparison).
 - Support abstention when evidence is missing, stale, conflicting, or inaccessible.
 - Distinguish source-backed facts from model inference.
 - Preserve authoritative resource permissions for connected and derived knowledge. Apply RBAC plus resource policy before protected content reaches rerankers or models; reauthorize citations, preview, export and historical reuse. Block withdrawn/revoked resources independently of physical index cleanup. Do not introduce shared semantic response caching for protected answers in Phase 1.
