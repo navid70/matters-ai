@@ -48,4 +48,4 @@ Python and FastAPI are accepted under [ADR-0007](docs/architecture/decisions/ADR
 
 The [Q-11 design](docs/architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) is accepted for Phase 1. Operational coverage awaits Infrastructure confirmation. Infrastructure owns operations and recovery policy. Matters supplies the application contract and checks. Corporate host compatibility, capacity and release readiness remain unverified.
 
-The Engineering Foundation is complete. [Current discovery status](docs/product/open-questions.md#current-discovery-focus) tracks what still blocks handoff and which checks require a running product.
+Product and architecture discovery is complete. The [technical decision review](docs/product/open-questions.md#technical-decision-review) is planned before handoff and has not started. [Qualification and release gates](docs/product/open-questions.md#documentary-readiness) remain in force.

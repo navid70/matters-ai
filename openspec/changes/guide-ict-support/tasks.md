@@ -8,6 +8,10 @@ Navid Talebi is Product Owner and sole change owner. Keep all executable tasks o
 - [x] 1.2 Reviewed the [design](design.md) and both spec deltas against the [threat model](../../../docs/security/threat-model.md) for identity, files, history, retention, feedback, audit, incomplete responses, service access and egress. Documented owners, blocked paths and negative cases, including denied egress and feedback after restore. Independent Security approval remains in 2.3.
 - [x] 1.3 Completed the [documentary review](../../../docs/product/open-questions.md#documentary-readiness) for the R3 scope, conditional decisions, release gates and blocked paths. Strict OpenSpec and local link validation passed. Execution, independent Security review and transfer remain open.
 
+### Next stage before handoff
+
+- [ ] 1.4 Complete the [technical decision review](../../../docs/product/open-questions.md#technical-decision-review) when requested. Verify each outstanding choice has a justified decision or an explicit destination evidence requirement with owner, acceptance criteria and fallback. Record Product Owner acceptance before handoff.
+
 ## 2. Destination repository after verified transfer and authorization
 
 - [ ] 2.1 Run [local Q-13B](../../../docs/engineering/toolchain.md#shared-acceptance-evidence) on Windows before scaffolding. Record reviewed Python compatibility, locked tooling, OpenAPI generation and TypeScript compilation results.
