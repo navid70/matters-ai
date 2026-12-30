@@ -10,6 +10,10 @@ context: |
 
   docs/product/product-brief.md is the canonical product context. Accepted
   decisions, proposals, and unresolved questions must remain distinct.
+  ADR-0021 keeps discovery and document checks here. All application setup,
+  Q-13B tests, benchmarks and implementation follow verified transfer to the
+  destination. Qualify Windows locally before scaffolding and the Linux
+  target before organizational testing under the accepted ADR-0018 design.
 
   This repository is the canonical source of truth for product requirements,
   specifications, architecture decisions, engineering rules, and change history.
@@ -30,11 +34,13 @@ context: |
   operational controls, capacity and HA remain open; Kubernetes is deferred.
   Hybrid Search, alternate providers and Local LLM remain conditional.
 
-  ADR-0010 accepts hybrid knowledge governance with balanced enterprise scope,
-  delegated risk-based publication, RBAC plus resource authorization, async
+  ADR-0020 limits Phase 1 to native articles, FAQs, guides and text PDFs.
+  Defer other formats, OCR, image interpretation and knowledge connectors.
+  Retain ADR-0010 delegated risk-based publication, RBAC plus resource
+  authorization, async
   incremental/version-aware ingestion, adaptive structure-aware Persian-first
   processing and knowledge quality gates. Source contracts, executable specs,
-  security review, parser/OCR, storage configuration, worker contracts, model choices and empirical
+  security review, parsers, storage configuration, worker contracts, model choices and empirical
   validation remain open. Protect all derived artifacts and reuse paths;
   keep live operational data behind authorized APIs.
 
@@ -62,9 +68,9 @@ context: |
   before material recommendations; compare credible build/adopt options,
   total lifecycle cost, hard constraints, counterarguments and evidence gaps.
 
-  ADR-0013 accepts lightweight hybrid enterprise integration, source-backed
-  catalogue/templates and selected read-only knowledge connectors. Use trusted
-  portal/requester mapping, validated drafts, explicit confirmation, idempotency,
+  ADR-0013 accepts lightweight enterprise integration with source-backed
+  catalogue and templates. Use trusted portal/requester mapping, validated
+  drafts, explicit confirmation, idempotency,
   authoritative outcomes and reconciliation of uncertain writes. SDP currently
   has only Production; deliver draft-first demo before requesting Test. No
   standalone Mock API; keep focused isolated tests and disable real writes

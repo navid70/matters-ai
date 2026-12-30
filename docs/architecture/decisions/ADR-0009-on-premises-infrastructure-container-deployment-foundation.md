@@ -1,6 +1,6 @@
 # ADR-0009: On-Premises Infrastructure and Container Deployment Foundation
 
-- **Status:** Accepted (hosting direction; infrastructure compatibility and operational design pending)
+- **Status:** Hosting direction accepted. Partially superseded by [ADR-0021](ADR-0021-discovery-handoff-and-qualification.md) for the timing and location of qualification. The original decision follows.
 - **Date:** 2026-12-05
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approval recorded. Engineering, Infrastructure/Operations, Security and affected system owners must review applicable executable deployment and network controls before provisioning and release.

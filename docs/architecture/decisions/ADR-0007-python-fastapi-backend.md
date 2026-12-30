@@ -1,6 +1,6 @@
 # ADR-0007: Python and FastAPI for the Matters AI Backend
 
-- **Status:** Accepted
+- **Status:** Partially superseded by [ADR-0021](ADR-0021-discovery-handoff-and-qualification.md) for the timing and location of qualification. The original decision follows.
 - **Date:** 2026-12-02
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approval recorded. Engineering and Operations review the concrete runtime and dependency baseline before application scaffolding and production deployment.

@@ -14,7 +14,7 @@ The authoritative product context is maintained in [the Product Brief](docs/prod
 
 ## Engineering foundation
 
-This repository is the canonical source for Phase 1 discovery. Finalize the product scope, architecture, contracts and supporting evidence here. Development starts in a separate repository after [verified handoff](docs/product/open-questions.md#handoff-to-development).
+This repository owns discovery and documentation through [verified handoff](docs/product/open-questions.md#handoff-to-development). Under [ADR-0021](docs/architecture/decisions/ADR-0021-discovery-handoff-and-qualification.md), all application installation, qualification, development and testing start in the destination. Test locally on Windows before organizational testing in Staging.
 
 - [Engineering Constitution](docs/engineering/constitution.md)
 - [Architecture Overview](docs/architecture/overview.md)
@@ -32,11 +32,11 @@ Python and FastAPI are accepted under [ADR-0007](docs/architecture/decisions/ADR
 
 [ADR-0009](docs/architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts on-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose as the hosting direction.
 
-[ADR-0010](docs/architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) accepts hybrid knowledge governance, balanced enterprise source scope, delegated risk-based publication, RBAC plus resource authorization, asynchronous incremental ingestion, Persian-first adaptive processing and knowledge quality gates. Source contracts, executable specifications, security review, dependency choices and empirical validation remain open.
+[ADR-0010](docs/architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) accepts hybrid knowledge governance, delegated risk-based publication, RBAC plus resource authorization, asynchronous incremental ingestion, Persian-first adaptive processing and knowledge quality gates. Source contracts, executable specifications, security review, dependency choices and empirical validation remain open. [ADR-0020](docs/architecture/decisions/ADR-0020-phase-1-knowledge-scope.md) limits Phase 1 to native articles, guides, FAQs and simple or complex text PDFs.
 
 [ADR-0011](docs/architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) accepts LiteLLM Proxy as the preferred conditional Model Gateway, with cloud-first inference through approved routes. [ADR-0012](docs/architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) retains Qdrant as the preferred conditional derived search index, protected persistent file storage and a tenant-aware single-organization deployment. Final model routes, security gates, retrieval evaluation, storage/retention contracts and compatibility evidence remain open.
 
-[ADR-0013](docs/architecture/decisions/ADR-0013-enterprise-integration-and-action-architecture.md) accepts lightweight hybrid enterprise adapters, deterministic ticket preparation/confirmation/execution, selected read-only knowledge connectors and deferred live SDP validation. Only Production SDP currently exists; no standalone Mock API is required. A draft-first demo may precede Test provisioning, but real writes remain disabled until safe validation and approvals.
+[ADR-0013](docs/architecture/decisions/ADR-0013-enterprise-integration-and-action-architecture.md) accepts lightweight hybrid enterprise adapters, deterministic ticket preparation/confirmation/execution and deferred live SDP validation. Only Production SDP currently exists; no standalone Mock API is required. A draft-first demo may precede Test provisioning, but real writes remain disabled until safe validation and approvals.
 
 [ADR-0014](docs/architecture/decisions/ADR-0014-sql-server-first-persistence.md) selects a separate SQL Server database for authoritative application state. PostgreSQL requires demonstrated need. [ADR-0015](docs/architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md) accepts hybrid Agentic RAG, deterministic business workflows and recoverable workers. LangChain `create_agent` and Celery with Valkey are conditional choices. RabbitMQ is the broker fallback.
 
@@ -46,6 +46,6 @@ Python and FastAPI are accepted under [ADR-0007](docs/architecture/decisions/ADR
 
 [ADR-0017](docs/architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md) conditionally selects AvalAI through LiteLLM Proxy OSS with dedicated gateway PostgreSQL, one shared production team budget and Valkey coordination if needed. Direct AvalAI is the comparison baseline and an alternative requiring review.
 
-The [Q-11 design](docs/architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) records the Phase 1 deployment boundaries and handoff to Infrastructure for review. Infrastructure owns operations and recovery policy. Matters supplies the application contract and checks. Corporate host compatibility, capacity and release readiness remain unverified.
+The [Q-11 design](docs/architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) is accepted for Phase 1. Operational coverage awaits Infrastructure confirmation. Infrastructure owns operations and recovery policy. Matters supplies the application contract and checks. Corporate host compatibility, capacity and release readiness remain unverified.
 
 The Engineering Foundation is complete. [Current discovery status](docs/product/open-questions.md#current-discovery-focus) tracks what still blocks handoff and which checks require a running product.

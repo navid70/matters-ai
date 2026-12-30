@@ -34,7 +34,7 @@ These are candidate measurements. Final metrics and thresholds require represent
 ## Test Set Design
 
 Include:
-- Representative approved Persian/mixed-language documents, including text/scanned PDFs, complex RTL tables, Office documents, HTML and structured content, with verified extraction ground truth.
+- Native articles, guides and FAQs plus simple and complex text PDFs in Persian and mixed languages. Include multi-column pages and RTL tables with verified facts, headings, units and source locations. Use scans and unsupported formats as rejection cases only.
 - Common Persian questions and natural spelling/wording variation.
 - Domain-specific terminology and service catalogue language.
 - Ambiguous, incomplete, and out-of-scope requests.
@@ -45,12 +45,21 @@ Include:
 - Tool arguments with missing, malformed, unauthorized, or altered fields.
 - Ticket drafts without approval, stale approval, duplicate retries, timeouts, and partial failures.
 
+## Phase 1 retrieval comparison
+
+Run only in the destination under [ADR-0021](../architecture/decisions/ADR-0021-discovery-handoff-and-qualification.md). The Product Owner validates expected answers and references for synthetic discovery and demo cases. Keep domain and Security review for real procedures and protected content. Reuse the [ICT cases](../../openspec/changes/guide-ict-support/design.md) with similar but irrelevant, inaccessible, withdrawn and superseded sources. A single relevant PDF cannot demonstrate ranking quality.
+
+- Compare lexical BM25, dense retrieval and hybrid search on the same queries, eligible revisions and structure-aware chunks. Include colloquial questions and exact identifiers. Apply matching search normalization for Persian and Arabic letters, digits and half-spaces to queries and documents. Preserve originals. Check [BM25 language settings](https://qdrant.tech/documentation/search/text-search/sparse-vector-search/) explicitly.
+- Proposed comparison, subject to access and egress approval: use [AvalAI](https://docs.avalai.org/en/api-reference/embeddings) only. Compare `text-embedding-3-large` (3072 dimensions) with the lower-cost `text-embedding-3-small` baseline (1536). Use a separate index generation for each model and configuration. Match query and document embeddings. Never switch models against an incompatible index.
+- Try [reciprocal rank fusion](https://qdrant.tech/documentation/search/hybrid-queries/) first for hybrid retrieval. Filter every candidate branch before fusion and recheck current access and revision before reranking or disclosure. Consider a reranker only when authorized evidence is retrieved but ranked too low. Compare on the same candidate set.
+- Proposed measures include Recall@10, nDCG@10, exact table facts, citation correctness, abstention, p95 latency, index size and cost per query. Track confirmed resolution and time to a correct draft separately. Prefer the simplest option meeting agreed quality, security, cost and performance limits. No model, fusion algorithm or threshold has passed evaluation yet.
+
 ## Versioning
 
 Each evaluation run should record:
 
 - Dataset and test-case version.
-- Source revision, parser/OCR, normalization, chunking and embedding configuration versions where relevant.
+- Source revision, parser, normalization, chunking and embedding configuration versions where relevant.
 - Model provider and model version.
 - Prompt version.
 - Retrieval/index and ranking configuration version.

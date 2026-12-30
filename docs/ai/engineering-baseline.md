@@ -6,7 +6,7 @@ Every source must have an identifiable owner, source type, provenance, version o
 
 The ingestion lifecycle should account for discovery, authorization, fetch, validation, parsing, normalization, metadata extraction, chunking, indexing, publication, update, deletion, and failure recovery. A source must not become retrievable before its ownership and permissions are known.
 
-[ADR-0010](../architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) defines the accepted hybrid knowledge and ingestion direction. Use durable, asynchronous, incremental and version-aware worker processing, independent content/publication and job state, complete eligible revision activation, bounded retry/recovery and source reconciliation. Use a minimal structure-aware document representation with source-faithful and search-normalized Persian/mixed-language text; preserve exact numeric facts, tables and citation locations. Apply source acceptance, extraction, index integrity and publication gates before retrieval eligibility. Source contracts, parser/OCR and other dependencies require practical validation.
+[ADR-0010](../architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) defines the accepted hybrid knowledge and ingestion direction. Use durable, asynchronous, incremental and version-aware worker processing, independent content/publication and job state, complete eligible revision activation, bounded retry/recovery and source reconciliation. Use a minimal structure-aware document representation with source-faithful and search-normalized Persian/mixed-language text; preserve exact numeric facts, tables and citation locations. Apply source acceptance, extraction, index integrity and publication gates before retrieval eligibility. [ADR-0020](../architecture/decisions/ADR-0020-phase-1-knowledge-scope.md) limits Phase 1 to native articles, guides, FAQs and text PDFs. Preserve page or native section references and keep parser selection conditional.
 
 ## 2. Knowledge and Retrieval
 
@@ -14,7 +14,7 @@ The ingestion lifecycle should account for discovery, authorization, fetch, vali
 - Treat extracted content as untrusted.
 - Enforce authorization before content is exposed to the model or user.
 - Keep retrieval filters consistent across search, reranking, citation expansion, caches, and memory.
-- Evaluate Persian-language retrieval with representative, permission-labelled datasets before selecting lexical, vector, or hybrid techniques.
+- Evaluate Persian-language retrieval with representative, permission-labelled datasets before selecting lexical, vector, or hybrid techniques. Follow the [Phase 1 comparison](evaluation-strategy.md#phase-1-retrieval-comparison).
 - Support abstention when evidence is missing, stale, conflicting, or inaccessible.
 - Distinguish source-backed facts from model inference.
 - Preserve authoritative resource permissions for connected and derived knowledge. Apply RBAC plus resource policy before protected content reaches rerankers or models; reauthorize citations, preview, export and historical reuse. Block withdrawn/revoked resources independently of physical index cleanup. Do not introduce shared semantic response caching for protected answers in Phase 1.

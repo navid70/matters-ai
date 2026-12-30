@@ -1,6 +1,6 @@
 # ADR-0018: Phase 1 deployment, isolation and recovery
 
-- **Status:** Proposed for human acceptance (Q-11 technical design selected under Product Owner delegation)
+- **Status:** Accepted by the Product Owner on 2026-12-30 for the Phase 1 architecture. Infrastructure coverage, site approval and measured readiness remain open.
 - **Date:** 2026-12-28
 - **Decision owner:** Product Owner
 - **Reviewers:** Matters Engineering, Infrastructure (Operations), independent Security and data owners. Finance reviews the paid route. Site approval and measured results are outstanding.
@@ -10,7 +10,7 @@
 
 The employee portal must remain useful when AI is unavailable. The pilot covers authorized Persian knowledge retrieval, ingestion and ticket drafts. Ordinary Matters forms remain available independently. [ADR-0013](ADR-0013-enterprise-integration-and-action-architecture.md) keeps real submissions disabled.
 
-The initial estimate is under 1,000 AI requests per day. Peak demand, document volume, OCR cost, provider limits and support coverage are unknown. Current SQL Server expertise does not establish operational coverage for the pilot. No shared monitoring service, target VM, firewall path, restore capability or recovery time has been verified. This decision refines ADR-0009 within its existing scope. It authorizes no implementation or deployment.
+The initial estimate is under 1,000 AI requests per day. Peak demand, document volume, PDF processing cost, provider limits and support coverage are unknown. Current SQL Server expertise does not establish operational coverage for the pilot. No shared monitoring service, target VM, firewall path, restore capability or recovery time has been verified. This decision refines ADR-0009 within its existing scope. It authorizes no implementation or deployment.
 
 ## Decision Drivers
 
@@ -112,15 +112,15 @@ Require encrypted off-host copies, independent deletion controls and separate re
 
 ## Validation and Revisit Conditions
 
-### Before scaffolding
+### Before organizational testing
 
-Infrastructure confirms the isolated qualification VM, endpoint protection, patch channel, internal artifacts, PKI and test routes. It verifies offline installation and restart without vendor connectivity. Matters uses the resulting environment and version evidence in the [Q-13B matrix](ADR-0008-python-runtime-toolchain-baseline.md). Production provisioning, live provider tests and full recovery drills are not prerequisites for scaffolding.
+After verified transfer and personal testing, apply [ADR-0021](ADR-0021-discovery-handoff-and-qualification.md) in the destination. Infrastructure confirms the isolated qualification VM, endpoint protection, patch channel, internal artifacts, PKI and test routes. It verifies offline installation and restart without vendor connectivity. Matters uses the resulting environment and version evidence in the [Q-13B matrix](ADR-0008-python-runtime-toolchain-baseline.md). Local Windows work can proceed independently. Target qualification must pass before opening Staging to organizational testers.
 
 ### Before pilot
 
 Infrastructure runs the operational parts of the existing [worker](ADR-0015-agent-orchestration-and-background-processing.md), [LLMOps](ADR-0016-llmops-observability-and-evaluation.md#integrated-acceptance-criteria) and [gateway](ADR-0017-avalai-gateway-and-spending-controls.md#integrated-gateway-acceptance-criteria) exercises. Reuse synthetic fixtures and recorded replies. Live routes require separate permission.
 
-- **Capacity.** Use the ADR-0009 envelope as a starting hypothesis. Exercise concurrent Persian requests alongside ingestion and OCR. Measure p95, failures, queue recovery, CPU, memory, disk growth, SQL contention and provider limits. Verify the supported peak against agreed latency, error, resource and spending limits. Record the safe operating range.
+- **Capacity.** Use the ADR-0009 envelope as a starting hypothesis. Exercise concurrent Persian requests alongside text PDF ingestion and native knowledge indexing. Measure p95, failures, queue recovery, CPU, memory, disk growth, SQL contention and provider limits. Verify the supported peak against agreed latency, error, resource and spending limits. Record the safe operating range.
 - **Monitoring and response.** Verify off-host detection of host loss, stalled work, failed backups, audit failure, blocked paid access and export loss. Test notification and escalation to Infrastructure under its response policy. Route suspected disclosure to Security. Keep sensitive content out of alerts. Require continued serving during telemetry loss.
 - **Recovery and release.** Demonstrate the recovery contract, denied network paths, secret rotation and offline rollback with compatible state. Record actual recovery times and data loss against approved targets. Require zero unauthorized exposure, duplicate effects or unverified paid admissions. Verify deletion by the approved deadline and after restore.
 

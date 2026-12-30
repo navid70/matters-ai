@@ -62,9 +62,10 @@ The following are design requirements; independent security review of executable
 | Revoked or withdrawn content remains in index, cache, history or citations | Unauthorized reuse or disclosure | Recheck current policy/eligibility, bound freshness, invalidate access independently of artifact cleanup, deny when authorization is unknown |
 | Another device saves stale edits or replays a request after conversation deletion | Lost work or restored private content | Revalidate tenant, owner, live parent and template on every save. Atomically check the expected version and deduplicate retries. Verify deletion wins against delayed updates and restores. |
 | Blocking database work outlives a cancelled stream | Pool exhaustion or unconfirmed writes | Bound checkout and statement waits. Keep connections out of external waits. Reconcile uncertain commits by operation ID before retry. |
+| Partial model output or access loss before delivery | Unsupported guidance or disclosure | Withhold protected guidance until complete and reauthorized. Never recover incomplete output as a message, tool instruction or draft. |
 | Duplicate/stale jobs, missed source deletion or partial index activation | Incorrect or ineligible knowledge exposed | Version-aware idempotency, reconciliation, supersession guards and complete-revision activation |
 | Document/URL parser exploitation, resource exhaustion, forged webhooks | Unauthorized network access or service disruption | Approved destinations, SSRF controls, input validation and quarantine, limited parser resources/privileges, authenticated event validation and reconciliation |
-| Corrupted OCR/table data, forged provenance or conflicting policy | Incorrect grounded-looking advice | Source-faithful evidence, extraction/quality gates, traceable revisions, domain review and abstention |
+| Corrupted PDF reading order or table relationships, forged provenance or conflicting policy | Incorrect grounded-looking advice | Source-faithful PDF and native evidence, extraction/quality gates, traceable revisions, domain review and abstention |
 | Unauthorized content exposed to rerankers, embeddings, vision or evaluator providers | External disclosure | Trusted authorization where applicable, approved workload permissions and Q-08 egress policy; no implicit provider approval |
 | Compensating security failures with aggregate quality scores or AI approval | Unsafe publication | Non-overridable hard gates, human approval when required, calibrated evaluations and negative tests |
 
@@ -110,7 +111,7 @@ Apply the [integrated controls](../architecture/decisions/ADR-0016-llmops-observ
 |---|---|---|
 | Payload capture, broad experiment access or restored expired samples | Disclosure outside the authorized audience or retention period | Allowlisted metadata, source redaction, scoped UI/API/artifact access, deletion and restore checks |
 | Untrusted feedback or mutable prompt alias | Poisoned evaluation or unreviewed production change | Reviewed labels, immutable Git revisions and regression checks before promotion |
-| Export outage, duplicate spans or lost audit | Blocked work, incorrect spend or untraceable actions | Bounded export, usage reconciliation per attempt and independent mandatory audit |
+| Export outage, duplicate spans or lost audit | Blocked work, incorrect spend or untraceable actions | Bounded export, usage reconciliation per attempt and independent mandatory audit. Block affected protected actions when required audit is unavailable. Keep independently authorized ordinary forms available. |
 
 ## Deployment and recovery
 
@@ -127,7 +128,7 @@ The [Q-11 design](../architecture/decisions/ADR-0018-phase-1-deployment-and-reco
 
 - [ADR-0006](../architecture/decisions/ADR-0006-enterprise-identity-and-delegated-authorization.md) accepts the enterprise identity and delegation direction. Confirm production issuer, token issuance/exchange, audience, scopes, subject/tenant mapping, workload authentication, revocation, key rotation, permission cache freshness and failure policy with DEEP owners and Security before implementation.
 - Actual ServiceDesk Plus API permissions, version, licensing, and integration contracts must be verified.
-- DEEP, Strapi, and other knowledge-source permissions and APIs must be inspected.
+- Verify Knowledge Hub roles, publication, file access and revocation with domain owners. Review external knowledge permissions and APIs only if connectors return to scope under [ADR-0020](../architecture/decisions/ADR-0020-phase-1-knowledge-scope.md).
 - Actual model routes, upstream processing, retention/training terms, gateway artifact, egress controls and independent Security review require organizational approval under ADR-0011 and ADR-0017.
 - Executable tenant/domain mapping, RLS, search filters, authoritative revalidation, file isolation and recovery require review under ADR-0012 and ADR-0014. No shared multi-tenant index/cache or second tenant is approved.
 

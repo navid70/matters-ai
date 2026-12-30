@@ -1,6 +1,6 @@
 # ADR-0013: Enterprise Integration and Action Architecture
 
-- **Status:** Accepted (integration direction and deferred live validation; executable contracts, source-owner/security review and operational acceptance pending). [ADR-0014](ADR-0014-sql-server-first-persistence.md) supersedes only the inherited PostgreSQL reference for action state.
+- **Status:** Partially superseded. Integration direction and deferred live validation remain accepted, subject to contract, owner, security and operational review. [ADR-0014](ADR-0014-sql-server-first-persistence.md) supersedes only the inherited PostgreSQL reference for action state. [ADR-0020](ADR-0020-phase-1-knowledge-scope.md) supersedes the Phase 1 knowledge connector scope. The original decision follows.
 - **Date:** 2026-12-13
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approval recorded. DEEP, ServiceDesk Plus (SDP), DeepCMS and affected domain/system owners, Engineering and Security must review applicable executable contracts and validation evidence. Independent Security review remains pending.

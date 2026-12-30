@@ -1,6 +1,6 @@
 # ADR-0010: Enterprise Knowledge Governance and Ingestion Architecture
 
-- **Status:** Accepted (architecture direction and Phase 1 scope; source contracts, implementation specifications, security review and practical validation pending)
+- **Status:** Partially superseded by [ADR-0020](ADR-0020-phase-1-knowledge-scope.md) for Phase 1 sources, formats and related evaluation and [ADR-0021](ADR-0021-discovery-handoff-and-qualification.md) for the timing and location of qualification. The original decision follows.
 - **Date:** 2026-12-05
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approval recorded. Security, Engineering, Operations, affected source/system owners and domain knowledge owners must review applicable contracts, permissions, content policies and evidence before implementation and release. Independent security review is pending.

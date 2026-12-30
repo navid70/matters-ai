@@ -40,7 +40,7 @@ Independent Matters AI Backend
           |
           +-- DEEP APIs (enterprise identity, authorization, existing business logic)
           +-- ServiceDesk Plus REST API (ticket system of record)
-          +-- Strapi / approved organizational sources
+          +-- Knowledge Hub (native content and text PDFs)
           +-- AI-owned state (SQL Server), derived retrieval index (conditional Qdrant), protected files
           +-- Model Access / LiteLLM Proxy (conditional) and data-egress policy
 ```
@@ -108,7 +108,7 @@ Workers process durable SQL Server work records. Celery with Valkey is condition
 
 ## Accepted Enterprise Integration and Action Direction
 
-[ADR-0013](decisions/ADR-0013-enterprise-integration-and-action-architecture.md) accepts lightweight in-process SDP and DEEP adapters and selected DeepCMS/knowledge connectors, preserving existing source authority and business rules. Use source-backed catalogue/template metadata with limited explicit mappings and existing Matters form fallback; no duplicate catalogue, generic form engine or separate integration platform by default. Server-side portal/requester authorization and deterministic draft, explicit confirmation, reauthorization, idempotency, authoritative outcome and uncertain-outcome reconciliation govern ticket submission.
+[ADR-0013](decisions/ADR-0013-enterprise-integration-and-action-architecture.md) accepts lightweight in-process SDP and DEEP adapters, preserving existing source authority and business rules. Use source-backed catalogue/template metadata with limited explicit mappings and existing Matters form fallback; no duplicate catalogue, generic form engine or separate integration platform by default. Server-side portal/requester authorization and deterministic draft, explicit confirmation, reauthorization, idempotency, authoritative outcome and uncertain-outcome reconciliation govern ticket submission.
 
 Only Production SDP currently exists. Deliver independent RAG and draft-first demo functionality before requesting SDP Test; no standalone Mock API or permanent fake adapter. Keep focused isolated tests and authorized read-only discovery; real writes remain disabled pending approved safe validation, executable contracts, owner/Security review and release gates. Q-03/Q-04/Q-05/Q-06 implementation evidence remains open.
 
@@ -122,13 +122,13 @@ User, delegated user and workload identities are distinct. Background jobs use w
 
 [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts on-premises x86-64 Linux VMs with Ubuntu Server LTS (26.04 preferred compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose. API and Worker hosts remain independently runnable from the shared codebase.
 
-The [Q-11 design in ADR-0018](decisions/ADR-0018-phase-1-deployment-and-recovery.md) selects one application VM and, for connected inference, a separate gateway VM per Staging or Production environment. Keep authoritative application state off the application VM. Prefer controlled host recovery over automatic failover for the pilot. Infrastructure operates the stack, promotes the validated release, monitors services and leads recovery. Matters provides application checks and resolves product defects. Kubernetes remains deferred. The design and operational handoff await acceptance. Site controls, restore times and capacity need operational evidence.
+The [Q-11 design in ADR-0018](decisions/ADR-0018-phase-1-deployment-and-recovery.md) selects one application VM and, for connected inference, a separate gateway VM per Staging or Production environment. Keep authoritative application state off the application VM. Prefer controlled host recovery over automatic failover for the pilot. Infrastructure operates the stack, promotes the validated release, monitors services and leads recovery. Matters provides application checks and resolves product defects. Kubernetes remains deferred. The Product Owner accepted this design. Infrastructure coverage remains unconfirmed. [ADR-0021](decisions/ADR-0021-discovery-handoff-and-qualification.md) separates local Windows qualification in the destination from Linux qualification before organizational testing. Site controls, restore times and capacity need operational evidence.
 
 ## Accepted Knowledge Architecture
 
-[ADR-0010](decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) accepts Hybrid Knowledge Governance: authoritative connected knowledge, expert-managed native knowledge, source-bound derived artifacts, and authorized live operational context rather than general indexing of operational records. Domain experts govern publication under shared risk-based rules. Resource-level authorization preserves source permissions and applies before protected evidence reaches rerankers, models or users, including derived artifacts and reuse paths.
+[ADR-0010](decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) retains hybrid governance. [ADR-0020](decisions/ADR-0020-phase-1-knowledge-scope.md) limits Phase 1 to native articles, guides, FAQs and uploaded text PDFs across domains. External systems retain ownership of their content. Defer automatic imports and synchronization. Keep operational records behind authorized APIs. Domain experts govern publication under shared risk-based rules. Resource-level authorization preserves source permissions and applies before protected evidence reaches rerankers, models or users, including derived artifacts and reuse paths.
 
-Independent workers perform asynchronous incremental and version-aware ingestion, with complete-revision activation, Persian-first structure-aware adaptive extraction, and quality gates. The balanced Phase 1 source/format scope and evaluation approach are recorded in the ADR. Source contracts, actual ACL mappings, storage/index technology, parser/OCR, model provider, queue and runtime compatibility are not selected by this decision. Q-06 remains open for executable specifications, owner/security review and validation.
+Workers process approved inputs incrementally. Preserve source text and structure separately from Persian search normalization. Publish only complete, eligible revisions. Cite the revision and PDF page or native section or entry. Defer OCR and vision. See the [retrieval comparison](../ai/evaluation-strategy.md#phase-1-retrieval-comparison) for conditional choices.
 
 ## Accepted AI and Data Foundation
 
@@ -145,8 +145,8 @@ Independent workers perform asynchronous incremental and version-aware ingestion
 | Data | System of record / owner | AI-layer responsibility |
 |---|---|---|
 | Tickets, ticket status, catalogue, forms, and workflows | ManageEngine ServiceDesk Plus | Access through approved APIs; never replace the source of truth |
-| Business data and authoritative organizational content | Existing business systems such as DEEP, Strapi, or approved APIs | Retrieve or index only within approved ownership and permission rules |
-| AI-managed knowledge metadata, ingestion state, conversation/workflow state, and evaluation artifacts | Matters AI / SQL Server and approved protected storage | Store only where justified; retention and exact schemas pending |
+| Business data and authoritative organizational content | Existing business systems such as DEEP, Strapi, or approved APIs | Use approved operational APIs only in Phase 1. External knowledge ingestion is deferred. |
+| Native knowledge, protected uploads, metadata, ingestion state, conversation/workflow state, and evaluation artifacts | Matters AI / SQL Server and approved protected storage | Store only where justified; retention and exact schemas pending |
 | Model output and derived content | AI service, subject to policy and provenance | Label, validate, cite, retain, or discard under approved governance |
 
 No AI component may silently become the authoritative owner of data that belongs to an existing enterprise system.
