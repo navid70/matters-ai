@@ -1,6 +1,6 @@
 # ADR-0015: Bound agent decisions and run recoverable background work
 
-- **Status:** Accepted (Q-09 direction and Q-11 worker recovery target, technology choices conditional)
+- **Status:** Accepted. [ADR-0024](ADR-0024-bounded-agent-and-responses-api.md) supersedes the conditional agent framework choice. Worker technology choices remain conditional.
 - **Date:** 2026-12-27
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approved the direction. Engineering, Operations, source owners and independent Security review remain pending for execution.

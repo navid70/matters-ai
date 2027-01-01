@@ -1,6 +1,6 @@
 # ADR-0017: Use AvalAI through a conditional LiteLLM gateway with shared spending controls
 
-- **Status:** Accepted (Q-08 architecture direction, conditional on the gates below)
+- **Status:** Accepted. [ADR-0024](ADR-0024-bounded-agent-and-responses-api.md) supersedes the initial Chat Completions path and conditional gateway choice. Apply the gates below to Responses and embeddings.
 - **Date:** 2026-12-28
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approved the direction. Engineering, Operations, Finance, data owners and independent Security review of the executable design remain pending.

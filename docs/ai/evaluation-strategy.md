@@ -54,6 +54,12 @@ Run only in the destination under [ADR-0021](../architecture/decisions/ADR-0021-
 - Filter each branch before fusion. Recheck current eligibility before model use, disclosure and history reuse. Exercise revocation during retrieval, direct ID reads, denied egress, interrupted activation and recovery. Require exact marked facts and citations and zero observed unauthorized disclosure. Block affected paths on failure.
 - Report Recall@10 and nDCG@10 on answerable queries. Score groundedness, citations and abstention separately. Measure p95 latency, index size and cost per query. Track confirmed resolution and time to a correct draft separately. Offline replay cannot establish live route quality, latency or charges.
 
+## Phase 1 agent evaluation
+
+Under [ADR-0024](../architecture/decisions/ADR-0024-bounded-agent-and-responses-api.md), compare direct retrieval with bounded agent decisions on the same permitted evidence and GPT-6.2 Sol route. Reuse the ICT cases for a straightforward question, ambiguous service, new printer versus incident, missing evidence and revoked access. Report correct clarification and service selection, grounding, citations, abstention, calls, latency and cost per resolved case. Retain the direct path for simple questions. No alternate model trial is required.
+
+Reject malformed arguments, parallel calls, incomplete streams, unverified citations and exhausted limits. Verify no more than three generation calls and two sequential tool calls per agentic request, no unauthorized disclosure, false success, paid replay or SDP write. Apply the [gateway checks](../architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md#integrated-gateway-acceptance-criteria) to Responses and embeddings only in authorized destination tests.
+
 ## Versioning
 
 Each evaluation run should record:

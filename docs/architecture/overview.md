@@ -2,7 +2,7 @@
 
 ## Status and Scope
 
-This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts On-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate; 24.04 fallback), Docker Engine and Docker Compose as the hosting direction. Final runtime/dependency versions, provider/model routes and measured capacity remain open. See the Q-11 design below for deployment targets. Model access and data architecture directions are summarized below.
+This document describes the accepted product boundaries and conceptual architecture. It is not an implementation blueprint. Python and FastAPI are the accepted primary backend language and HTTP framework under [ADR-0007](decisions/ADR-0007-python-fastapi-backend.md); [ADR-0008](decisions/ADR-0008-python-runtime-toolchain-baseline.md) accepts the toolchain direction (Pyright strict and openapi-typescript). [ADR-0009](decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts On-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate; 24.04 fallback), Docker Engine and Docker Compose as the hosting direction. Final runtime/dependency versions, provider approvals and measured capacity remain open. See the Q-11 design below for deployment targets. Model access and data architecture directions are summarized below.
 
 The approved Product Brief and its 2 December 2026 scope addendum are the product context. Material architecture decisions must be recorded as ADRs.
 
@@ -42,7 +42,7 @@ Independent Matters AI Backend
           +-- ServiceDesk Plus REST API (ticket system of record)
           +-- Knowledge Hub (native content and text PDFs)
           +-- AI-owned state (SQL Server), derived retrieval index (Qdrant), protected files
-          +-- Model Access / LiteLLM Proxy (conditional) and data-egress policy
+          +-- Model Access / LiteLLM Proxy OSS / AvalAI and data-egress policy
 ```
 
 The diagram shows service and trust boundaries, not a decision to split internal capabilities into microservices. Matters continues to own the employee-facing experience and existing non-AI flows. AI-specific requests are handled by an independent Matters AI backend. DEEP remains authoritative for the enterprise identity, permissions, and business logic it currently owns; the AI backend consumes approved DEEP APIs through authenticated server-to-server calls.
@@ -102,7 +102,7 @@ The destination layout groups API and worker entry points under `src/matters_ai/
 
 ## Agent orchestration and worker recovery
 
-[ADR-0015](decisions/ADR-0015-agent-orchestration-and-background-processing.md) uses direct permission-aware retrieval for straightforward questions and bounded agent decisions for clarification and typed tool selection. LangChain `create_agent` is conditional. Trusted backend code owns authorization, draft revision, approval and execution. Unconfirmed external effects require reconciliation.
+[ADR-0015](decisions/ADR-0015-agent-orchestration-and-background-processing.md) uses direct permission-aware retrieval for straightforward questions and bounded agent decisions for clarification and typed tool selection. Under [ADR-0024](decisions/ADR-0024-bounded-agent-and-responses-api.md), LangChain `create_agent` allows at most three generation calls and two sequential tool calls per agentic request. Demo tools are read-only. Trusted backend code owns authorization, draft revision, approval and execution. Unconfirmed external effects require reconciliation.
 
 Workers process durable SQL Server work records. Celery with Valkey is conditional, with RabbitMQ as the broker fallback. Reconcile lost messages and handle duplicates idempotently. Phase 1 requires automatic worker process recovery and permits controlled operator recovery after host loss.
 
@@ -132,7 +132,7 @@ Workers process approved inputs incrementally. Preserve source text and structur
 
 ## Accepted AI and Data Foundation
 
-[ADR-0011](decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) accepts cloud-first model access via a thin application Model Access module and a separately isolated LiteLLM Proxy as the preferred conditional gateway. [ADR-0017](decisions/ADR-0017-avalai-gateway-and-spending-controls.md) prioritizes AvalAI and a shared production team budget. Dedicated gateway PostgreSQL stores keys, budgets and spend. Isolated Valkey coordination is conditional. Keep inference, management and financial reconciliation credentials separate. Direct AvalAI is a validation baseline and a reviewed alternative only. Route, contract, supply-chain, egress, security and cost gates remain open. Local inference remains conditional. No enterprise tool authorization or business-data access belongs to the gateway.
+[ADR-0011](decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) governs Model Access and egress. [ADR-0024](decisions/ADR-0024-bounded-agent-and-responses-api.md) uses GPT-6.2 Sol at medium effort through AvalAI Responses for direct and agentic generation. Use strict schemas and `store=false`. SQL Server owns conversation history. The pilot runs one LiteLLM Proxy OSS process with dedicated PostgreSQL and no gateway Valkey. Enforce [ADR-0017](decisions/ADR-0017-avalai-gateway-and-spending-controls.md) spending controls and a positive AvalAI project limit. Separate inference, administration and reconciliation credentials. No automatic paid retry, model fallback or gateway bypass. Independent route, licence, security and cost checks precede use.
 
 [ADR-0014](decisions/ADR-0014-sql-server-first-persistence.md) selects a separate SQL Server database for authoritative AI-owned state. PostgreSQL requires demonstrated need and review. [ADR-0012](decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) retains protected persistent file storage. [ADR-0023](decisions/ADR-0023-persian-document-processing-and-retrieval.md) selects Qdrant as a rebuildable index. Use full-text BM25 over protected normalized text and cosine search over 3,072-dimensional AvalAI `text-embedding-3-large` vectors with reciprocal rank fusion. The trusted backend filters candidates and validates current access and active revision against authoritative state before protected evidence is used. Single-organization deployment is tenant-aware from the start; shared multi-tenant hosting is not approved. These infrastructure components do not split the business application into microservices. Exact schemas, index settings, file backend, retention, tenant mappings and empirical validation remain open.
 

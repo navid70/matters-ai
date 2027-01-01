@@ -69,14 +69,15 @@ The following are design requirements; independent security review of executable
 | Unauthorized content exposed to rerankers, embeddings, vision or evaluator providers | External disclosure | Trusted authorization where applicable, approved workload permissions and Q-08 egress policy; no implicit provider approval |
 | Compensating security failures with aggregate quality scores or AI approval | Unsafe publication | Non-overridable hard gates, human approval when required, calibrated evaluations and negative tests |
 
-## Model Gateway, Data and Tenant Threats (ADR-0011 / ADR-0012 / ADR-0014 / ADR-0017)
+## Model Gateway, Data and Tenant Threats (ADR-0011 / ADR-0012 / ADR-0014 / ADR-0017 / ADR-0024)
 
-Design requirements under [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md), [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md), [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md) and [ADR-0017](../architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md). Executable controls and independent Security review are pending.
+Design requirements under [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md), [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md), [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md), [ADR-0017](../architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md) and [ADR-0024](../architecture/decisions/ADR-0024-bounded-agent-and-responses-api.md). Executable controls and independent Security review are pending.
 
 | Threat | Potential impact | Required mitigation |
 |---|---|---|
 | Gateway artifact compromise or credential/route override | Provider credential theft or unauthorized egress | Verified approved immutable artifact, advisory review, trusted workload authentication, explicit route/parameter allowlists, isolated secrets/admin and restricted egress |
 | Unapproved upstream provider, logging/callback or retry replay | Unauthorized disclosure or duplicate effects | Route-specific terms and approval, payload minimization, controlled telemetry and retry boundaries, authoritative action-state checks |
+| Stored provider state or incomplete tool streams bypass current checks | Revoked evidence reused or invalid action proposed | Use `store=false`, no provider conversation chain, reauthorize local history, validate complete items and enforce sequential read-only demo tools |
 | Readable normalized text in Qdrant payloads or snapshots | Protected knowledge copied, retained or restored outside its audience | Minimize indexed text, restrict network and backup access, enforce source retention and deletion, test direct ID reads and recheck eligibility after restore under [ADR-0023](../architecture/decisions/ADR-0023-persian-document-processing-and-retrieval.md) |
 | Stale Qdrant candidate, partial activation or inconsistent restore | Invalid or unauthorized evidence | Authoritative SQL Server access/revision checks, versioned idempotent index updates, reconciliation and fail-closed retrieval |
 | Tenant context spoofing, RLS bypass, shared index or file/cache leakage | Cross-tenant or cross-domain disclosure | Trusted tenant context, non-bypass runtime roles, filters on all retrieval branches, source-constrained backend authorization, partitioned storage and negative tests |

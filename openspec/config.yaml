@@ -44,13 +44,15 @@ context: |
   authorization, async
   incremental/version-aware ingestion, adaptive structure-aware Persian-first
   processing and knowledge quality gates. Source contracts, executable specs,
-  security review, storage configuration, worker contracts, chat model and empirical
+  security review, storage configuration, worker contracts and empirical
   validation remain open. Protect all derived artifacts and reuse paths;
   keep live operational data behind authorized APIs.
 
-  ADR-0011 and ADR-0017 prefer cloud-first access through Model Access and
-  conditional LiteLLM Proxy OSS with AvalAI. Use dedicated gateway PostgreSQL,
-  a shared production team budget and isolated Valkey coordination if needed.
+  ADR-0024 selects gpt-6.2-sol at medium effort through Model Access,
+  LiteLLM Proxy OSS and AvalAI Responses with store=false. Use one gateway
+  process and dedicated PostgreSQL without gateway Valkey in the pilot.
+  Apply ADR-0011 egress controls, ADR-0017 team budget and a positive AvalAI
+  project limit. No automatic model fallback, paid retry or gateway bypass.
   Direct AvalAI is a validation baseline and reviewed alternative only.
   Route, egress, security, cost and supply-chain gates remain open.
   ADR-0012 retains protected persistent
@@ -59,7 +61,9 @@ context: |
   requires demonstrated need. Entitlement, isolation, recovery, schema,
   retention, tenant mapping and executable/security validation remain open.
   ADR-0015 accepts bounded hybrid Agentic RAG and deterministic backend workflows.
-  LangChain create_agent and Celery with Valkey are conditional. RabbitMQ is the
+  Use LangChain create_agent for ambiguity and permitted tool selection only.
+  Limit each agentic request to three generation calls and two sequential
+  tool calls. Keep demo tools read-only. Celery with Valkey is conditional. RabbitMQ is the
   broker fallback. Record work intent durably and handle duplicate delivery.
   Recover worker processes automatically and allow controlled host recovery.
   Defer direct graph orchestration, MCP, Dify and multi-agent architecture.
