@@ -1,6 +1,6 @@
 # ADR-0022: Target Qdrant with hybrid retrieval for Persian knowledge
 
-- **Status:** Accepted architecture direction. Operational adoption depends on Persian benchmarks and security and operational review.
+- **Status:** Superseded by [ADR-0023](ADR-0023-persian-document-processing-and-retrieval.md). The full-text BM25 index replaces sparse BM25. The hybrid search and authorization boundaries remain in force.
 - **Date:** 2026-12-31
 - **Decision owner:** Navid Talebi, Product Owner
 - **Reviewers:** Product Owner accepted the target during initial screening. Engineering, independent Security, Infrastructure and data owners retain their qualification responsibilities.

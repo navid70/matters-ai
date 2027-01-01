@@ -32,8 +32,10 @@ context: |
   Development, Staging and Production are isolated environments; promote
   immutable validated artifacts. Exact OS/tool versions, infrastructure and
   operational controls, capacity and HA remain open; Kubernetes is deferred.
-  ADR-0022 targets Qdrant with BM25 and dense retrieval fused by RRF.
-  Adoption requires Persian evaluation and security and operational review.
+  ADR-0023 selects Docling Slim for text PDFs and Qdrant full-text BM25
+  plus AvalAI text-embedding-3-large (3072 dimensions, cosine) fused by RRF.
+  Use the Python Qdrant SDK. No Phase 1 reranker.
+  Activation requires Persian evaluation and security and operational review.
   Alternate providers and Local LLM remain conditional.
 
   ADR-0020 limits Phase 1 to native articles, FAQs, guides and text PDFs.
@@ -42,7 +44,7 @@ context: |
   authorization, async
   incremental/version-aware ingestion, adaptive structure-aware Persian-first
   processing and knowledge quality gates. Source contracts, executable specs,
-  security review, parsers, storage configuration, worker contracts, model choices and empirical
+  security review, storage configuration, worker contracts, chat model and empirical
   validation remain open. Protect all derived artifacts and reuse paths;
   keep live operational data behind authorized APIs.
 
@@ -51,7 +53,7 @@ context: |
   a shared production team budget and isolated Valkey coordination if needed.
   Direct AvalAI is a validation baseline and reviewed alternative only.
   Route, egress, security, cost and supply-chain gates remain open.
-  ADR-0012 retains conditional Qdrant as a derived index, protected persistent
+  ADR-0012 retains protected persistent
   files and tenant-aware single-organization deployment. ADR-0014 supersedes
   application persistence with an independent SQL Server database. PostgreSQL
   requires demonstrated need. Entitlement, isolation, recovery, schema,

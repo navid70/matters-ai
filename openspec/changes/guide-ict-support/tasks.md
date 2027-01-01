@@ -10,7 +10,7 @@ Navid Talebi is Product Owner and sole change owner. Keep all executable tasks o
 
 ### Next stage before handoff
 
-- [ ] 1.4 Complete the [technical decision review](../../../docs/product/open-questions.md#technical-decision-review). Initial screening is complete. All four detailed reviews remain open. Verify each outstanding choice has a justified decision or an explicit destination evidence requirement with owner, acceptance criteria and fallback. Record Product Owner acceptance before handoff.
+- [ ] 1.4 Complete the [technical decision review](../../../docs/product/open-questions.md#technical-decision-review). The Product Owner accepted package 1 in [ADR-0023](../../../docs/architecture/decisions/ADR-0023-persian-document-processing-and-retrieval.md). Packages 2–4 remain open. Verify each outstanding choice has a justified decision or an explicit destination evidence requirement with owner, acceptance criteria and fallback. Record Product Owner acceptance before handoff.
 
 ## 2. Destination repository after verified transfer and authorization
 
@@ -23,7 +23,7 @@ Navid Talebi is Product Owner and sole change owner. Keep all executable tasks o
 - [ ] 2.6 Test then implement Persian guidance and feedback in Matters. Verify grounded PDF and native citations, neutral absence, direct requests, negative and positive feedback, explicit resolution, interrupted generation, revoked access before disclosure, audit versus telemetry outages and no automatic draft or paid replay.
 - [ ] 2.7 Test then implement explicit selection and editable private previews against the versioned fixture. Check invalid printer ID, missing fields, edits, forged identity, cancellation, retry, new equipment requests and independently authorized form fallback during AI outages. Assert zero SDP writes.
 - [ ] 2.8 Test then implement history and explicit conversation-owned saves. Use isolated tests for resume on a second device, unsaved edits, stale writes, permission changes, save retries, deletion racing with saves, feedback expiry and blocked reuse after deletion. Verify database races and restore in 3.2.
-- [ ] 2.9 Run personal tests on Windows. Record local results and blocked paths separately. Run [retrieval comparisons](../../../docs/ai/evaluation-strategy.md#phase-1-retrieval-comparison) on approved inputs. Use recorded responses offline. Require separate permission for route-dependent tests.
+- [ ] 2.9 Run personal tests on Windows. Record local results and blocked paths separately. Run [BM25, dense and RRF ablation](../../../docs/ai/evaluation-strategy.md#phase-1-retrieval-comparison) on approved inputs. Use recorded responses offline. Require separate permission for route-dependent tests.
 
 ## 3. Destination qualification before organizational testing
 

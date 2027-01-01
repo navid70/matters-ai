@@ -74,7 +74,7 @@ Matters AI باید این مسیر را ساده‌تر کند: **بیان نی
 | سامانه‌های DEEP و CMS | هویت و قواعد سازمانی تحت اختیار DEEP باقی می‌مانند. اتصال خودکار محتوای CMS در فاز اول فعال نمی‌شود. |
 | مرکز دانش | مرجع نگارش و انتشار دانش بومی و مدیریت فایل‌های تحت مالکیت حوزه‌ها |
 | پایگاه داده مستقل SQL Server، ایندکس Qdrant و فضای فایل | وضعیت معتبر و مجوزهای اختصاصی AI در SQL Server نگهداری می‌شوند. ایندکس مشتق‌شده Qdrant مشروط به اعتبارسنجی است و فایل‌ها در فضای محافظت‌شده قرار می‌گیرند. |
-| درگاه LiteLLM Proxy OSS و سرویس AvalAI (مشروط) | دسترسی از مسیر Model Access پس از تأیید امنیت، قرارداد و سازگاری. مدل و مسیر نهایی انتخاب نشده‌اند. استنتاج محلی گزینهٔ آینده است. |
+| درگاه LiteLLM Proxy OSS و سرویس AvalAI (مشروط) | دسترسی از مسیر Model Access پس از تأیید امنیت، قرارداد و سازگاری. مدل گفتگو و مسیرهای اجرایی هنوز نهایی نشده‌اند. استنتاج محلی گزینهٔ آینده است. |
 
 **اصل کلیدی:** ServiceDesk Plus مرجع تیکت باقی می‌ماند و سامانه‌های اصلی مالک داده‌های کسب‌وکار خود هستند. مدل زبانی نباید دسترسی مستقیم به دیتابیس عملیاتی، توکن‌های سامانه‌ها یا ابزارهای اجرایی داشته باشد. خواندن و نوشتن باید از مسیر Backend و APIهای مجاز انجام شود.
 
@@ -116,12 +116,13 @@ Independent Matters AI Backend
 
 طبق [ADR-0015](../architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md)، پرسش‌های مستقیم از مسیر ساده بازیابی پاسخ می‌گیرند و Agent در موارد نیاز به رفع ابهام یا انتخاب ابزار مجاز، با حدود مشخص وارد جریان می‌شود. انتخاب LangChain `create_agent` و Celery همراه Valkey مشروط به اعتبارسنجی است. جایگزین Broker در صورت شکست اعتبارسنجی، RabbitMQ است. مسئولیت مجوز، تأیید و اجرای عملیات با Backend است.
 
+طبق [ADR-0023](../architecture/decisions/ADR-0023-persian-document-processing-and-retrieval.md)، پردازش محلی PDF با Docling Slim انجام می‌شود. جست‌وجوی ترکیبی در Qdrant نتایج Full-Text BM25 و جست‌وجوی برداری را با RRF ترکیب می‌کند. مدل Embedding منتخب `text-embedding-3-large` از طریق AvalAI است. استفادهٔ عملیاتی نیازمند ارزیابی فارسی و تأیید امنیت، زیرساخت و مجوز خروج داده است.
+
 موارد زیر گزینه‌های مشروط‌اند و نباید بدون اثبات نیاز وارد معماری شوند:
 
 - استفاده مستقیم از **LangGraph** برای طراحی گردش‌کار سفارشی به اثبات نیاز وابسته است. وابستگی داخلی LangChain به LangGraph به‌معنی انتخاب این روش نیست.
 - استفاده از **MCP** برای اشتراک ابزارها، **Dify** برای طراحی جریان و معماری چندعاملی تا اثبات نیاز مشخص به تعویق افتاده‌اند.
 - **ManageEngine Zia:** ابتدا قابلیت نسخه نصب‌شده و امکان اتصال آن به تجربه Matters بررسی شود؛ نباید بدون ارزیابی کنار گذاشته یا به‌عنوان راه‌حل قطعی فرض شود.
-- **بازیابی ترکیبی** طبق [ADR-0022](../architecture/decisions/ADR-0022-persian-hybrid-retrieval.md)، معماری هدف از Qdrant برای ترکیب BM25 و Dense Retrieval با RRF استفاده می‌کند. پذیرش اجرایی آن به ارزیابی فارسی و تأییدهای امنیتی و عملیاتی وابسته است.
 
 ## ۷. امنیت، حریم داده و کنترل عملیات
 
@@ -173,7 +174,7 @@ Independent Matters AI Backend
 - فایل‌های شاخه `main` لزوماً وضعیت آخرین شاخه توسعه را نشان نمی‌دهند. پیش از هر تصمیم فنی، شاخه فعال و وضعیت واقعی کد باید بررسی شود.
 - بخش Backend اختصاصی Matters AI مستقل از DEEP است. زبان Python و چارچوب FastAPI طبق [ADR-0007](../architecture/decisions/ADR-0007-python-fastapi-backend.md) پذیرفته شده‌اند. جهت میزبانی داخلی روی Linux VM با Ubuntu Server LTS و Docker Engine / Compose در [ADR-0009](../architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) ثبت شده است. نسخه‌های دقیق، سازگاری زیرساخت، ظرفیت و قراردادهای اجرایی همچنان به اعتبارسنجی نیاز دارند. پیاده‌سازی Backend آغاز نشده است.
 - سازمان حدود ۱۰۰۰ کارمند دارد، اما تعداد درخواست‌های هم‌زمان و الگوی بار هنوز مشخص نیست. ظرفیت مدل و زیرساخت باید با اندازه‌گیری و Load Test تعیین شود، نه صرفاً بر اساس تعداد کارکنان.
-- مالک محصول دسترسی حساب شرکت به همهٔ مدل‌های عرضه‌شده در AvalAI را اعلام کرده است. ارزیابی Embedding به همین سرویس محدود می‌شود. محدودیت ویژه‌ای برای اسناد فاز اول گزارش نشده است. مسیرهای پردازش سند و پاسخ‌گویی، مجوز خروج داده، شرایط ارائه‌دهندگان و هزینهٔ واقعی هنوز نیازمند بررسی‌اند.
+- مالک محصول دسترسی حساب شرکت به همهٔ مدل‌های عرضه‌شده در AvalAI را اعلام کرده است. مسیر Embedding به همین سرویس محدود است. محدودیت ویژه‌ای برای اسناد فاز اول گزارش نشده است. مسیرهای پردازش سند و پاسخ‌گویی، مجوز خروج داده، شرایط ارائه‌دهندگان و هزینهٔ واقعی هنوز نیازمند بررسی‌اند.
 
 ## ۱۱. تصمیم‌های باز برای گفت‌وگوی معماری
 
@@ -183,7 +184,7 @@ Independent Matters AI Backend
 ۴. قرارداد امن انتقال و واگذاری Identity / Authorization Context از DEEP به AI Backend چگونه است؟ جهت معماری در ADR-0006 تأیید شده؛ قرارداد اجرایی، شواهد Integration و بازبینی امنیتی هنوز باز هستند.
 ۵. چه عملیاتی نیازمند تأیید کاربر یا کارشناس‌اند و Idempotency و جلوگیری از Duplicate چگونه تضمین می‌شود؟ جهت اجرای قطعی، تأیید صریح نسخه پیش‌نویس، ثبت نتیجه معتبر و Reconciliation طبق [ADR-0013](../architecture/decisions/ADR-0013-enterprise-integration-and-action-architecture.md) پذیرفته شده؛ قرارداد اجرایی و اعتبارسنجی ثبت واقعی باز هستند.
 ۶. دانش هر حوزه از چه منابعی می‌آید، مالک آن کیست و مجوزها چگونه در Retrieval اعمال می‌شوند؟ دامنهٔ [فاز اول](../architecture/decisions/ADR-0020-phase-1-knowledge-scope.md) به نگارش مستقیم و PDF متنی محدود است. قواعد انتشار تفویض‌شده متناسب با ریسک، کنترل دسترسی منابع، پردازش تدریجی و ساختارمحور فارسی و ارزیابی کیفیت طبق [ADR-0010](../architecture/decisions/ADR-0010-enterprise-knowledge-governance-and-ingestion-architecture.md) پذیرفته شده است؛ قرارداد منابع، سیاست‌های اجرایی، مشخصات OpenSpec، بازبینی امنیتی و اعتبارسنجی عملی همچنان باز هستند.
-۷. کدام داده در لایه AI ذخیره شود و چه چیزی فقط در سامانه مرجع باقی بماند؟ جهت SQL Server طبق [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md) و Qdrant مشروط و File Storage محافظت‌شده طبق [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) پذیرفته شده؛ قرارداد داده، Retention، Schema و اعتبارسنجی اجرایی باز هستند.
+۷. کدام داده در لایه AI ذخیره شود و چه چیزی فقط در سامانه مرجع باقی بماند؟ جهت SQL Server طبق [ADR-0014](../architecture/decisions/ADR-0014-sql-server-first-persistence.md) و ایندکس مشتق‌شدهٔ Qdrant طبق [ADR-0023](../architecture/decisions/ADR-0023-persian-document-processing-and-retrieval.md) و File Storage محافظت‌شده طبق [ADR-0012](../architecture/decisions/ADR-0012-data-persistence-retrieval-and-tenant-isolation-architecture.md) پذیرفته شده است. قرارداد داده، Retention، Schema و اعتبارسنجی اجرایی باز هستند.
 ۸. نحوه دسترسی مدل، Model Gateway، Providerها، خروج داده و Fallback چگونه طراحی شوند؟ طبق [ADR-0011](../architecture/decisions/ADR-0011-model-access-gateway-and-data-egress-architecture.md) و [ADR-0017](../architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md)، جهت مشروط شامل LiteLLM Proxy OSS، سرویس AvalAI، پایگاه PostgreSQL اختصاصی درگاه و در صورت نیاز Valkey مستقل است. برای تست، گزارش و هشدار هزینه کافی است. در محیط عملیاتی پس از رسیدن هزینهٔ ثبت‌شده به سقف مشترک، درخواست پولی جدید متوقف می‌شود. فقط درخواست‌های در حال اجرا می‌توانند در محدودهٔ مصوب هزینهٔ اضافه ایجاد کنند. اتصال مستقیم گزینهٔ مقایسه و جایگزین نیازمند تأیید است.
 ۹. چه سطحی از Workflow Engine یا Agent Orchestration واقعاً لازم است؟ جهت معماری و گزینه‌های مشروط در [ADR-0015](../architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md) ثبت شده‌اند. قرارداد اجرا و اعتبارسنجی باز هستند.
 ۱۰. Observability، Audit، Evals فارسی، مدیریت Feedback، نسخه‌بندی Prompt/Tool و معیارهای Release چگونه تعریف شوند؟ طبق [ADR-0016](../architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md)، انتخاب MLflow OSS با پایگاه مستقل SQL Server مشروط به اعتبارسنجی است. استاندارد ثبت داده‌های پایش OpenTelemetry است و مرجع نسخه‌های Prompt و کد ارزیابی، Git است.
