@@ -1,6 +1,6 @@
 # ADR-0008: Python Runtime and Developer Toolchain Baseline
 
-- **Status:** Partially superseded by [ADR-0019](ADR-0019-backend-and-sql-server-data-access.md) for Python candidate order and [ADR-0021](ADR-0021-discovery-handoff-and-qualification.md) for the timing and location of qualification. The original decision follows.
+- **Status:** Partially superseded by [ADR-0019](ADR-0019-backend-and-sql-server-data-access.md) for Python candidate order and [ADR-0021](ADR-0021-discovery-handoff-and-qualification.md) for the timing and location of qualification. [ADR-0025](ADR-0025-runtime-workers-and-local-development.md) supersedes the mandatory minor-version comparison. The original decision follows.
 - **Date:** 2026-12-05
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approval recorded. Engineering and Operations review the executable compatibility baseline before application scaffolding and deployment.

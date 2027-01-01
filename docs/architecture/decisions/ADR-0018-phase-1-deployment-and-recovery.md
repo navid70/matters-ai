@@ -1,6 +1,6 @@
 # ADR-0018: Phase 1 deployment, isolation and recovery
 
-- **Status:** Accepted by the Product Owner on 2026-12-30 for the Phase 1 architecture. Infrastructure coverage, site approval and measured readiness remain open.
+- **Status:** Accepted by the Product Owner on 2026-12-30 for the Phase 1 architecture. [ADR-0025](ADR-0025-runtime-workers-and-local-development.md) supersedes the broker choice. Infrastructure coverage, site approval and measured readiness remain open.
 - **Date:** 2026-12-28
 - **Decision owner:** Product Owner
 - **Reviewers:** Matters Engineering, Infrastructure (Operations), independent Security and data owners. Finance reviews the paid route. Site approval and measured results are outstanding.

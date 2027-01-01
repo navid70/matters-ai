@@ -92,8 +92,8 @@ Apply [ADR-0015](../architecture/decisions/ADR-0015-agent-orchestration-and-back
 | Threat | Potential impact | Required mitigation |
 |---|---|---|
 | Excessive or parallel tool calls | Cost escalation or bypass of approval | Shared request budgets, typed allowlisted tools, invocation-time authorization and independent backend confirmation |
-| Forged or stale work item | Unauthorized processing or publication | Private authenticated broker, validated identifiers, trusted worker identity, current tenant, ACL and revision checks |
-| Lost message, duplicate delivery or worker crash | Missing updates, stale evidence or repeated side effects | Transactional work intent, reconciliation, idempotent handlers, guarded activation and no automatic replay of uncertain SDP writes |
+| Forged or stale work item | Unauthorized processing or publication | Private authenticated RabbitMQ, validated identifiers only, trusted worker identity, current tenant, ACL and revision checks |
+| Lost message, duplicate delivery or worker crash | Missing updates, stale evidence or repeated side effects | SQL outbox, routing checks and publisher confirms, reconciliation, idempotent handlers, guarded activation and no automatic replay of uncertain paid calls or SDP writes |
 
 ## Integration and Action Threats (ADR-0013)
 

@@ -21,11 +21,11 @@ context: |
   Python is the accepted primary backend language and FastAPI the accepted
   HTTP API framework under ADR-0007. Pydantic v2, Uvicorn, uv, Ruff, and pytest
   are the accepted initial tooling baseline. ADR-0008 accepts Pyright strict
-  and openapi-typescript. ADR-0019 changes the candidate order to CPython
-  3.15 first and 3.14 for comparison. Use feature modules, async API I/O,
+  and openapi-typescript. ADR-0025 selects standard CPython 3.15.
+  Use 3.14 only if blocked. Use feature modules, async API I/O,
   bounded synchronous SQLAlchemy ORM/Core work, Alembic, optimistic concurrency
   and a transactional outbox. The primary SQL Server driver is mssql-python
-  with pyodbc as fallback. Both require qualification before use. Exact versions,
+  with pyodbc only if blocked. Qualify the selected path. Exact versions,
   model routes and deployment details remain subject to validation. ADR-0009
   accepts on-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred
   compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose.
@@ -63,8 +63,8 @@ context: |
   ADR-0015 accepts bounded hybrid Agentic RAG and deterministic backend workflows.
   Use LangChain create_agent for ambiguity and permitted tool selection only.
   Limit each agentic request to three generation calls and two sequential
-  tool calls. Keep demo tools read-only. Celery with Valkey is conditional. RabbitMQ is the
-  broker fallback. Record work intent durably and handle duplicate delivery.
+  tool calls. Keep demo tools read-only. Use Linux Celery workers with RabbitMQ
+  under ADR-0025. Reconcile lost work and handle duplicate delivery.
   Recover worker processes automatically and allow controlled host recovery.
   Defer direct graph orchestration, MCP, Dify and multi-agent architecture.
   ADR-0016 conditionally prefers MLflow OSS with a dedicated SQL Server database.

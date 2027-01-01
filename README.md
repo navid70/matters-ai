@@ -28,7 +28,7 @@ OpenSpec owns specifications and change management. Superpowers provides enginee
 
 ## Technology decisions
 
-Python and FastAPI are accepted under [ADR-0007](docs/architecture/decisions/ADR-0007-python-fastapi-backend.md), with Pyright strict and openapi-typescript under [ADR-0008](docs/architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md). [ADR-0019](docs/architecture/decisions/ADR-0019-backend-and-sql-server-data-access.md) selects feature modules, SQLAlchemy ORM/Core and Alembic subject to qualification. Test CPython 3.15 first, then 3.14. The application targets mssql-python first and pyodbc as fallback. [Driver qualification](docs/engineering/toolchain.md#sql-server-driver-qualification) and exact pins remain open.
+Python and FastAPI are accepted under [ADR-0007](docs/architecture/decisions/ADR-0007-python-fastapi-backend.md), with Pyright strict and openapi-typescript under [ADR-0008](docs/architecture/decisions/ADR-0008-python-runtime-toolchain-baseline.md). [ADR-0019](docs/architecture/decisions/ADR-0019-backend-and-sql-server-data-access.md) selects feature modules, SQLAlchemy ORM/Core and Alembic subject to qualification. Use standard CPython 3.15 under [ADR-0025](docs/architecture/decisions/ADR-0025-runtime-workers-and-local-development.md). Qualify 3.14 only if blocked. The application targets mssql-python first and pyodbc as fallback. [Driver qualification](docs/engineering/toolchain.md#sql-server-driver-qualification) and exact pins remain open.
 
 [ADR-0009](docs/architecture/decisions/ADR-0009-on-premises-infrastructure-container-deployment-foundation.md) accepts on-premises x86-64 Linux VMs, Ubuntu Server LTS (26.04 preferred compatibility candidate, 24.04 fallback), Docker Engine and Docker Compose as the hosting direction.
 
@@ -38,7 +38,7 @@ Python and FastAPI are accepted under [ADR-0007](docs/architecture/decisions/ADR
 
 [ADR-0013](docs/architecture/decisions/ADR-0013-enterprise-integration-and-action-architecture.md) accepts lightweight hybrid enterprise adapters, deterministic ticket preparation/confirmation/execution and deferred live SDP validation. Only Production SDP currently exists; no standalone Mock API is required. A draft-first demo may precede Test provisioning, but real writes remain disabled until safe validation and approvals.
 
-[ADR-0014](docs/architecture/decisions/ADR-0014-sql-server-first-persistence.md) selects a separate SQL Server database for authoritative application state. PostgreSQL requires demonstrated need. [ADR-0015](docs/architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md) accepts hybrid Agentic RAG, deterministic business workflows and recoverable workers. Celery with Valkey remains conditional. RabbitMQ is the broker fallback.
+[ADR-0014](docs/architecture/decisions/ADR-0014-sql-server-first-persistence.md) selects a separate SQL Server database for authoritative application state. PostgreSQL requires demonstrated need. [ADR-0015](docs/architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md) accepts hybrid Agentic RAG, deterministic business workflows and recoverable workers. Use Celery on Linux with RabbitMQ and a SQL Server transactional outbox.
 
 ## Current status
 
@@ -48,4 +48,4 @@ Python and FastAPI are accepted under [ADR-0007](docs/architecture/decisions/ADR
 
 The [Q-11 design](docs/architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) is accepted for Phase 1. Operational coverage awaits Infrastructure confirmation. Infrastructure owns operations and recovery policy. Matters supplies the application contract and checks. Corporate host compatibility, capacity and release readiness remain unverified.
 
-The Product Owner accepted packages 1 and 2 of the [technical decision review](docs/product/open-questions.md#technical-decision-review). [ADR-0023](docs/architecture/decisions/ADR-0023-persian-document-processing-and-retrieval.md) selects Docling Slim and Qdrant full-text BM25 with dense retrieval and RRF. Packages 3 and 4 have not started. [Qualification and release gates](docs/product/open-questions.md#documentary-readiness) remain in force.
+The Product Owner accepted packages 1–3 of the [technical decision review](docs/product/open-questions.md#technical-decision-review). [ADR-0023](docs/architecture/decisions/ADR-0023-persian-document-processing-and-retrieval.md) selects Docling Slim and Qdrant full-text BM25 with dense retrieval and RRF. Package 4 remains open. [Qualification and release gates](docs/product/open-questions.md#documentary-readiness) remain in force.

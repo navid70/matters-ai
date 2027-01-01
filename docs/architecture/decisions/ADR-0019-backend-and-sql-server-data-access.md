@@ -1,6 +1,6 @@
 # ADR-0019: Backend modules, execution and SQL Server data access
 
-- **Status:** Accepted direction, including mssql-python as primary and pyodbc as fallback. Q-13B qualification and exact pins remain open.
+- **Status:** Accepted direction, including mssql-python as primary and pyodbc as fallback. [ADR-0025](ADR-0025-runtime-workers-and-local-development.md) selects the runtime and limits fallback qualification to documented blockers. Q-13B qualification and exact pins remain open.
 - **Date:** 2026-12-28
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approval recorded. Engineering, Infrastructure, independent Security and data-owner reviews of executable contracts remain pending.

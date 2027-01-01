@@ -1,6 +1,6 @@
 # ADR-0015: Bound agent decisions and run recoverable background work
 
-- **Status:** Accepted. [ADR-0024](ADR-0024-bounded-agent-and-responses-api.md) supersedes the conditional agent framework choice. Worker technology choices remain conditional.
+- **Status:** Accepted. [ADR-0024](ADR-0024-bounded-agent-and-responses-api.md) supersedes the conditional agent framework choice. [ADR-0025](ADR-0025-runtime-workers-and-local-development.md) supersedes the worker and broker selection and the Valkey-specific checks.
 - **Date:** 2026-12-27
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approved the direction. Engineering, Operations, source owners and independent Security review remain pending for execution.
