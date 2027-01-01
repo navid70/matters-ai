@@ -125,6 +125,12 @@ The system SHALL make retained history and saved drafts available only within th
 - **AND** feedback linked to the deleted conversation cannot be reused, including after restore
 - **AND** required audit evidence follows its independent retention policy
 
+#### Scenario: Recover from a backup taken before deletion
+- **WHEN** a backup predates a conversation deletion or permission revocation
+- **THEN** recovery reapplies current deletion, expiry and access decisions from independent evidence before reopening access
+- **AND** unverifiable conversations, drafts, linked feedback and evaluation samples remain quarantined
+- **AND** retained audit evidence cannot re-enable deleted content
+
 ### Requirement: Save draft changes explicitly
 
 The system SHALL persist a draft or changes to it only when the employee chooses «ذخیرهٔ پیش‌نویس». It SHALL verify current ownership, service access, template and version on save, prevent silent overwrite and distinguish saving from submission.

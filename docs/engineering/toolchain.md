@@ -74,14 +74,14 @@ Third-party actions are pinned to full commit SHAs rather than mutable version t
 | Action | Release | Pinned commit |
 |---|---|---|
 | `actions/checkout` | `v7.0.1` | `3d3c42e5aac5ba805825da76410c181273ba90b1` |
-| `actions/setup-node` | `v7.1.0` | `949feb2413d6458794dcd2491c4babbbce0c15c1` |
+| `actions/setup-node` | `v7.2.0` | `8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce` |
 | `gitleaks/gitleaks-action` | `v3.0.0` | `e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e` |
 
 The pinned action releases use the Node 24 Actions runtime. The OpenSpec CLI itself runs under the explicitly selected Node.js 22.20.0 toolchain. GitHub-hosted runners support the action runtime requirements.
 
 Dependabot is configured to propose updates for GitHub Actions. Review the release, source, permissions, and changelog before accepting an update.
 
-Gitleaks Action v3 does not require a license for a personal-account repository. If this repository is moved to a GitHub organization, its licensing requirements must be reviewed before relying on the workflow.
+The [Gitleaks Action](https://github.com/gitleaks/gitleaks-action) requires a licence for organization repositories. The current personal repository uses the Action. At handoff verify destination entitlement. If the organization lacks an Action licence, use a reviewed, pinned [Gitleaks CLI](https://github.com/gitleaks/gitleaks) and preserve full-history scanning and failure enforcement.
 
 ## Application Toolchain Direction
 

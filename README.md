@@ -40,12 +40,14 @@ Python and FastAPI are accepted under [ADR-0007](docs/architecture/decisions/ADR
 
 [ADR-0014](docs/architecture/decisions/ADR-0014-sql-server-first-persistence.md) selects a separate SQL Server database for authoritative application state. PostgreSQL requires demonstrated need. [ADR-0015](docs/architecture/decisions/ADR-0015-agent-orchestration-and-background-processing.md) accepts hybrid Agentic RAG, deterministic business workflows and recoverable workers. Use Celery on Linux with RabbitMQ and a SQL Server transactional outbox.
 
-## Current status
-
-[ADR-0016](docs/architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md) conditionally selects MLflow OSS with a dedicated SQL Server database for Q-10. OpenTelemetry remains the standard. Git owns prompts and evaluation code. Final approval requires integrated validation.
+[ADR-0026](docs/architecture/decisions/ADR-0026-llmops-and-evaluation.md) selects MLflow OSS on a dedicated SQL Server database for tracking and authentication. Use OpenTelemetry with allowlisted metadata. Git owns prompts, tool schemas, synthetic cases and evaluation code. Mandatory audit remains independent.
 
 [ADR-0024](docs/architecture/decisions/ADR-0024-bounded-agent-and-responses-api.md) selects LangChain `create_agent` for bounded decisions and GPT-6.2 Sol via AvalAI Responses for both direct and agentic requests. Use one LiteLLM Proxy OSS process with dedicated PostgreSQL in the pilot. Preserve [ADR-0017](docs/architecture/decisions/ADR-0017-avalai-gateway-and-spending-controls.md) spending and qualification controls.
 
 The [Q-11 design](docs/architecture/decisions/ADR-0018-phase-1-deployment-and-recovery.md) is accepted for Phase 1. Operational coverage awaits Infrastructure confirmation. Infrastructure owns operations and recovery policy. Matters supplies the application contract and checks. Corporate host compatibility, capacity and release readiness remain unverified.
 
-The Product Owner accepted packages 1–3 of the [technical decision review](docs/product/open-questions.md#technical-decision-review). [ADR-0023](docs/architecture/decisions/ADR-0023-persian-document-processing-and-retrieval.md) selects Docling Slim and Qdrant full-text BM25 with dense retrieval and RRF. Package 4 remains open. [Qualification and release gates](docs/product/open-questions.md#documentary-readiness) remain in force.
+[ADR-0023](docs/architecture/decisions/ADR-0023-persian-document-processing-and-retrieval.md) selects Docling Slim and Qdrant full-text BM25 with dense retrieval and RRF.
+
+## Current status
+
+**Discovery is complete. Handoff has not started.** The Product Owner accepted all four [technical review packages](docs/product/open-questions.md#technical-decision-review). This repository remains authoritative until [verified transfer](docs/product/open-questions.md#handoff-to-development). The [ICT change](openspec/changes/guide-ict-support/tasks.md) remains open for execution in the destination. [Qualification and release gates](docs/product/open-questions.md#documentary-readiness) still apply.

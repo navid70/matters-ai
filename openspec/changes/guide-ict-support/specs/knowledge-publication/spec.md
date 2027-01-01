@@ -73,3 +73,8 @@ The system SHALL enforce current tenant, audience and resource access for retrie
 - **WHEN** a guide is withdrawn, expires, or access is revoked or cannot be verified
 - **THEN** subsequent reads, including old citation links and cached answers, reveal no protected title, content or file
 - **AND** retrying an earlier processing job cannot restore eligibility
+
+#### Scenario: Recover an index containing withdrawn evidence
+- **WHEN** restored files or index entries predate a withdrawal, expiry or access change
+- **THEN** the system checks the active revision and current permissions before reuse
+- **AND** it quarantines unverifiable evidence and blocks disclosure through search, previews and citations
