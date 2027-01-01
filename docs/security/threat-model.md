@@ -107,11 +107,13 @@ Design-level controls under [ADR-0013](../architecture/decisions/ADR-0013-enterp
 
 ## Observability and evaluation threats (ADR-0016)
 
-Apply the [integrated controls](../architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md#integrated-acceptance-criteria) across the API, gateway, workers and analysis tools.
+Apply [ADR-0026](../architecture/decisions/ADR-0026-llmops-and-evaluation.md) and the [integrated controls](../architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md#integrated-acceptance-criteria) across the API, gateway, workers and analysis tools.
 
 | Threat | Potential impact | Required mitigation |
 |---|---|---|
-| Payload capture, broad experiment access or restored expired samples | Disclosure outside the authorized audience or retention period | Allowlisted metadata, source redaction, scoped UI/API/artifact access, deletion and restore checks |
+| Automatic capture of input, output or error payloads | Sensitive text in logs, traces or artifacts | Allowlist metadata at source and verify zero sensitive canaries on success and failure |
+| Broad experiment access or lost auth state | Unauthorized reads, writes or trace ingestion | Explicit tracking and auth stores, default deny, scoped grants, negative UI/API/OTLP/artifact tests and permission restore |
+| Recovery from a snapshot taken before deletion or revocation | Expired samples or protected content reappear | Reconcile against independent current evidence before reopening access. Quarantine unverifiable records and derived copies |
 | Untrusted feedback or mutable prompt alias | Poisoned evaluation or unreviewed production change | Reviewed labels, immutable Git revisions and regression checks before promotion |
 | Export outage, duplicate spans or lost audit | Blocked work, incorrect spend or untraceable actions | Bounded export, usage reconciliation per attempt and independent mandatory audit. Block affected protected actions when required audit is unavailable. Keep independently authorized ordinary forms available. |
 

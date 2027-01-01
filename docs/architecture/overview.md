@@ -138,7 +138,13 @@ Workers process approved inputs incrementally. Preserve source text and structur
 
 ## Observability and evaluation
 
-[ADR-0016](decisions/ADR-0016-llmops-observability-and-evaluation.md) conditionally selects MLflow OSS with a dedicated SQL Server database for traces, experiment tracking and evaluation results. Use OpenTelemetry across API, model and worker boundaries. Git owns prompt definitions and evaluation code. Matters retains feedback and mandatory audit independently of telemetry. Validate the platform and introduce monitoring components incrementally.
+[ADR-0026](decisions/ADR-0026-llmops-and-evaluation.md) selects MLflow OSS with a dedicated SQL Server database for tracking and authentication. Use OpenTelemetry across the API, gateway, retrieval and workers. Limit export to approved metadata. If export fails, continue authorized work and surface telemetry loss. If mandatory audit fails, block affected protected operations.
+
+Git owns prompts, tool schemas, synthetic cases and evaluation code. Pair pytest and deterministic scorers with MLflow Evaluation and human review under the [evaluation strategy](../ai/evaluation-strategy.md). Matters retains feedback separately from traces, verified labels and audit. Preserve the [integrated gates](decisions/ADR-0016-llmops-observability-and-evaluation.md#integrated-acceptance-criteria).
+
+## First ICT request and failure handling
+
+The [synthetic ICT demo](../../openspec/changes/guide-ict-support/design.md) ends at a private preview. The API checks guide and service access independently. It retrieves eligible evidence, verifies citations and rechecks access and mandatory audit before releasing the complete answer. A missing guide allows a separately authorized draft choice. An identity failure blocks both protected paths. Saving requires an explicit request and a current conversation and draft version. During an AI outage the ordinary form retains its own authorization.
 
 ## Data Ownership
 
@@ -163,7 +169,7 @@ No AI component may silently become the authoritative owner of data that belongs
 
 ## Action Lifecycle
 
-A state-changing action follows this conceptual sequence:
+The following lifecycle covers future authorized ticket submission. The first demo stops before submission and has no write tool.
 
 1. Resolve the user's intent and permitted service.
 2. Gather required fields and validate completeness.

@@ -1,6 +1,6 @@
 # ADR-0016: Trace and evaluate Matters AI with OpenTelemetry and conditional MLflow OSS
 
-- **Status:** Accepted (Q-10 conditionally decided, final platform approval pending integrated validation)
+- **Status:** Accepted. [ADR-0026](ADR-0026-llmops-and-evaluation.md) supersedes the conditional platform selection and fallback order. Integrated acceptance criteria remain in force.
 - **Date:** 2026-12-28
 - **Decision owner:** Product Owner
 - **Reviewers:** Product Owner approved the conditional direction. Engineering, Operations, data owners and independent Security review remain pending for adoption.

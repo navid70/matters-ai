@@ -60,13 +60,13 @@ Maintain versioned evaluation cases for retrieval, answer quality, citations, pe
 
 Evaluation should include deterministic checks where possible and human review for subjective or high-impact outcomes. Thresholds must be established from a measured baseline and agreed acceptance criteria, not invented in advance.
 
-Under [ADR-0016](../architecture/decisions/ADR-0016-llmops-observability-and-evaluation.md), start with pytest, MLflow Evaluation and deterministic scorers over curated Persian and mixed-language cases. Git owns prompts and evaluation code. Apply the [evaluation strategy](evaluation-strategy.md) and reuse the integrated validation evidence before adopting the platform.
+Under [ADR-0026](../architecture/decisions/ADR-0026-llmops-and-evaluation.md), use pytest and deterministic scorers with human review over curated Persian and mixed-language cases. Add MLflow Evaluation at the first reproducible comparison. Git owns prompts, tool schemas, synthetic cases and evaluation code. Follow the [evaluation strategy](evaluation-strategy.md) and qualify the platform before operational use.
 
 ## 7. Observability
 
 Use OpenTelemetry as the vendor-neutral instrumentation standard when runtime implementation begins. Correlate a request across identity, retrieval, orchestration, model inference, tool authorization, external integration, and final response.
 
-Capture traces, metrics, and structured logs for latency, errors, retries, token usage, cost, retrieval quality signals, tool outcomes, and safety events. Do not indiscriminately log raw prompts, retrieved confidential content, or credentials.
+Use allowlisted metadata in traces, metrics and structured logs for latency, errors, retries, token usage, cost, retrieval quality, tool outcomes and safety events. Exclude credentials, identifiers of employees, prompts, documents, answers, reasoning and tool payloads, including on failure. Keep mandatory audit and employee feedback separate.
 
 ## 8. Reliability and Operations
 

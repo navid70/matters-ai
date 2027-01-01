@@ -2,6 +2,8 @@
 
 ## Objectives
 
+Under [ADR-0026](../architecture/decisions/ADR-0026-llmops-and-evaluation.md), start offline with pytest and deterministic scorers. Use MLflow Evaluation to compare versioned runs and human reviewers to assess Persian meaning, factual support and usefulness. Keep critical safety checks deterministic. Do not send cases to an external judge by default.
+
 Evaluation must demonstrate that Matters AI retrieves authorized and relevant knowledge, produces grounded answers, handles uncertainty, resists unsafe instructions, and invokes tools only when authorized.
 
 ## Dataset Governance
@@ -29,7 +31,7 @@ Evaluation must demonstrate that Matters AI retrieves authorized and relevant kn
 | Reliability | Errors and partial failures are handled truthfully | Error rate, retry success, duplicate action rate |
 | Performance and cost | System meets agreed operational envelope | p50/p95 latency, tokens, cost per task |
 
-These are candidate measurements. Final metrics and thresholds require representative data and stakeholder agreement.
+Use the Phase 1 comparisons below for the first change. Remaining metrics are candidates. Set statistical thresholds with stakeholders after a representative baseline. Critical authorization and integrity checks apply from the first test.
 
 ## Test Set Design
 
@@ -62,7 +64,9 @@ Reject malformed arguments, parallel calls, incomplete streams, unverified citat
 
 ## Versioning
 
-Each evaluation run should record:
+Git owns prompt definitions, tool schemas, synthetic cases, evaluation code and reviewed revisions. Link each MLflow run to the immutable Git commit. Exclude real conversations, protected evidence and credentials from run metadata and artifacts. Treat feedback as a review signal only.
+
+Each evaluation run must record the following.
 
 - Dataset and test-case version.
 - Source revision, parser, normalization, chunking and embedding configuration versions where relevant.
